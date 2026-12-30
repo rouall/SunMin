@@ -109,8 +109,10 @@ def main() -> int:
 
     for f in html_files:
         rel = f.relative_to(ROOT).as_posix()
-        # 跳过未被站点链接的孤立遗留页面以外的 html；404 与 CNAME 都保留校验
         text = f.read_text(encoding="utf-8")
+        # Google 所有权验证文件扩展名为 .html，但内容是一行纯文本，不属于网页
+        if re.fullmatch(r"google[a-z0-9]+\.html", rel) and "google-site-verification:" in text:
+            continue
         p = PageParser()
         p.feed(text)
         p.close()

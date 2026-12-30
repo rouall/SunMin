@@ -7,6 +7,7 @@
     <meta name="description" content="{{META_DESCRIPTION}}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#010103">
+    <meta name="msvalidate.01" content="55BCD55F4D157B184354ECE608D6F1D4">
     <link rel="canonical" href="{{CANONICAL}}">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 {{HREFLANG_LINKS}}
