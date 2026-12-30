@@ -82,3 +82,7 @@ __tests__/
 docs/
 screenshots/
 notes/
+
+# Python 缓存
+__pycache__/
+*.pyc

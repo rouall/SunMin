@@ -1,0 +1,63 @@
+{
+  "code": "es",
+  "metaTitle": "SunMin — Inferencia en tiempo real, robótica y fusión",
+  "metaDescription": "SunMin trabaja en redes neuronales, robótica avanzada y energía de fusión: presupuestos de latencia en tiempo real, estabilidad de fuerza y control de plasmas, con notas técnicas abiertas.",
+  "heroTagAi": "IA",
+  "heroTagRobotics": "Robótica avanzada",
+  "heroTagEnergy": "Energía sostenible",
+  "heroTitle": "Construyendo el futuro inteligente",
+  "heroDescription": "SunMin integra redes neuronales de alta dimensión con tecnología de energía de fusión de próxima generación para construir un sistema de reacción de fusión auto-evolutivo y de estado completo, ofreciendo acceso global a capacidades de cómputo máximas y soporte energético renovado.",
+  "aboutTitle": "En qué trabaja SunMin",
+  "aboutLead": "SunMin es un proyecto de investigación e ingeniería que abarca computación inteligente, robótica avanzada y energía de fusión. Todos comparten una pregunta de fondo: cuando una máquina debe decidir bajo límites de tiempo estrictos, ¿cómo se mantiene el sistema controlable, medible y reproducible?",
+  "aboutParagraphs": [
+    "En computación estudiamos qué exige trasladar las redes neuronales de alta dimensión del laboratorio al lazo de control en línea: presupuestos de ciclo, latencia de cola (p99 y p99.9), ejecución determinista y degradación ante tiempos de espera. La velocidad de inferencia solo cobra sentido dentro del lazo completo de sensar, calcular y actuar.",
+    "En sistemas físicos, la teleoperación robótica y el control del plasma son dos versiones del mismo problema: los bucles cruzan retardos de red o físicos, los actuadores tienen límites de potencia y ancho de banda, y una orden errónea cuesta mucho más que una tardía. En nuestras Notas de ingeniería públicas documentamos el razonamiento, las concesiones y las fuentes detrás de cada criterio."
+  ],
+  "topicsTitle": "Tres líneas de investigación",
+  "topics": [
+    {
+      "title": "Inferencia en tiempo real y redes neuronales",
+      "body": "Despliegue de redes neuronales dentro de ciclos de control de milisegundos: planificación disparada por tiempo, formas estáticas, memoria preasignada, medición de la cola de latencia y degradación segura.",
+      "linkSlug": "latency-budget",
+      "linkLabel": "Leer (EN): Latencia en tiempo real"
+    },
+    {
+      "title": "Robótica avanzada y realimentación de fuerza",
+      "body": "Estabilidad en teleoperación con contacto. La varianza del retardo de ida y vuelta, la pasividad y los lazos locales próximos pesan más que la frecuencia de refresco.",
+      "linkSlug": "force-feedback",
+      "linkLabel": "Leer (EN): Estabilidad de fuerza"
+    },
+    {
+      "title": "Energía de fusión y control de plasmas",
+      "body": "La ingeniería necesaria para pasar del encendido a la operación repetible: estabilidad vertical, coste de los errores de predicción de disruptividad, límites de actuadores e interbloqueos.",
+      "linkSlug": "plasma-control",
+      "linkLabel": "Leer (EN): Control del plasma"
+    }
+  ],
+  "notesTitle": "Notas de ingeniería abiertas",
+  "notesIntro": "Notas de ingeniería es la serie de ensayos técnicos de SunMin. Cada texto aborda un problema concreto, ofrece criterios comprobables y cita bibliografía pública verificada.",
+  "notesNotice": "Los artículos completos están publicados en chino, inglés y coreano. Los enlaces siguientes llevan a la versión en inglés.",
+  "faqTitle": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿En qué campos técnicos se centra SunMin?",
+      "a": "SunMin se centra en tres áreas conectadas: redes neuronales de alta dimensión e inferencia en tiempo real para lazos de control, robótica avanzada y teleoperación con realimentación de fuerza, y energía de fusión con control de plasmas. El hilo común es la estabilidad y el determinismo bajo restricciones temporales estrictas."
+    },
+    {
+      "q": "¿En qué se diferencia esto de una aplicación típica de IA?",
+      "a": "Una aplicación habitual de IA optimiza el rendimiento medio o la calidad de cada respuesta. Un lazo de control debe cumplir su período también en el peor caso. Por eso damos prioridad a la latencia p99.9, la sincronización horaria y las rutas de degradación frente a métricas aisladas de modelos."
+    },
+    {
+      "q": "¿Para quién están escritas las Notas de ingeniería?",
+      "a": "Para ingenieros de control, desarrolladores de robótica, especialistas en plasmas y energía, y investigadores interesados en los límites reales del despliegue de IA en tiempo real."
+    },
+    {
+      "q": "¿Por qué se citan artículos revisados por pares?",
+      "a": "Las afirmaciones de ingeniería deben poder rastrearse. Los resultados externos sobre ignición por fusión, control magnético con aprendizaje por refuerzo y pasividad en teleoperación enlazan a su revista y DOI, y separan los hechos publicados del criterio propio del equipo."
+    },
+    {
+      "q": "¿Dónde puedo leer los artículos de SunMin?",
+      "a": "En las secciones de artículos del sitio: versión china en /articles/, versión inglesa en /en/articles/ y versión coreana en /ko/articles/. La interfaz del sitio está disponible en diez idiomas."
+    }
+  ]
+}

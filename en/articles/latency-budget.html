@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-locale="en" data-static-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Splitting a Millisecond: The Latency Budget of Real-Time Inference — SunMin</title>
+    <meta name="description" content="Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/en/articles/latency-budget.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/latency-budget.html">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/latency-budget.html">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/latency-budget.html">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/latency-budget.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:title" content="Splitting a Millisecond: The Latency Budget of Real-Time Inference">
+    <meta property="og:description" content="Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.">
+    <meta property="og:url" content="https://sunmin.com/en/articles/latency-budget.html">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-09-18">
+    <meta property="article:modified_time" content="2026-12-30">
+    <meta property="article:author" content="https://sunmin.com/">
+    <meta property="article:section" content="Real-time systems">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Splitting a Millisecond: The Latency Budget of Real-Time Inference">
+    <meta name="twitter:description" content="Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"TechArticle","@id":"https://sunmin.com/en/articles/latency-budget.html#article","headline":"Splitting a Millisecond: The Latency Budget of Real-Time Inference","description":"Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.","datePublished":"2026-09-18","dateModified":"2026-12-30","inLanguage":"en","isAccessibleForFree":true,"proficiencyLevel":"Expert","articleSection":"Real-time systems","mainEntityOfPage":{"@id":"https://sunmin.com/en/articles/latency-budget.html#webpage"},"author":{"@type":"Organization","name":"SunMin","url":"https://sunmin.com/en/"},"publisher":{"@id":"https://sunmin.com/#organization"},"image":{"@type":"ImageObject","url":"https://sunmin.com/og-image.png","width":1200,"height":630},"isPartOf":{"@id":"https://sunmin.com/en/articles/#webpage"},"citation":["https://doi.org/10.1109/jproc.2002.805821"]},{"@type":"WebPage","@id":"https://sunmin.com/en/articles/latency-budget.html#webpage","url":"https://sunmin.com/en/articles/latency-budget.html","name":"Splitting a Millisecond: The Latency Budget of Real-Time Inference — SunMin","description":"Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.","inLanguage":"en","isPartOf":{"@id":"https://sunmin.com/#website"},"breadcrumb":{"@id":"https://sunmin.com/en/articles/latency-budget.html#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sunmin.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://sunmin.com/en/articles/"},{"@type":"ListItem","position":3,"name":"Splitting a Millisecond: The Latency Budget of Real-Time Inference","item":"https://sunmin.com/en/articles/latency-budget.html"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+</head>
+<body>
+
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/en/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a href="/en/articles/" class="nav-link">All articles</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="article" data-slug="latency-budget" data-lang="en">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">EN</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="Language"><a class="lang-option" href="/articles/latency-budget.html" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/en/articles/latency-budget.html" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto" aria-current="true"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/articles/latency-budget.html" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/en/">Home</a></li>
+                <li><a href="/en/articles/">Articles</a></li>
+                <li aria-current="page">Splitting a Millisecond: The Latency Budget of Real-Time Inference</li>
+            </ol>
+        </nav>
+
+        <article class="post-article">
+            <header class="article-head">
+                <span class="eyebrow">Engineering Notes / 01</span>
+                <h1>Splitting a Millisecond: The Latency Budget of Real-Time Inference</h1>
+                <p class="article-deck">Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.</p>
+                <div class="article-meta">
+                    <span>Author · SunMin Engineering Team</span><span class="dot" aria-hidden="true">·</span>
+                    <span><time datetime="2026-09-18">18 Sep 2026</time></span><span class="dot" aria-hidden="true">·</span>
+                    <span>11 min read</span><span class="dot" aria-hidden="true">·</span>
+                    <span>Real-time systems</span>
+                </div>
+            </header>
+
+            <div class="article-body">
+<p>Control engineers habitually quote mean latency. A control system has to answer for the worst case. The distance between those two numbers is usually the distance between a demonstration and a deployment.</p>
+
+                <p>Take a joint controller running at 1 kHz. Each cycle gets one millisecond. That number is not a performance target; it is a budget, and every entry in it has to be named — including the entries that never appear in your code.</p>
+
+                <h2><span class="sec-num">01</span>The budget, item by item</h2>
+
+                <p>Here is where a typical cycle goes. The figures are engineering ranges, not measurements from a specific machine:</p>
+
+                <div class="article-table-wrap">
+                    <table>
+                        <caption>Allocation within a 1 ms cycle (illustrative)</caption>
+                        <thead>
+                            <tr><th scope="col">Stage</th><th scope="col">Typical cost</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Sensor sampling and time sync</td><td>50–150 µs</td></tr>
+                            <tr><td>Bus transfer and protocol overhead</td><td>20–100 µs</td></tr>
+                            <tr><td>Preprocessing and inference</td><td>200–500 µs</td></tr>
+                            <tr><td>Jitter reserve</td><td>150–300 µs</td></tr>
+                            <tr><td>Command dispatch and drive response</td><td>100–200 µs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Add it up and the model rarely owns half the cycle; in safety-related loops, a third is already generous. The conclusion is blunt: shrinking the network helps, but the ceiling on that gain sits far below the gain from removing uncertainty elsewhere in the chain.</p>
+
+                <h2><span class="sec-num">02</span>The mean is a poor witness</h2>
+
+                <p>Inference latency is right-skewed. Batching, dynamic shapes, allocator behaviour, interrupt coalescing, clock throttling — any one of them can push p99 to several times the mean. A control loop does not stay stable because p50 looks good.</p>
+
+                <p>Worse, much of that jitter comes from <em>optimizations</em>. Trade-offs that make sense for throughput are often a net loss inside a control loop: batching raises utilization and adds queueing; asynchronous execution raises concurrency and gives up determinism; adaptive batching fills a batch by arrival time and leaves the worst case unbounded.</p>
+
+                <h2><span class="sec-num">03</span>Determinism is designed, not purchased</h2>
+
+                <p>Time-triggered beats event-triggered. Fixed period, fixed phase — jitter becomes something you can measure, compress, and write into an acceptance criterion. Event-triggered systems are not disqualified, but proving their worst case costs work that rarely appears in anyone's schedule.</p>
+
+                <p>The techniques that buy determinism on the inference side are unglamorous: static shapes, preallocated memory, graph-mode execution, fixed precision and fixed kernel selection, and disabling runtime optimizations that reorder execution. Those constraints usually pay back more than another round of model compression.</p>
+
+                <p>Warm-up belongs in the budget too. The first pass includes compilation and loading; steady state arrives later. Acceptance testing that skips a cold start is only describing a machine that is already warm.</p>
+
+                <h2><span class="sec-num">04</span>Replace confidence with measurement</h2>
+
+                <p>Timestamps must come from hardware. Application-level timestamps hide driver, DMA, and scheduler costs, and those are precisely where control is lost.</p>
+
+                <p>Write the acceptance criteria as numbers: over N hours, cycle jitter below X microseconds, p99.9 below Y microseconds, zero overruns. A system that cannot state those three numbers is not real-time, whatever the datasheet says.</p>
+
+                <p>Then define the degradation path. Every inference-dependent loop must answer one question: when inference misses its deadline, whose command does the actuator follow? A loop with an answer is a control system. A loop without one is a demonstration.</p>
+
+                <blockquote><p>A control loop's reliability is set not by its fastest stage, but by its slowest and least certain one.</p></blockquote>
+
+                <section class="references-section" aria-label="References">
+                    <h2>References</h2>
+                    <ol><li><cite>The time-triggered architecture</cite> — Kopetz, H., &amp; Bauer, G.<span class="ref-venue">Proceedings of the IEEE, 91(1), 2003 · <a href="https://doi.org/10.1109/jproc.2002.805821" target="_blank" rel="noopener noreferrer">doi.org/10.1109/jproc.2002.805821</a></span></li></ol>
+                </section>
+
+                <div class="article-footnote">
+                    <p>Published by the SunMin engineering team. Views are based on public literature and engineering practice; external sources are listed under References. Nothing here constitutes a performance commitment for any specific product.</p>
+                </div>
+            </div>
+        </article>
+
+        <nav class="article-nav" aria-label="All articles">
+            
+            <a class="next" href="/en/articles/force-feedback.html"><span class="nav-dir">Next</span><span class="nav-title">Why Force-Feedback Stability Is Not a Bandwidth Problem</span></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/en/articles/">All articles</a>
+            <span class="footer-sep"> · </span>
+            <a href="/en/">Back to home</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="Language">
+                <a href="/articles/latency-budget.html" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/articles/latency-budget.html" lang="en" hreflang="en" dir="auto" data-lang="en" aria-current="true">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/latency-budget.html" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
+    </footer>
+
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

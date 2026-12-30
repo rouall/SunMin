@@ -1,0 +1,63 @@
+{
+  "code": "fr",
+  "metaTitle": "SunMin — Inférence temps réel, robotique et contrôle de fusion",
+  "metaDescription": "SunMin travaille sur les réseaux neuronaux, la robotique avancée et l'énergie de fusion : budgets de latence en temps réel, stabilité du retour d'effort et contrôle des plasmas, avec des notes d'ingénierie ouvertes.",
+  "heroTagAi": "IA",
+  "heroTagRobotics": "Robotique avancée",
+  "heroTagEnergy": "Énergie durable",
+  "heroTitle": "Façonner l'avenir intelligent",
+  "heroDescription": "SunMin associe des réseaux neuronaux de haute dimension à la technologie d'énergie de fusion de nouvelle génération pour bâtir un système de réaction de fusion auto-évolutif et multi-états, offrant un accès mondial à des capacités de calcul ultimes et un soutien énergétique nouveau.",
+  "aboutTitle": "Les travaux de SunMin",
+  "aboutLead": "SunMin est un projet de recherche et d'ingénierie à l'interface du calcul intelligent, de la robotique avancée et de l'énergie de fusion. Ces trois domaines partagent une même question de fond : lorsqu'une machine doit décider sous des contraintes temporelles strictes, comment le système reste-t-il maîtrisable, mesurable et reproductible ?",
+  "aboutParagraphs": [
+    "Côté calcul, nous étudions les conditions du passage des réseaux neuronaux de haute dimension des bancs d'essai hors ligne aux boucles de commande en ligne : budgets de cycle, latences de queue (p99 et p99,9), exécution déterministe et repli en cas de dépassement de délai. La vitesse d'inférence n'a de sens qu'au sein d'une boucle complète capteurs–calcul–action.",
+    "Côté systèmes physiques, la téléopération robotique et le contrôle des plasmas de fusion sont deux formes d'un même problème : les boucles traversent des retards de réseau ou physiques, les actionneurs ont des limites de puissance et de bande passante, et une commande fausse coûte bien plus cher qu'une commande tardive. Nos Notes d'ingénierie publiques exposent le raisonnement, les compromis et les sources derrière ces choix."
+  ],
+  "topicsTitle": "Trois axes de recherche",
+  "topics": [
+    {
+      "title": "Inférence temps réel et réseaux neuronaux",
+      "body": "Déploiement de réseaux neuronaux dans des cycles de commande de l'ordre de la milliseconde : ordonnancement temporel, formes statiques, mémoire préallouée, mesure des latences de queue et dégradation contrôlée.",
+      "linkSlug": "latency-budget",
+      "linkLabel": "Lire (EN) : Le budget de latence de l'inférence"
+    },
+    {
+      "title": "Robotique avancée et retour d'effort",
+      "body": "Stabilité en téléopération avec contact. La variance du temps aller-retour, la passivité et les boucles locales rapprochées pèsent davantage que la seule fréquence de rafraîchissement.",
+      "linkSlug": "force-feedback",
+      "linkLabel": "Lire (EN) : La stabilité du retour d'effort"
+    },
+    {
+      "title": "Énergie de fusion et contrôle des plasmas",
+      "body": "L'ingénierie nécessaire pour passer de l'allumage à un fonctionnement répété : stabilité verticale, coût asymétrique des erreurs de prédiction de disruption, limites des actionneurs et verrouillages de sécurité.",
+      "linkSlug": "plasma-control",
+      "linkLabel": "Lire (EN) : Au-delà du plasma"
+    }
+  ],
+  "notesTitle": "Notes d'ingénierie ouvertes",
+  "notesIntro": "Notes d'ingénierie est la série d'articles techniques longs de SunMin. Chaque article examine un problème précis, propose des critères vérifiables et cite une littérature publique vérifiée.",
+  "notesNotice": "Les articles complets sont publiés en chinois, en anglais et en coréen. Les liens ci-dessous mènent à la version anglaise.",
+  "faqTitle": "Questions fréquentes",
+  "faq": [
+    {
+      "q": "Sur quels domaines techniques SunMin se concentre-t-il ?",
+      "a": "SunMin se concentre sur trois domaines liés : les réseaux neuronaux de haute dimension et l'inférence en temps réel pour boucles de commande, la robotique avancée et la téléopération à retour d'effort, ainsi que l'énergie de fusion et le contrôle des plasmas. Le fil conducteur est la stabilité et le déterminisme sous fortes contraintes temporelles."
+    },
+    {
+      "q": "En quoi cela diffère-t-il des applications classiques d'IA ?",
+      "a": "Les applications classiques d'IA optimisent le débit moyen ou la qualité des réponses. Une boucle de commande doit tenir sa période même dans le pire cas. D'où l'accent sur la latence p99.9, la synchronisation des horloges et les chemins de repli plutôt que sur des scores de modèles isolés."
+    },
+    {
+      "q": "À qui s'adressent les Notes d'ingénierie ?",
+      "a": "Aux ingénieurs en automatique, aux développeurs en robotique, aux spécialistes des plasmas et de l'énergie, ainsi qu'aux chercheurs qui veulent comprendre les limites réelles du déploiement de l'IA en temps réel."
+    },
+    {
+      "q": "Pourquoi citer des publications évaluées par les pairs ?",
+      "a": "Une affirmation d'ingénierie doit pouvoir être vérifiée. Les résultats externes sur l'allumage par fusion, la commande magnétique par apprentissage par renforcement et la passivité en téléopération sont liés à leurs revues et DOI, et distingués des jugements propres à l'équipe."
+    },
+    {
+      "q": "Où lire les articles de SunMin ?",
+      "a": "Tous les articles sont regroupés sur le site : en chinois sur /articles/, en anglais sur /en/articles/ et en coréen sur /ko/articles/. L'interface du site est disponible en dix langues."
+    }
+  ]
+}

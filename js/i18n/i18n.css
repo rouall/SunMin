@@ -117,6 +117,7 @@
     font-size: 12px;
     letter-spacing: 0.3px;
     text-align: start;
+    text-decoration: none;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
 }

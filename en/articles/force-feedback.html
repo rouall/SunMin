@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-locale="en" data-static-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Force-Feedback Stability Is Not a Bandwidth Problem — SunMin</title>
+    <meta name="description" content="When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/en/articles/force-feedback.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/force-feedback.html">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/force-feedback.html">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/force-feedback.html">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/force-feedback.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:title" content="Why Force-Feedback Stability Is Not a Bandwidth Problem">
+    <meta property="og:description" content="When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.">
+    <meta property="og:url" content="https://sunmin.com/en/articles/force-feedback.html">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-10-22">
+    <meta property="article:modified_time" content="2026-12-30">
+    <meta property="article:author" content="https://sunmin.com/">
+    <meta property="article:section" content="Robotics">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Force-Feedback Stability Is Not a Bandwidth Problem">
+    <meta name="twitter:description" content="When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"TechArticle","@id":"https://sunmin.com/en/articles/force-feedback.html#article","headline":"Why Force-Feedback Stability Is Not a Bandwidth Problem","description":"When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.","datePublished":"2026-10-22","dateModified":"2026-12-30","inLanguage":"en","isAccessibleForFree":true,"proficiencyLevel":"Expert","articleSection":"Robotics","mainEntityOfPage":{"@id":"https://sunmin.com/en/articles/force-feedback.html#webpage"},"author":{"@type":"Organization","name":"SunMin","url":"https://sunmin.com/en/"},"publisher":{"@id":"https://sunmin.com/#organization"},"image":{"@type":"ImageObject","url":"https://sunmin.com/og-image.png","width":1200,"height":630},"isPartOf":{"@id":"https://sunmin.com/en/articles/#webpage"},"citation":["https://doi.org/10.1109/9.24201","https://doi.org/10.1109/48.64895"]},{"@type":"WebPage","@id":"https://sunmin.com/en/articles/force-feedback.html#webpage","url":"https://sunmin.com/en/articles/force-feedback.html","name":"Why Force-Feedback Stability Is Not a Bandwidth Problem — SunMin","description":"When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.","inLanguage":"en","isPartOf":{"@id":"https://sunmin.com/#website"},"breadcrumb":{"@id":"https://sunmin.com/en/articles/force-feedback.html#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sunmin.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://sunmin.com/en/articles/"},{"@type":"ListItem","position":3,"name":"Why Force-Feedback Stability Is Not a Bandwidth Problem","item":"https://sunmin.com/en/articles/force-feedback.html"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+</head>
+<body>
+
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/en/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a href="/en/articles/" class="nav-link">All articles</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="article" data-slug="force-feedback" data-lang="en">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">EN</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="Language"><a class="lang-option" href="/articles/force-feedback.html" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/en/articles/force-feedback.html" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto" aria-current="true"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/articles/force-feedback.html" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/en/">Home</a></li>
+                <li><a href="/en/articles/">Articles</a></li>
+                <li aria-current="page">Why Force-Feedback Stability Is Not a Bandwidth Problem</li>
+            </ol>
+        </nav>
+
+        <article class="post-article">
+            <header class="article-head">
+                <span class="eyebrow">Engineering Notes / 02</span>
+                <h1>Why Force-Feedback Stability Is Not a Bandwidth Problem</h1>
+                <p class="article-deck">When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.</p>
+                <div class="article-meta">
+                    <span>Author · SunMin Engineering Team</span><span class="dot" aria-hidden="true">·</span>
+                    <span><time datetime="2026-10-22">22 Oct 2026</time></span><span class="dot" aria-hidden="true">·</span>
+                    <span>10 min read</span><span class="dot" aria-hidden="true">·</span>
+                    <span>Robotics</span>
+                </div>
+            </header>
+
+            <div class="article-body">
+<p>The classic problem of force-feedback teleoperation fits in one sentence: the operator is holding a reality that arrives late.</p>
+
+                <p>In free space, a few hundred milliseconds of delay only makes the robot feel distant. The moment contact with a stiff environment begins, the same delay drives the system into oscillation. The operator grips harder, the oscillation grows; they loosen, and lose the sense of contact. That is not an interface problem. It is a loop problem.</p>
+
+                <h2><span class="sec-num">01</span>What happens at contact</h2>
+
+                <p>Contact stiffness can reach 10<sup>4</sup> N/m or more. Controller gain multiplied by delay becomes a source of positive feedback energy: the operator pushes, force returns late, the hand has already overshot, the correction overshoots again.</p>
+
+                <p>Networked control has a formal treatment for this. Passivity and wave-variable transformation separate transmitted power from transmitted information, trading dissipation for stability. The engineering equivalent is an energy tank: short bursts of energy are permitted, but they must be accounted for, and an overdraft softens the response.</p>
+
+                <h2><span class="sec-num">02</span>Bandwidth and latency are different problems</h2>
+
+                <p>The common misreading is that enough bandwidth solves it. A 1 kHz update rate preserves tactile continuity; stability is set by round-trip delay and, above all, by its variance.</p>
+
+                <p>Jitter hurts more than delay. A loop with a steady 5 ms delay can be tuned. A loop that jumps between 1 and 20 ms cannot, because gain must be chosen for the worst case — and when the worst case arrives often enough, the usable gain falls below what the task requires.</p>
+
+                <h2><span class="sec-num">03</span>Layering is the only practical answer</h2>
+
+                <p>The remote side should not drive the operator's motors directly. The near side holds a 1 kHz local loop; the far side sends reference trajectories and impedance parameters at a lower rate. During contact, the near-side actuator responds from its local model, and the far side corrects slowly.</p>
+
+                <p>The principle compresses to one line: fast things must stay close to the person; accurate things can stay far away.</p>
+
+                <p>Series elastic actuation is the hardware version of the same argument. It turns rigid contact into measurable compliance, exchanging uncontrolled impact for controlled deflection, at the cost of bandwidth and backlash. Whether that trade is worth it depends on how hard the contact is and how much precision the task needs.</p>
+
+                <h2><span class="sec-num">04</span>How to judge a system</h2>
+
+                <p>Free-space tracking error tells you almost nothing. Judge a teleoperation system on contact tasks: peg-in-hole insertion, surface scraping, connector mating.</p>
+
+                <p>Record force overshoot, settling time after contact, the number of operator corrections, and peak contact force in a run. Those numbers are more honest than any quoted latency figure.</p>
+
+                <p>One measure is usually skipped: operator fatigue. On an unstable loop, an operator tends to stop driving from the wrist and start driving from the shoulder within twenty minutes. It never appears in telemetry, but it appears in yield.</p>
+
+                <blockquote><p>What makes touch believable is not a higher refresh rate. It is a loop that honestly reports an object refusing to move.</p></blockquote>
+
+                <section class="references-section" aria-label="References">
+                    <h2>References</h2>
+                    <ol><li><cite>Bilateral control of teleoperators with time delay</cite> — Anderson, R. J., &amp; Spong, M. W.<span class="ref-venue">IEEE Transactions on Automatic Control, 34(5), 1989 · <a href="https://doi.org/10.1109/9.24201" target="_blank" rel="noopener noreferrer">doi.org/10.1109/9.24201</a></span></li><li><cite>Stable adaptive teleoperation</cite> — Niemeyer, G., &amp; Slotine, J.-J. E.<span class="ref-venue">IEEE Journal of Oceanic Engineering, 16(1), 1991 · <a href="https://doi.org/10.1109/48.64895" target="_blank" rel="noopener noreferrer">doi.org/10.1109/48.64895</a></span></li></ol>
+                </section>
+
+                <div class="article-footnote">
+                    <p>Published by the SunMin engineering team. Views are based on public literature and engineering practice; external sources are listed under References. Nothing here constitutes a performance commitment for any specific product.</p>
+                </div>
+            </div>
+        </article>
+
+        <nav class="article-nav" aria-label="All articles">
+            <a class="prev" href="/en/articles/latency-budget.html"><span class="nav-dir">Previous</span><span class="nav-title">Splitting a Millisecond: The Latency Budget of Real-Time Inference</span></a>
+            <a class="next" href="/en/articles/plasma-control.html"><span class="nav-dir">Next</span><span class="nav-title">Beyond the Plasma: Real-Time Control in Fusion Devices</span></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/en/articles/">All articles</a>
+            <span class="footer-sep"> · </span>
+            <a href="/en/">Back to home</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="Language">
+                <a href="/articles/force-feedback.html" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/articles/force-feedback.html" lang="en" hreflang="en" dir="auto" data-lang="en" aria-current="true">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/force-feedback.html" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
+    </footer>
+
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

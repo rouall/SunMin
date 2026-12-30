@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr" data-locale="ko" data-static-lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>엔지니어링 노트 — SunMin</title>
+    <meta name="description" content="실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/ko/articles/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="엔지니어링 노트 — SunMin">
+    <meta property="og:description" content="실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.">
+    <meta property="og:url" content="https://sunmin.com/ko/articles/">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="엔지니어링 노트 — SunMin">
+    <meta name="twitter:description" content="실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"CollectionPage","@id":"https://sunmin.com/ko/articles/#webpage","url":"https://sunmin.com/ko/articles/","name":"엔지니어링 노트 — SunMin","description":"실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.","inLanguage":"ko","isPartOf":{"@id":"https://sunmin.com/#website"},"mainEntity":{"@type":"ItemList","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://sunmin.com/ko/articles/latency-budget.html","name":"1밀리초를 쪼개기: 실시간 추론의 지연 예산"},{"@type":"ListItem","position":2,"url":"https://sunmin.com/ko/articles/force-feedback.html","name":"힘 피드백의 안정성은 대역폭의 문제가 아니다"},{"@type":"ListItem","position":3,"url":"https://sunmin.com/ko/articles/plasma-control.html","name":"플라스마 바깥의 난제"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://sunmin.com/ko/"},{"@type":"ListItem","position":2,"name":"글","item":"https://sunmin.com/ko/articles/"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+</head>
+<body>
+
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/ko/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a href="/ko/articles/" class="nav-link active" aria-current="page">전체 글</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="articles-index" data-lang="ko">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="언어">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">KO</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="언어"><a class="lang-option" href="/articles/" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/en/articles/" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/#notes" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/#notes" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/#notes" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/#notes" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/ko/articles/" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto" aria-current="true"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/#notes" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/#notes" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/#notes" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <nav class="breadcrumb breadcrumb-index" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/ko/">홈</a></li>
+                <li aria-current="page">글</li>
+            </ol>
+        </nav>
+        <section class="list-hero">
+            <span class="eyebrow">SunMin / Notes</span>
+            <h1>엔지니어링 노트</h1>
+            <p>실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.</p>
+        </section>
+
+        <ol class="post-list">
+            <li class="post-item">
+                <span class="post-index">01</span>
+                <div>
+                    <h2><a href="/ko/articles/latency-budget.html">1밀리초를 쪼개기: 실시간 추론의 지연 예산</a></h2>
+                    <p class="post-deck">제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.</p>
+                    <div class="post-meta"><time datetime="2026-09-18">2026-09-18</time><span class="dot" aria-hidden="true">·</span><span>약 11분</span><span class="dot" aria-hidden="true">·</span><span>실시간 시스템</span></div>
+                    <a class="post-more" href="/ko/articles/latency-budget.html">글 읽기 →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">02</span>
+                <div>
+                    <h2><a href="/ko/articles/force-feedback.html">힘 피드백의 안정성은 대역폭의 문제가 아니다</a></h2>
+                    <p class="post-deck">조작자의 손이 떨리기 시작할 때, 대개 네트워크가 느린 것이 아니다. 회로가 정직하지 않은 것이다.</p>
+                    <div class="post-meta"><time datetime="2026-10-22">2026-10-22</time><span class="dot" aria-hidden="true">·</span><span>약 10분</span><span class="dot" aria-hidden="true">·</span><span>로보틱스</span></div>
+                    <a class="post-more" href="/ko/articles/force-feedback.html">글 읽기 →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">03</span>
+                <div>
+                    <h2><a href="/ko/articles/plasma-control.html">플라스마 바깥의 난제</a></h2>
+                    <p class="post-deck">점화 성공은 시작일 뿐이다. 핵융합의 산업화를 결정하는 것은 진단 지연, 액추에이터 응답, 안전 인터록, 그리고 한 번의 오판이 치르는 비용이다.</p>
+                    <div class="post-meta"><time datetime="2026-12-04">2026-12-04</time><span class="dot" aria-hidden="true">·</span><span>약 12분</span><span class="dot" aria-hidden="true">·</span><span>에너지</span></div>
+                    <a class="post-more" href="/ko/articles/plasma-control.html">글 읽기 →</a>
+                </div>
+            </li>
+        </ol>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/ko/">홈으로</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="언어">
+                <a href="/articles/" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/articles/" lang="en" hreflang="en" dir="auto" data-lang="en">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/" lang="ko" hreflang="ko" dir="auto" data-lang="ko" aria-current="true">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
+    </footer>
+
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

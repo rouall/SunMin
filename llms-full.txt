@@ -1,0 +1,194 @@
+# SunMin — Full Text Compendium (English)
+
+This file bundles the full English texts of SunMin's Engineering Notes for machine readers. Each article also has complete Chinese and Korean editions at the URLs listed below.
+
+Canonical site: https://sunmin.com/
+Source: https://github.com/rouall/SunMin
+
+---
+
+# Splitting a Millisecond: The Latency Budget of Real-Time Inference
+
+- Canonical (EN): https://sunmin.com/en/articles/latency-budget.html
+- 中文版本: https://sunmin.com/articles/latency-budget.html (把一毫秒拆开：实时推理的延迟预算)
+- 한국어 버전: https://sunmin.com/ko/articles/latency-budget.html (1밀리초를 쪼개기: 실시간 추론의 지연 예산)
+- Published: 2026-09-18 | Updated: 2026-12-30
+- Author: SunMin Engineering Team (https://sunmin.com/)
+
+Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.
+
+Control engineers habitually quote mean latency. A control system has to answer for the worst case. The distance between those two numbers is usually the distance between a demonstration and a deployment.
+
+                Take a joint controller running at 1 kHz. Each cycle gets one millisecond. That number is not a performance target; it is a budget, and every entry in it has to be named — including the entries that never appear in your code.
+
+                
+
+## The budget, item by item
+
+                Here is where a typical cycle goes. The figures are engineering ranges, not measurements from a specific machine:
+
+                
+
+| Stage | Typical cost |
+| --- | --- |
+| Sensor sampling and time sync | 50–150 µs |
+| Bus transfer and protocol overhead | 20–100 µs |
+| Preprocessing and inference | 200–500 µs |
+| Jitter reserve | 150–300 µs |
+| Command dispatch and drive response | 100–200 µs |
+
+                Add it up and the model rarely owns half the cycle; in safety-related loops, a third is already generous. The conclusion is blunt: shrinking the network helps, but the ceiling on that gain sits far below the gain from removing uncertainty elsewhere in the chain.
+
+                
+
+## The mean is a poor witness
+
+                Inference latency is right-skewed. Batching, dynamic shapes, allocator behaviour, interrupt coalescing, clock throttling — any one of them can push p99 to several times the mean. A control loop does not stay stable because p50 looks good.
+
+                Worse, much of that jitter comes from optimizations. Trade-offs that make sense for throughput are often a net loss inside a control loop: batching raises utilization and adds queueing; asynchronous execution raises concurrency and gives up determinism; adaptive batching fills a batch by arrival time and leaves the worst case unbounded.
+
+                
+
+## Determinism is designed, not purchased
+
+                Time-triggered beats event-triggered. Fixed period, fixed phase — jitter becomes something you can measure, compress, and write into an acceptance criterion. Event-triggered systems are not disqualified, but proving their worst case costs work that rarely appears in anyone's schedule.
+
+                The techniques that buy determinism on the inference side are unglamorous: static shapes, preallocated memory, graph-mode execution, fixed precision and fixed kernel selection, and disabling runtime optimizations that reorder execution. Those constraints usually pay back more than another round of model compression.
+
+                Warm-up belongs in the budget too. The first pass includes compilation and loading; steady state arrives later. Acceptance testing that skips a cold start is only describing a machine that is already warm.
+
+                
+
+## Replace confidence with measurement
+
+                Timestamps must come from hardware. Application-level timestamps hide driver, DMA, and scheduler costs, and those are precisely where control is lost.
+
+                Write the acceptance criteria as numbers: over N hours, cycle jitter below X microseconds, p99.9 below Y microseconds, zero overruns. A system that cannot state those three numbers is not real-time, whatever the datasheet says.
+
+                Then define the degradation path. Every inference-dependent loop must answer one question: when inference misses its deadline, whose command does the actuator follow? A loop with an answer is a control system. A loop without one is a demonstration.
+
+                
+
+> A control loop's reliability is set not by its fastest stage, but by its slowest and least certain one.
+
+## References
+
+- Kopetz, H., & Bauer, G. (Proceedings of the IEEE, 91(1), 2003): The time-triggered architecture. https://doi.org/10.1109/jproc.2002.805821
+
+---
+
+# Why Force-Feedback Stability Is Not a Bandwidth Problem
+
+- Canonical (EN): https://sunmin.com/en/articles/force-feedback.html
+- 中文版本: https://sunmin.com/articles/force-feedback.html (力反馈的稳定性，不在带宽上)
+- 한국어 버전: https://sunmin.com/ko/articles/force-feedback.html (힘 피드백의 안정성은 대역폭의 문제가 아니다)
+- Published: 2026-10-22 | Updated: 2026-12-30
+- Author: SunMin Engineering Team (https://sunmin.com/)
+
+When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.
+
+The classic problem of force-feedback teleoperation fits in one sentence: the operator is holding a reality that arrives late.
+
+                In free space, a few hundred milliseconds of delay only makes the robot feel distant. The moment contact with a stiff environment begins, the same delay drives the system into oscillation. The operator grips harder, the oscillation grows; they loosen, and lose the sense of contact. That is not an interface problem. It is a loop problem.
+
+                
+
+## What happens at contact
+
+                Contact stiffness can reach 104 N/m or more. Controller gain multiplied by delay becomes a source of positive feedback energy: the operator pushes, force returns late, the hand has already overshot, the correction overshoots again.
+
+                Networked control has a formal treatment for this. Passivity and wave-variable transformation separate transmitted power from transmitted information, trading dissipation for stability. The engineering equivalent is an energy tank: short bursts of energy are permitted, but they must be accounted for, and an overdraft softens the response.
+
+                
+
+## Bandwidth and latency are different problems
+
+                The common misreading is that enough bandwidth solves it. A 1 kHz update rate preserves tactile continuity; stability is set by round-trip delay and, above all, by its variance.
+
+                Jitter hurts more than delay. A loop with a steady 5 ms delay can be tuned. A loop that jumps between 1 and 20 ms cannot, because gain must be chosen for the worst case — and when the worst case arrives often enough, the usable gain falls below what the task requires.
+
+                
+
+## Layering is the only practical answer
+
+                The remote side should not drive the operator's motors directly. The near side holds a 1 kHz local loop; the far side sends reference trajectories and impedance parameters at a lower rate. During contact, the near-side actuator responds from its local model, and the far side corrects slowly.
+
+                The principle compresses to one line: fast things must stay close to the person; accurate things can stay far away.
+
+                Series elastic actuation is the hardware version of the same argument. It turns rigid contact into measurable compliance, exchanging uncontrolled impact for controlled deflection, at the cost of bandwidth and backlash. Whether that trade is worth it depends on how hard the contact is and how much precision the task needs.
+
+                
+
+## How to judge a system
+
+                Free-space tracking error tells you almost nothing. Judge a teleoperation system on contact tasks: peg-in-hole insertion, surface scraping, connector mating.
+
+                Record force overshoot, settling time after contact, the number of operator corrections, and peak contact force in a run. Those numbers are more honest than any quoted latency figure.
+
+                One measure is usually skipped: operator fatigue. On an unstable loop, an operator tends to stop driving from the wrist and start driving from the shoulder within twenty minutes. It never appears in telemetry, but it appears in yield.
+
+                
+
+> What makes touch believable is not a higher refresh rate. It is a loop that honestly reports an object refusing to move.
+
+## References
+
+- Anderson, R. J., & Spong, M. W. (IEEE Transactions on Automatic Control, 34(5), 1989): Bilateral control of teleoperators with time delay. https://doi.org/10.1109/9.24201
+- Niemeyer, G., & Slotine, J.-J. E. (IEEE Journal of Oceanic Engineering, 16(1), 1991): Stable adaptive teleoperation. https://doi.org/10.1109/48.64895
+
+---
+
+# Beyond the Plasma: Real-Time Control in Fusion Devices
+
+- Canonical (EN): https://sunmin.com/en/articles/plasma-control.html
+- 中文版本: https://sunmin.com/articles/plasma-control.html (等离子体之外的难点)
+- 한국어 버전: https://sunmin.com/ko/articles/plasma-control.html (플라스마 바깥의 난제)
+- Published: 2026-12-04 | Updated: 2026-12-30
+- Author: SunMin Engineering Team (https://sunmin.com/)
+
+Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response, safety interlocks — and the cost of one wrong call.
+
+In December 2022, the National Ignition Facility produced a fusion target gain above one for the first time. The press called it a milestone. Engineers asked three other questions: how many shots per second, when does this run continuously, and who guarantees the next attempt does not damage the machine.
+
+                Textbooks on tokamak control tend to cover equilibrium and shape. What actually stops a device, and what damages components, is mostly transients. They unfold over milliseconds to tens of milliseconds. Plasma physics still matters at that timescale, but the deciding factors are usually diagnostics, actuators, and real-time software.
+
+                
+
+## Vertical instability
+
+                A vertically elongated plasma is unstable in the vertical direction, with growth times on the order of milliseconds. The control loop must reconstruct the equilibrium from magnetic probe signals in real time, then drive a dedicated set of coils.
+
+                The binding constraint is not compute. Diagnostics have latency, power supplies have response times, coils have voltage and current limits. By the time the displacement is computed cleanly, it has moved an order of magnitude further. However elegant the control law, it can only work within the bandwidth physics allows.
+
+                
+
+## What a disruption costs
+
+                A disruption is a rapid loss of plasma current, accompanied by large electromagnetic loads, localized heat deposition, and runaway electrons. The prediction window is typically tens of milliseconds, and the available responses are limited: impurity injection, pellet injection, fast shutdown.
+
+                The hard part is that false alarms and missed alarms are not priced equally. A false shutdown costs machine time and a block of the experimental plan. A missed one costs the first wall, and sometimes months of downtime. A model that advertises accuracy without discussing the relative cost of both error types has not yet entered an engineering conversation.
+
+                
+
+## Machine learning is both attractive and dangerous here
+
+                Also in 2022, DeepMind and EPFL demonstrated reinforcement learning for plasma shape and position control on TCV. The result is real, and so are its preconditions: a single device, a bounded operating regime, simulation-based pretraining, and a safety envelope underneath.
+
+                Move that controller to a new machine and the distribution shifts: different diagnostic layout, different actuators, a different first-wall condition. The failure modes are not gentle either. A controller can learn a mode of operation that lowers a loss function for a while and erodes components in the process. It will not mention this.
+
+                
+
+## Real-time software is underrated
+
+                Within one control cycle, equilibrium reconstruction, anomaly detection, actuator allocation, and safety interlocks share the same deadline. A few tens of microseconds of overrun means nothing in plasma physics, is a hiccup in software, and can be a lost shot on the machine.
+
+                This is why fusion teams increasingly look like systems teams: someone owns clock synchronization, someone owns time alignment across diagnostics, and someone decides, when timing goes wrong, what degrades, what holds, and what trips.
+
+                
+
+> Fusion's engineering bottleneck is moving from ignition to repetition, maintainability, and demonstrable safety.
+
+## References
+
+- Abu-Shawareh, H., et al. (Physical Review Letters, 132, 2024): Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment. https://doi.org/10.1103/PhysRevLett.132.065102
+- Degrave, J., et al. (Nature, 602, 2022): Magnetic control of tokamak plasmas through deep reinforcement learning. https://doi.org/10.1038/s41586-021-04301-9

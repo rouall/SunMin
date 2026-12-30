@@ -1,0 +1,26 @@
+name: SEO & GEO Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify generated pages and machine files are in sync
+        run: python3 scripts/build_seo.py --check
+
+      - name: Validate canonical, hreflang, sitemap, JSON-LD, links and robots
+        run: python3 scripts/validate_seo.py

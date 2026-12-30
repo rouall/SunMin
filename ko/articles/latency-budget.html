@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr" data-locale="ko" data-static-lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1밀리초를 쪼개기: 실시간 추론의 지연 예산 — SunMin</title>
+    <meta name="description" content="제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/ko/articles/latency-budget.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/latency-budget.html">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/latency-budget.html">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/latency-budget.html">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/latency-budget.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="1밀리초를 쪼개기: 실시간 추론의 지연 예산">
+    <meta property="og:description" content="제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.">
+    <meta property="og:url" content="https://sunmin.com/ko/articles/latency-budget.html">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-09-18">
+    <meta property="article:modified_time" content="2026-12-30">
+    <meta property="article:author" content="https://sunmin.com/">
+    <meta property="article:section" content="실시간 시스템">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1밀리초를 쪼개기: 실시간 추론의 지연 예산">
+    <meta name="twitter:description" content="제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"TechArticle","@id":"https://sunmin.com/ko/articles/latency-budget.html#article","headline":"1밀리초를 쪼개기: 실시간 추론의 지연 예산","description":"제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.","datePublished":"2026-09-18","dateModified":"2026-12-30","inLanguage":"ko","isAccessibleForFree":true,"proficiencyLevel":"Expert","articleSection":"실시간 시스템","mainEntityOfPage":{"@id":"https://sunmin.com/ko/articles/latency-budget.html#webpage"},"author":{"@type":"Organization","name":"SunMin","url":"https://sunmin.com/ko/"},"publisher":{"@id":"https://sunmin.com/#organization"},"image":{"@type":"ImageObject","url":"https://sunmin.com/og-image.png","width":1200,"height":630},"isPartOf":{"@id":"https://sunmin.com/ko/articles/#webpage"},"citation":["https://doi.org/10.1109/jproc.2002.805821"]},{"@type":"WebPage","@id":"https://sunmin.com/ko/articles/latency-budget.html#webpage","url":"https://sunmin.com/ko/articles/latency-budget.html","name":"1밀리초를 쪼개기: 실시간 추론의 지연 예산 — SunMin","description":"제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.","inLanguage":"ko","isPartOf":{"@id":"https://sunmin.com/#website"},"breadcrumb":{"@id":"https://sunmin.com/ko/articles/latency-budget.html#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://sunmin.com/ko/"},{"@type":"ListItem","position":2,"name":"글","item":"https://sunmin.com/ko/articles/"},{"@type":"ListItem","position":3,"name":"1밀리초를 쪼개기: 실시간 추론의 지연 예산","item":"https://sunmin.com/ko/articles/latency-budget.html"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+</head>
+<body>
+
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/ko/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a href="/ko/articles/" class="nav-link">전체 글</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="article" data-slug="latency-budget" data-lang="ko">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="언어">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">KO</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="언어"><a class="lang-option" href="/articles/latency-budget.html" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/en/articles/latency-budget.html" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/ko/articles/latency-budget.html" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto" aria-current="true"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/ko/">홈</a></li>
+                <li><a href="/ko/articles/">글</a></li>
+                <li aria-current="page">1밀리초를 쪼개기: 실시간 추론의 지연 예산</li>
+            </ol>
+        </nav>
+
+        <article class="post-article">
+            <header class="article-head">
+                <span class="eyebrow">엔지니어링 노트 / 01</span>
+                <h1>1밀리초를 쪼개기: 실시간 추론의 지연 예산</h1>
+                <p class="article-deck">제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.</p>
+                <div class="article-meta">
+                    <span>저자 · SunMin 엔지니어링 팀</span><span class="dot" aria-hidden="true">·</span>
+                    <span><time datetime="2026-09-18">2026-09-18</time></span><span class="dot" aria-hidden="true">·</span>
+                    <span>약 11분</span><span class="dot" aria-hidden="true">·</span>
+                    <span>실시간 시스템</span>
+                </div>
+            </header>
+
+            <div class="article-body">
+<p>제어 엔지니어는 지연을 이야기할 때 평균값을 먼저 꺼내는 습관이 있다. 제어 시스템의 인수 조건은 최악값으로만 판정된다. 두 숫자 사이의 거리가 대개 시연과 배포 사이의 거리다.</p>
+
+                <p>1kHz로 도는 관절 제어기를 예로 들면, 한 주기에 1ms가 주어진다. 이 숫자는 성능 지표가 아니라 예산이다. 예산이라면 모든 항목에 이름을 붙여야 하고, 코드에 없는 항목도 포함된다.</p>
+
+                <h2><span class="sec-num">01</span>예산표</h2>
+
+                <p>일반적인 주기의 비용을 펼쳐 보자. 아래 값은 엔지니어링 경험 범위이며 특정 장비의 측정값이 아니다.</p>
+
+                <div class="article-table-wrap">
+                    <table>
+                        <caption>1ms 주기 내 비용 배분(예시)</caption>
+                        <thead>
+                            <tr><th scope="col">단계</th><th scope="col">일반적 비용</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>센서 샘플링·시간 동기</td><td>50–150 µs</td></tr>
+                            <tr><td>버스 전송·프로토콜 오버헤드</td><td>20–100 µs</td></tr>
+                            <tr><td>전처리·추론</td><td>200–500 µs</td></tr>
+                            <tr><td>지터 여유</td><td>150–300 µs</td></tr>
+                            <tr><td>명령 전달·드라이브 응답</td><td>100–200 µs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>합계를 보면 모델에 돌아가는 몫은 대개 절반을 넘지 않는다. 안전 관련 회로라면 3분의 1이면 넉넉하다. 결론은 단순하다. 네트워크를 줄이는 일은 분명 도움이 되지만, 그 상한은 체인 다른 곳의 불확실성을 없앨 때 얻는 이득보다 훨씬 낮다.</p>
+
+                <h2><span class="sec-num">02</span>평균은 증인이 되지 못한다</h2>
+
+                <p>추론 지연 분포는 오른쪽으로 치우쳐 있다. 배칭, 동적 형상, 메모리 할당, 인터럽트 병합, 클록 스로틀링 가운데 하나만 작동해도 p99는 평균의 몇 배가 된다. p50이 좋다고 해서 제어 루프가 p99에서 버티는 것은 아니다.</p>
+
+                <p>더 곤란한 점은 그 지터가 대부분 <em>최적화</em>에서 온다는 것이다. 처리량을 위한 선택은 제어 루프 안에서 손실이 되는 경우가 많다. 배칭은 활용도를 올리고 큐잉을 더한다. 비동기 실행은 동시성을 올리고 결정성을 포기한다. 적응형 배칭은 도착 시각으로 배치를 채우고 최악 지연의 상한을 없앤다.</p>
+
+                <h2><span class="sec-num">03</span>결정성은 설계에서 나온다</h2>
+
+                <p>시간 트리거가 이벤트 트리거보다 낫다. 고정 주기, 고정 위상이면 지터를 측정하고 줄이고 인수 조건에 쓸 수 있다. 이벤트 트리거가 불가능한 것은 아니지만, 최악 조건을 증명하는 비용이 붙고 그 비용은 대개 일정에 잡혀 있지 않다.</p>
+
+                <p>추론 쪽에서 결정성을 얻는 수단은 화려하지 않다. 정적 형상, 사전 할당 메모리, 그래프 모드 실행, 고정 정밀도와 고정 커널, 실행 순서를 바꾸는 런타임 최적화의 비활성화. 이런 제약이 주는 이득은 모델 압축을 한 번 더 돌리는 것보다 큰 경우가 많다.</p>
+
+                <p>웜업도 예산에 들어간다. 첫 실행에는 컴파일과 로딩이 포함되고, 두 번째부터 안정 상태에 가까워진다. 콜드 스타트를 빼고 한 인수 시험은 이미 데워진 기계를 설명할 뿐이다.</p>
+
+                <h2><span class="sec-num">04</span>확신 대신 측정</h2>
+
+                <p>타임스탬프는 하드웨어에서 와야 한다. 애플리케이션 계층의 계측은 드라이버, DMA, 스케줄러 비용을 가린다. 통제를 잃는 지점이 바로 그곳이다.</p>
+
+                <p>인수 조건은 숫자로 쓴다. N시간 연속으로 주기 지터 X마이크로초 이하, p99.9 Y마이크로초 이하, 초과 0회. 이 세 숫자를 말하지 못하는 시스템은 데이터시트와 무관하게 실시간이 아니다.</p>
+
+                <p>마지막은 열화 경로다. 추론에 의존하는 모든 루프는 한 가지 질문에 답해야 한다. 추론이 데드라인을 놓쳤을 때 액추에이터는 누구의 명령을 따르는가. 답이 있으면 제어 시스템이고, 없으면 시연이다.</p>
+
+                <blockquote><p>제어 루프의 신뢰성은 가장 빠른 단계가 아니라, 가장 느리고 가장 불확실한 단계가 결정한다.</p></blockquote>
+
+                <section class="references-section" aria-label="참고 문헌">
+                    <h2>참고 문헌</h2>
+                    <ol><li><cite>The time-triggered architecture</cite> — Kopetz, H., &amp; Bauer, G.<span class="ref-venue">Proceedings of the IEEE, 91(1), 2003 · <a href="https://doi.org/10.1109/jproc.2002.805821" target="_blank" rel="noopener noreferrer">doi.org/10.1109/jproc.2002.805821</a></span></li></ol>
+                </section>
+
+                <div class="article-footnote">
+                    <p>SunMin 엔지니어링 팀이 공개하는 기술 노트입니다. 내용은 공개 문헌과 엔지니어링 실무에 근거하며 외부 출처는 참고 문헌에 표기했습니다. 특정 제품의 성능을 보증하지 않습니다.</p>
+                </div>
+            </div>
+        </article>
+
+        <nav class="article-nav" aria-label="전체 글">
+            
+            <a class="next" href="/ko/articles/force-feedback.html"><span class="nav-dir">다음 글</span><span class="nav-title">힘 피드백의 안정성은 대역폭의 문제가 아니다</span></a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/ko/articles/">전체 글</a>
+            <span class="footer-sep"> · </span>
+            <a href="/ko/">홈으로</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="언어">
+                <a href="/articles/latency-budget.html" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/articles/latency-budget.html" lang="en" hreflang="en" dir="auto" data-lang="en">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/latency-budget.html" lang="ko" hreflang="ko" dir="auto" data-lang="ko" aria-current="true">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
+    </footer>
+
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

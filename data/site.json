@@ -1,0 +1,309 @@
+{
+  "domain": "https://sunmin.com",
+  "siteName": "SunMin",
+  "githubRepo": "https://github.com/rouall/SunMin",
+  "brandHomepage": "https://sunmin.com/",
+  "defaultLanguage": "zh",
+  "fallbackLanguage": "zh",
+  "languages": [
+    {
+      "code": "zh",
+      "bcp47": "zh-CN",
+      "ogLocale": "zh_CN",
+      "dir": "ltr",
+      "nativeName": "中文",
+      "url": "/"
+    },
+    {
+      "code": "en",
+      "bcp47": "en",
+      "ogLocale": "en_US",
+      "dir": "ltr",
+      "nativeName": "English",
+      "url": "/en/"
+    },
+    {
+      "code": "es",
+      "bcp47": "es",
+      "ogLocale": "es_ES",
+      "dir": "ltr",
+      "nativeName": "Español",
+      "url": "/es/"
+    },
+    {
+      "code": "de",
+      "bcp47": "de",
+      "ogLocale": "de_DE",
+      "dir": "ltr",
+      "nativeName": "Deutsch",
+      "url": "/de/"
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar",
+      "ogLocale": "ar_AR",
+      "dir": "rtl",
+      "nativeName": "العربية",
+      "url": "/ar/"
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru",
+      "ogLocale": "ru_RU",
+      "dir": "ltr",
+      "nativeName": "Русский",
+      "url": "/ru/"
+    },
+    {
+      "code": "ko",
+      "bcp47": "ko",
+      "ogLocale": "ko_KR",
+      "dir": "ltr",
+      "nativeName": "한국어",
+      "url": "/ko/"
+    },
+    {
+      "code": "pt",
+      "bcp47": "pt",
+      "ogLocale": "pt_PT",
+      "dir": "ltr",
+      "nativeName": "Português",
+      "url": "/pt/"
+    },
+    {
+      "code": "fr",
+      "bcp47": "fr",
+      "ogLocale": "fr_FR",
+      "dir": "ltr",
+      "nativeName": "Français",
+      "url": "/fr/"
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja",
+      "ogLocale": "ja_JP",
+      "dir": "ltr",
+      "nativeName": "日本語",
+      "url": "/ja/"
+    }
+  ],
+  "articleLanguages": [
+    "zh",
+    "en",
+    "ko"
+  ],
+  "articles": [
+    {
+      "slug": "latency-budget",
+      "datePublished": "2026-09-18",
+      "dateModified": "2026-12-30",
+      "isoDate": "2026-09-18",
+      "urls": {
+        "zh": "/articles/latency-budget.html",
+        "en": "/en/articles/latency-budget.html",
+        "ko": "/ko/articles/latency-budget.html"
+      },
+      "topicKeys": [
+        "ai",
+        "realtime"
+      ],
+      "references": [
+        {
+          "authors": "Kopetz, H., & Bauer, G.",
+          "title": "The time-triggered architecture",
+          "venue": "Proceedings of the IEEE, 91(1), 2003",
+          "doi": "https://doi.org/10.1109/jproc.2002.805821"
+        }
+      ],
+      "locales": {
+        "zh": {
+          "h1": "把一毫秒拆开：实时推理的延迟预算",
+          "deck": "控制周期一旦确定，推理就不再是“跑得快不快”的问题，而是“最坏情况能不能兑现”的问题。",
+          "dateLabel": "2026-09-18",
+          "readLabel": "约 11 分钟",
+          "topic": "实时系统"
+        },
+        "en": {
+          "h1": "Splitting a Millisecond: The Latency Budget of Real-Time Inference",
+          "deck": "Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.",
+          "dateLabel": "18 Sep 2026",
+          "readLabel": "11 min read",
+          "topic": "Real-time systems"
+        },
+        "ko": {
+          "h1": "1밀리초를 쪼개기: 실시간 추론의 지연 예산",
+          "deck": "제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.",
+          "dateLabel": "2026-09-18",
+          "readLabel": "약 11분",
+          "topic": "실시간 시스템"
+        }
+      }
+    },
+    {
+      "slug": "force-feedback",
+      "datePublished": "2026-10-22",
+      "dateModified": "2026-12-30",
+      "isoDate": "2026-10-22",
+      "urls": {
+        "zh": "/articles/force-feedback.html",
+        "en": "/en/articles/force-feedback.html",
+        "ko": "/ko/articles/force-feedback.html"
+      },
+      "topicKeys": [
+        "robotics"
+      ],
+      "references": [
+        {
+          "authors": "Anderson, R. J., & Spong, M. W.",
+          "title": "Bilateral control of teleoperators with time delay",
+          "venue": "IEEE Transactions on Automatic Control, 34(5), 1989",
+          "doi": "https://doi.org/10.1109/9.24201"
+        },
+        {
+          "authors": "Niemeyer, G., & Slotine, J.-J. E.",
+          "title": "Stable adaptive teleoperation",
+          "venue": "IEEE Journal of Oceanic Engineering, 16(1), 1991",
+          "doi": "https://doi.org/10.1109/48.64895"
+        }
+      ],
+      "locales": {
+        "zh": {
+          "h1": "力反馈的稳定性，不在带宽上",
+          "deck": "遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。",
+          "dateLabel": "2026-10-22",
+          "readLabel": "约 10 分钟",
+          "topic": "机器人"
+        },
+        "en": {
+          "h1": "Why Force-Feedback Stability Is Not a Bandwidth Problem",
+          "deck": "When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.",
+          "dateLabel": "22 Oct 2026",
+          "readLabel": "10 min read",
+          "topic": "Robotics"
+        },
+        "ko": {
+          "h1": "힘 피드백의 안정성은 대역폭의 문제가 아니다",
+          "deck": "조작자의 손이 떨리기 시작할 때, 대개 네트워크가 느린 것이 아니다. 회로가 정직하지 않은 것이다.",
+          "dateLabel": "2026-10-22",
+          "readLabel": "약 10분",
+          "topic": "로보틱스"
+        }
+      }
+    },
+    {
+      "slug": "plasma-control",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-30",
+      "isoDate": "2026-12-04",
+      "urls": {
+        "zh": "/articles/plasma-control.html",
+        "en": "/en/articles/plasma-control.html",
+        "ko": "/ko/articles/plasma-control.html"
+      },
+      "topicKeys": [
+        "energy",
+        "realtime"
+      ],
+      "references": [
+        {
+          "authors": "Abu-Shawareh, H., et al.",
+          "title": "Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment",
+          "venue": "Physical Review Letters, 132, 2024",
+          "doi": "https://doi.org/10.1103/PhysRevLett.132.065102"
+        },
+        {
+          "authors": "Degrave, J., et al.",
+          "title": "Magnetic control of tokamak plasmas through deep reinforcement learning",
+          "venue": "Nature, 602, 2022",
+          "doi": "https://doi.org/10.1038/s41586-021-04301-9"
+        }
+      ],
+      "locales": {
+        "zh": {
+          "h1": "等离子体之外的难点",
+          "deck": "点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。",
+          "dateLabel": "2026-12-04",
+          "readLabel": "约 12 分钟",
+          "topic": "能源"
+        },
+        "en": {
+          "h1": "Beyond the Plasma: Real-Time Control in Fusion Devices",
+          "deck": "Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response, safety interlocks — and the cost of one wrong call.",
+          "dateLabel": "4 Dec 2026",
+          "readLabel": "12 min read",
+          "topic": "Energy"
+        },
+        "ko": {
+          "h1": "플라스마 바깥의 난제",
+          "deck": "점화 성공은 시작일 뿐이다. 핵융합의 산업화를 결정하는 것은 진단 지연, 액추에이터 응답, 안전 인터록, 그리고 한 번의 오판이 치르는 비용이다.",
+          "dateLabel": "2026-12-04",
+          "readLabel": "약 12분",
+          "topic": "에너지"
+        }
+      }
+    }
+  ],
+  "ui": {
+    "zh": {
+      "series": "工程札记",
+      "allArticles": "全部文章",
+      "readArticle": "阅读全文",
+      "backHome": "返回首页",
+      "prev": "上一篇",
+      "next": "下一篇",
+      "related": "继续阅读",
+      "references": "参考资料",
+      "authorLabel": "作者",
+      "authorName": "SunMin 工程团队",
+      "publishedLabel": "发布于",
+      "updatedLabel": "更新于",
+      "breadcrumbHome": "首页",
+      "breadcrumbArticles": "文章",
+      "intro": "关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。",
+      "sourceNote": "本文为 SunMin 工程团队的公开技术札记。文中观点基于公开文献与工程实践，外部引用见参考资料；本文不构成任何具体产品的性能承诺。",
+      "footerTagline": "实时系统 · 机器人控制 · 聚变能源工程札记",
+      "languageNavLabel": "语言"
+    },
+    "en": {
+      "series": "Engineering Notes",
+      "allArticles": "All articles",
+      "readArticle": "Read article",
+      "backHome": "Back to home",
+      "prev": "Previous",
+      "next": "Next",
+      "related": "Further reading",
+      "references": "References",
+      "authorLabel": "Author",
+      "authorName": "SunMin Engineering Team",
+      "publishedLabel": "Published",
+      "updatedLabel": "Updated",
+      "breadcrumbHome": "Home",
+      "breadcrumbArticles": "Articles",
+      "intro": "Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.",
+      "sourceNote": "Published by the SunMin engineering team. Views are based on public literature and engineering practice; external sources are listed under References. Nothing here constitutes a performance commitment for any specific product.",
+      "footerTagline": "Notes on real-time systems, robot control, and fusion energy",
+      "languageNavLabel": "Language"
+    },
+    "ko": {
+      "series": "엔지니어링 노트",
+      "allArticles": "전체 글",
+      "readArticle": "글 읽기",
+      "backHome": "홈으로",
+      "prev": "이전 글",
+      "next": "다음 글",
+      "related": "함께 읽기",
+      "references": "참고 문헌",
+      "authorLabel": "저자",
+      "authorName": "SunMin 엔지니어링 팀",
+      "publishedLabel": "게시일",
+      "updatedLabel": "수정일",
+      "breadcrumbHome": "홈",
+      "breadcrumbArticles": "글",
+      "intro": "실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.",
+      "sourceNote": "SunMin 엔지니어링 팀이 공개하는 기술 노트입니다. 내용은 공개 문헌과 엔지니어링 실무에 근거하며 외부 출처는 참고 문헌에 표기했습니다. 특정 제품의 성능을 보증하지 않습니다.",
+      "footerTagline": "실시간 시스템 · 로봇 제어 · 핵융합 에너지 노트",
+      "languageNavLabel": "언어"
+    }
+  },
+  "lastmod": "2026-12-30"
+}

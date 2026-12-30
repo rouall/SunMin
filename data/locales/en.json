@@ -1,0 +1,62 @@
+{
+  "code": "en",
+  "metaTitle": "SunMin — Real-Time Inference, Robotics & Fusion Control",
+  "metaDescription": "SunMin works on neural networks, advanced robotics and fusion energy engineering: real-time inference latency budgets, force-feedback stability and plasma control, with open engineering notes.",
+  "heroTagAi": "AI",
+  "heroTagRobotics": "Advanced Robotics",
+  "heroTagEnergy": "Sustainable Energy",
+  "heroTitle": "Engineering the Intelligent Future",
+  "heroDescription": "SunMin integrates high-dimensional neural networks with next-generation fusion energy technology to build a self-evolving, all-state fusion reaction system, providing global access to ultimate computing capabilities and new energy support.",
+  "aboutTitle": "What SunMin Works On",
+  "aboutLead": "SunMin is a research and engineering project working across intelligent computing, advanced robotics, and fusion energy. These fields share one underlying problem: when a machine must decide within strict time limits, how does the system stay controllable, measurable, and reproducible?",
+  "aboutParagraphs": [
+    "On the computing side, we study what it takes for high-dimensional neural networks to move from offline benchmarks into online control loops: cycle budgets, tail latency (p99 and p99.9), deterministic execution, and timeout fallbacks. Inference speed only means something inside a complete sense–compute–act loop.",
+    "On the physical side, robotic teleoperation and fusion plasma control are two versions of the same problem: loops cross network or physical delay, actuators have power and bandwidth limits, and one wrong command costs far more than one late one. Through our public Engineering Notes, SunMin documents the reasoning, trade-offs, and cited sources behind these judgments."
+  ],
+  "topicsTitle": "Three Areas of Focus",
+  "topics": [
+    {
+      "title": "Real-Time Inference & Neural Networks",
+      "body": "How neural networks run inside millisecond control cycles: time-triggered scheduling, static shapes and preallocated memory, tail-latency measurement, and safe degradation when deadlines are missed.",
+      "linkSlug": "latency-budget",
+      "linkLabel": "Read: The latency budget of real-time inference"
+    },
+    {
+      "title": "Advanced Robotics & Force Feedback",
+      "body": "Stability in contact-rich teleoperation. Round-trip delay variance, passivity constraints, and local near-side loops shape contact stability far more directly than raw refresh rate.",
+      "linkSlug": "force-feedback",
+      "linkLabel": "Read: Force-feedback stability"
+    },
+    {
+      "title": "Fusion Energy & Plasma Control",
+      "body": "The engineering required to move fusion from ignition experiments to repeatable operation: vertical stability, the asymmetric cost of disruption errors, actuator limits, and real-time safety interlocks.",
+      "linkSlug": "plasma-control",
+      "linkLabel": "Read: Beyond the plasma"
+    }
+  ],
+  "notesTitle": "Open Engineering Notes",
+  "notesIntro": "Engineering Notes is SunMin's long-form publication series. Each article examines one concrete engineering problem, provides budgets or criteria you can check, and lists verified public literature.",
+  "faqTitle": "Frequently Asked Questions",
+  "faq": [
+    {
+      "q": "What technical fields does SunMin focus on?",
+      "a": "SunMin focuses on three connected areas: high-dimensional neural networks and real-time inference for control loops, advanced robotics and force-feedback teleoperation, and fusion energy with plasma control. The shared thread is system stability and determinism under hard time constraints."
+    },
+    {
+      "q": "How does SunMin's work differ from typical AI applications?",
+      "a": "Most AI applications optimize mean throughput or per-response quality. A control loop has to avoid missing its cycle deadline in the worst case. SunMin therefore emphasizes p99.9 tail latency, deterministic scheduling, sensor time synchronization, and fallback paths when inference fails, rather than isolated model benchmarks."
+    },
+    {
+      "q": "Who are the Engineering Notes written for?",
+      "a": "Control engineers, robotics developers, plasma and energy systems engineers, and researchers who want a grounded view of real-time AI deployment. Articles assume basic engineering literacy and concentrate on budgets, stability conditions, and acceptance criteria."
+    },
+    {
+      "q": "Why cite peer-reviewed literature and separate fact from opinion?",
+      "a": "Engineering claims should be traceable. External results on fusion ignition, reinforcement-learning magnetic control, and teleoperation passivity are linked to their journals and DOIs. The team's own engineering judgments are stated explicitly as viewpoints rather than presented as verified experimental findings."
+    },
+    {
+      "q": "Where can I read SunMin's latest articles?",
+      "a": "All public articles are indexed at /articles/ (Chinese), /en/articles/ (English), and /ko/articles/ (Korean). Each article is published in full Chinese, English, and Korean versions. The website itself supports ten interface languages, including English, Chinese, Spanish, German, Arabic, Russian, Korean, Portuguese, French, and Japanese."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-locale="en" data-static-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Notes — SunMin</title>
+    <meta name="description" content="Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/en/articles/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Engineering Notes — SunMin">
+    <meta property="og:description" content="Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.">
+    <meta property="og:url" content="https://sunmin.com/en/articles/">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Engineering Notes — SunMin">
+    <meta name="twitter:description" content="Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"CollectionPage","@id":"https://sunmin.com/en/articles/#webpage","url":"https://sunmin.com/en/articles/","name":"Engineering Notes — SunMin","description":"Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.","inLanguage":"en","isPartOf":{"@id":"https://sunmin.com/#website"},"mainEntity":{"@type":"ItemList","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://sunmin.com/en/articles/latency-budget.html","name":"Splitting a Millisecond: The Latency Budget of Real-Time Inference"},{"@type":"ListItem","position":2,"url":"https://sunmin.com/en/articles/force-feedback.html","name":"Why Force-Feedback Stability Is Not a Bandwidth Problem"},{"@type":"ListItem","position":3,"url":"https://sunmin.com/en/articles/plasma-control.html","name":"Beyond the Plasma: Real-Time Control in Fusion Devices"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sunmin.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://sunmin.com/en/articles/"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+</head>
+<body>
+
+    <div class="progress-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="/en/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a href="/en/articles/" class="nav-link active" aria-current="page">All articles</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="articles-index" data-lang="en">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">EN</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="Language"><a class="lang-option" href="/articles/" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/en/articles/" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto" aria-current="true"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/#notes" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/#notes" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/#notes" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/#notes" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/articles/" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/#notes" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/#notes" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/#notes" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <nav class="breadcrumb breadcrumb-index" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/en/">Home</a></li>
+                <li aria-current="page">Articles</li>
+            </ol>
+        </nav>
+        <section class="list-hero">
+            <span class="eyebrow">SunMin / Notes</span>
+            <h1>Engineering Notes</h1>
+            <p>Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.</p>
+        </section>
+
+        <ol class="post-list">
+            <li class="post-item">
+                <span class="post-index">01</span>
+                <div>
+                    <h2><a href="/en/articles/latency-budget.html">Splitting a Millisecond: The Latency Budget of Real-Time Inference</a></h2>
+                    <p class="post-deck">Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.</p>
+                    <div class="post-meta"><time datetime="2026-09-18">18 Sep 2026</time><span class="dot" aria-hidden="true">·</span><span>11 min read</span><span class="dot" aria-hidden="true">·</span><span>Real-time systems</span></div>
+                    <a class="post-more" href="/en/articles/latency-budget.html">Read article →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">02</span>
+                <div>
+                    <h2><a href="/en/articles/force-feedback.html">Why Force-Feedback Stability Is Not a Bandwidth Problem</a></h2>
+                    <p class="post-deck">When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.</p>
+                    <div class="post-meta"><time datetime="2026-10-22">22 Oct 2026</time><span class="dot" aria-hidden="true">·</span><span>10 min read</span><span class="dot" aria-hidden="true">·</span><span>Robotics</span></div>
+                    <a class="post-more" href="/en/articles/force-feedback.html">Read article →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">03</span>
+                <div>
+                    <h2><a href="/en/articles/plasma-control.html">Beyond the Plasma: Real-Time Control in Fusion Devices</a></h2>
+                    <p class="post-deck">Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response, safety interlocks — and the cost of one wrong call.</p>
+                    <div class="post-meta"><time datetime="2026-12-04">4 Dec 2026</time><span class="dot" aria-hidden="true">·</span><span>12 min read</span><span class="dot" aria-hidden="true">·</span><span>Energy</span></div>
+                    <a class="post-more" href="/en/articles/plasma-control.html">Read article →</a>
+                </div>
+            </li>
+        </ol>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/en/">Back to home</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="Language">
+                <a href="/articles/" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/articles/" lang="en" hreflang="en" dir="auto" data-lang="en" aria-current="true">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
+    </footer>
+
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

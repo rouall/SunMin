@@ -1,813 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" dir="ltr" data-locale="zh" data-static-lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SunMin - Neural Nexus & Energy Grid</title>
-    <link rel="stylesheet" href="./fonts/fonts.css">
-    <link rel="icon" type="image/png" href="./favicon.png">
-
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LM55GNHFPN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LM55GNHFPN');
-</script>
-
-    <!-- 百度统计 -->
-    <script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?3b13eecfc5fd067eb570cbf7c5c4f978";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
-
-    <style>
-        :root {
-            --cyan: #00f2ff;
-            --blue: #0044ff;
-            --bg: #010103;
-            --panel-bg: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.1);
-            --font-sans: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
-            --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, 'PingFang SC', 'Microsoft YaHei', 'Apple SD Gothic Neo', 'Noto Sans Arabic', monospace;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: var(--bg);
-            color: #fff;
-            font-family: var(--font-sans);
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        /* --- 3D 渲染层 --- */
-        #canvas-container {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1;
-        }
-
-        /* --- 漂浮小蓝点 --- */
-        #floating-dots {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-        
-        .floating-dot {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: #4A90E2;
-            border-radius: 50%;
-            opacity: 0.9;
-            box-shadow: 0 0 8px #4A90E2, 0 0 16px rgba(74, 144, 226, 0.5);
-            transition: all 0.3s ease;
-        }
-        
-        .floating-dot.attracted {
-            box-shadow: 0 0 15px #4A90E2, 0 0 30px #4A90E2;
-            z-index: 15;
-        }
-        
-        .floating-dot.attached {
-            background: #4A90E2;
-            box-shadow: 0 0 4px #4A90E2, 0 0 8px rgba(74, 144, 226, 0.6);
-            opacity: 1;
-            width: 2px;
-            height: 2px;
-        }
-        
-        .floating-dot.pulsing {
-            background: #6BB6FF;
-            box-shadow: 0 0 8px #6BB6FF, 0 0 16px rgba(107, 182, 255, 0.9);
-            animation: pulseGlow 0.8s ease-in-out infinite alternate;
-        }
-        
-        @keyframes pulseGlow {
-            0% { 
-                transform: scale(1.2);
-                opacity: 1;
-                box-shadow: 0 0 8px #6BB6FF, 0 0 16px rgba(107, 182, 255, 0.9);
-            }
-            100% { 
-                transform: scale(1.8);
-                opacity: 0.8;
-                box-shadow: 0 0 12px #6BB6FF, 0 0 24px rgba(107, 182, 255, 1);
-            }
-        }
-        
-        /* 星星般的漂浮动画 - 增强动画效果 */
-        @keyframes starFloat1 {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
-            25% { transform: translate(25px, -20px) rotate(90deg); opacity: 1; }
-            50% { transform: translate(-15px, -35px) rotate(180deg); opacity: 0.8; }
-            75% { transform: translate(-25px, -10px) rotate(270deg); opacity: 1; }
-            100% { transform: translate(0, 0) rotate(360deg); opacity: 0.7; }
-        }
-        
-        @keyframes starFloat2 {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
-            25% { transform: translate(-20px, 25px) rotate(90deg); opacity: 1; }
-            50% { transform: translate(30px, 15px) rotate(180deg); opacity: 0.7; }
-            75% { transform: translate(15px, -25px) rotate(270deg); opacity: 1; }
-            100% { transform: translate(0, 0) rotate(360deg); opacity: 0.8; }
-        }
-        
-        @keyframes starFloat3 {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
-            25% { transform: translate(22px, 28px) rotate(90deg); opacity: 0.7; }
-            50% { transform: translate(-25px, 20px) rotate(180deg); opacity: 1; }
-            75% { transform: translate(12px, -28px) rotate(270deg); opacity: 0.8; }
-            100% { transform: translate(0, 0) rotate(360deg); opacity: 0.9; }
-        }
-
-        /* --- UI 面板层 --- */
-        .overlay {
-            position: relative; z-index: 10; height: 100vh;
-            display: flex; flex-direction: column; justify-content: space-between;
-            padding: 40px 40px 100px 40px; pointer-events: none;
-        }
-        .overlay * { pointer-events: auto; }
-
-        /* --- OpenElse 底部入口条 --- */
-        .openelse-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 60px;
-            background: linear-gradient(to top, rgba(1, 1, 3, 0.96) 0%, rgba(1, 1, 3, 0.75) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            z-index: 20;
-            transition: background 0.4s ease;
-            overflow: hidden;
-        }
-
-        /* 顶部青色光线 */
-        .openelse-bar::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                rgba(0, 242, 255, 0.4) 30%,
-                var(--cyan) 50%,
-                rgba(0, 242, 255, 0.4) 70%,
-                transparent 100%);
-            opacity: 0.5;
-            transition: opacity 0.4s ease;
-            animation: openelseGlow 4s ease-in-out infinite;
-        }
-
-        @keyframes openelseGlow {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 0.8; }
-        }
-
-        .openelse-bar:hover::before {
-            opacity: 1;
-            animation: none;
-        }
-
-        .openelse-bar:hover {
-            background: linear-gradient(to top, rgba(0, 242, 255, 0.08) 0%, rgba(1, 1, 3, 0.75) 100%);
-        }
-
-        .openelse-content {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .openelse-label {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.45);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
-
-        .openelse-bar:hover .openelse-label {
-            color: rgba(0, 242, 255, 0.7);
-        }
-
-        .openelse-divider {
-            width: 1px;
-            height: 24px;
-            background: var(--border);
-        }
-
-        .openelse-brand {
-            font-family: var(--font-sans);
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        .openelse-bar:hover .openelse-brand {
-            color: var(--cyan);
-            text-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
-        }
-
-        .openelse-arrow {
-            color: rgba(255, 255, 255, 0.5);
-            transition: all 0.3s ease;
-            display: inline-flex;
-        }
-
-        .openelse-bar:hover .openelse-arrow {
-            color: var(--cyan);
-            transform: translateX(6px);
-        }
-
-        @media (max-width: 600px) {
-            .openelse-bar { height: 50px; }
-            .openelse-brand { font-size: 18px; }
-            .openelse-label { font-size: 9px; letter-spacing: 2px; }
-            .openelse-content { gap: 14px; }
-            .overlay { padding: 30px 20px 80px 20px; }
-            .footer-terminal { gap: 16px; flex-wrap: wrap; }
-            .stat-box { padding: 8px 0; }
-        }
-
-        /* --- 导航栏 --- */
-        nav {
-            display: flex; justify-content: space-between; align-items: flex-start;
-        }
-        .brand { 
-            font-weight: 700; letter-spacing: 10px; font-size: 22px; color: #fff; text-decoration: none; 
-            position: relative;
-        }
-        
-        /* 处理小写i字母，隐藏原点并添加闪烁绿点 */
-        .i-letter {
-            position: relative;
-            color: #fff;
-        }
-        
-        .i-letter::before {
-            content: 'ı'; /* 使用无点的i字符 */
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: #fff;
-        }
-        
-        .i-letter::after {
-            content: '•';
-            position: absolute;
-            top: -3px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #00ff00;
-            font-size: 12px;
-            animation: blinkGreen 1.5s infinite;
-            font-weight: 700;
-        }
-        
-        /* 隐藏原始的i字符 */
-        .i-letter {
-            color: transparent;
-        }
-        
-        @keyframes blinkGreen {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0.3; }
-        }
-        
-        .login-btn { 
-            font-family: var(--font-mono); 
-            font-size: 12px; 
-            color: #fff; 
-            background: transparent;
-            border: none; 
-            padding: 8px 16px; 
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .login-btn:hover {
-            background: var(--cyan);
-            color: #000;
-            box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
-        }
-
-        .nav-link {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.62);
-            text-decoration: none;
-            padding: 8px 10px;
-            border-radius: 4px;
-            transition: color 0.25s ease, background 0.25s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--cyan);
-            background: rgba(0, 242, 255, 0.06);
-        }
-
-        /* --- 登录弹窗样式 --- */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .modal-container {
-            background: rgba(1, 1, 3, 0.95);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            width: 90%;
-            max-width: 450px;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 20px 60px rgba(0, 242, 255, 0.1);
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 30px 20px;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .modal-title {
-            font-family: var(--font-mono);
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--cyan);
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        .modal-close {
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 24px;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            padding: 0;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal-close:hover {
-            color: var(--cyan);
-        }
-        
-        .modal-content {
-            padding: 30px;
-        }
-        
-        .login-tabs {
-            display: flex;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .tab-btn {
-            flex: 1;
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.6);
-            font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 500;
-            padding: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .tab-btn.active {
-            color: var(--cyan);
-        }
-        
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--cyan);
-        }
-        
-        .form-container {
-            display: none;
-        }
-        
-        .form-container.active {
-            display: block;
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-        }
-        
-        .input-group label {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 12px;
-            color: var(--cyan);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .input-group input,
-        .input-group textarea {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 12px 15px;
-            color: #fff;
-            font-family: var(--font-sans);
-            font-size: 14px;
-            transition: all 0.3s ease;
-        }
-        
-        .input-group input:focus,
-        .input-group textarea:focus {
-            outline: none;
-            border-color: var(--cyan);
-            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
-        }
-        
-        .input-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-        
-        .submit-btn {
-            width: 100%;
-            background: var(--cyan);
-            color: #000;
-            border: none;
-            border-radius: 4px;
-            padding: 15px;
-            font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
-        }
-        
-        .submit-btn:hover {
-            background: #00d4e6;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
-        }
-        
-        .register-note {
-            font-family: var(--font-sans);
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.5);
-            text-align: center;
-            margin-top: 15px;
-            line-height: 1.4;
-        }
-        
-        .input-error {
-            display: block;
-            font-family: var(--font-sans);
-            font-size: 11px;
-            color: #ff4757;
-            margin-top: 5px;
-            min-height: 16px;
-        }
-
-        /* --- 自定义提示弹窗样式 --- */
-        .alert-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1100;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .alert-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .alert-container {
-            background: rgba(1, 1, 3, 0.98);
-            border: 1px solid var(--cyan);
-            border-radius: 8px;
-            width: 90%;
-            max-width: 400px;
-            padding: 30px;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 20px 60px rgba(0, 242, 255, 0.2);
-            text-align: center;
-            transform: scale(0.8);
-            transition: transform 0.3s ease;
-        }
-        
-        .alert-overlay.active .alert-container {
-            transform: scale(1);
-        }
-        
-        .alert-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: 700;
-        }
-        
-        .alert-icon.error {
-            background: rgba(255, 71, 87, 0.2);
-            border: 2px solid #ff4757;
-            color: #ff4757;
-        }
-        
-        .alert-icon.success {
-            background: rgba(46, 213, 115, 0.2);
-            border: 2px solid #2ed573;
-            color: #2ed573;
-        }
-        
-        .alert-icon.info {
-            background: rgba(0, 242, 255, 0.2);
-            border: 2px solid var(--cyan);
-            color: var(--cyan);
-        }
-        
-        .alert-title {
-            font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: 700;
-            color: #fff;
-            margin: 0 0 15px 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .alert-message {
-            font-family: var(--font-sans);
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.5;
-            margin: 0 0 25px 0;
-        }
-        
-        .alert-close {
-            background: var(--cyan);
-            color: #000;
-            border: none;
-            border-radius: 4px;
-            padding: 12px 30px;
-            font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            min-width: 100px;
-        }
-        
-        .alert-close:hover {
-            background: #00d4e6;
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
-        }
-
-        /* --- 主标题区 --- */
-        .hero-main { 
-            max-width: 1200px; 
-            text-align: center;
-            margin: 0 auto;
-        }
-        
-        .main-title {
-            font-size: clamp(36px, 6vw, 60px);
-            font-weight: 600;
-            color: #ffffff;
-            line-height: 1.1;
-            margin-bottom: 40px;
-            letter-spacing: -1px;
-            font-family: var(--font-sans);
-        }
-        
-        .subtitle-group {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 50px;
-            flex-wrap: wrap;
-        }
-        
-        .subtitle-item {
-            font-family: var(--font-sans);
-            font-size: 16px;
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.8);
-            letter-spacing: 0.5px;
-        }
-        
-        .subtitle-separator {
-            color: var(--cyan);
-            font-size: 14px;
-            font-weight: 700;
-        }
-        
-        .description-text {
-            max-width: 700px;
-            margin: 0 auto 60px auto;
-        }
-        
-        .description-text p {
-            font-family: var(--font-sans);
-            font-size: 18px;
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.7);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        /* --- 底部数据终端 --- */
-        .footer-terminal {
-            display: flex; gap: 40px; align-items: flex-end;
-        }
-        .stat-box { padding: 20px 30px; }
-        .stat-label { font-family: var(--font-mono); font-size: 9px; color: var(--cyan); margin-bottom: 10px; display: block; letter-spacing: 1px; text-transform: uppercase; }
-        .stat-value { font-size: 24px; font-weight: 700; }
-
-        /* --- 按钮重新设计 --- */
-        .btn-core {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 32px;
-            background: var(--cyan);
-            color: #000;
-            text-decoration: none;
-            font-family: var(--font-sans);
-            font-weight: 600;
-            font-size: 14px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            border: 2px solid var(--cyan);
-        }
-        
-        .btn-core:hover {
-            background: transparent;
-            color: var(--cyan);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 242, 255, 0.3);
-        }
-        
-        .btn-arrow {
-            font-size: 16px;
-            transition: transform 0.3s ease;
-        }
-        
-        .btn-core:hover .btn-arrow {
-            transform: translateX(4px);
-        }
-
-    </style>
-
-    <!-- 多语言：翻译数据 → 运行时 → 切换器样式 -->
-    <link rel="stylesheet" href="./js/i18n/i18n.css">
-    <script src="./js/i18n/translations.js"></script>
-    <script src="./js/i18n/i18n.js"></script>
+    <title>SunMin — 实时推理、机器人控制与聚变能源工程</title>
+    <meta name="description" content="SunMin 聚焦高维神经网络、先进机器人与聚变能源工程，研究实时推理延迟预算、力反馈遥操作稳定性与等离子体实时控制，并公开《工程札记》系列技术文章。">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/">
+    <link rel="alternate" hreflang="es" href="https://sunmin.com/es/">
+    <link rel="alternate" hreflang="de" href="https://sunmin.com/de/">
+    <link rel="alternate" hreflang="ar" href="https://sunmin.com/ar/">
+    <link rel="alternate" hreflang="ru" href="https://sunmin.com/ru/">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/">
+    <link rel="alternate" hreflang="pt" href="https://sunmin.com/pt/">
+    <link rel="alternate" hreflang="fr" href="https://sunmin.com/fr/">
+    <link rel="alternate" hreflang="ja" href="https://sunmin.com/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="pt_PT">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:title" content="SunMin — 实时推理、机器人控制与聚变能源工程">
+    <meta property="og:description" content="SunMin 聚焦高维神经网络、先进机器人与聚变能源工程，研究实时推理延迟预算、力反馈遥操作稳定性与等离子体实时控制，并公开《工程札记》系列技术文章。">
+    <meta property="og:url" content="https://sunmin.com/">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SunMin">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SunMin — 实时推理、机器人控制与聚变能源工程">
+    <meta name="twitter:description" content="SunMin 聚焦高维神经网络、先进机器人与聚变能源工程，研究实时推理延迟预算、力反馈遥操作稳定性与等离子体实时控制，并公开《工程札记》系列技术文章。">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/fonts/space-grotesk/SpaceGrotesk-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/css/home.css?v=22c2ec5ccc">
+    <link rel="stylesheet" href="/css/home-content.css?v=be624af723">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"WebPage","@id":"https://sunmin.com/#webpage","url":"https://sunmin.com/","name":"SunMin — 实时推理、机器人控制与聚变能源工程","description":"SunMin 聚焦高维神经网络、先进机器人与聚变能源工程，研究实时推理延迟预算、力反馈遥操作稳定性与等离子体实时控制，并公开《工程札记》系列技术文章。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sunmin.com/#website"},"about":{"@id":"https://sunmin.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sunmin.com/og-image.png","width":1200,"height":630}}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+<script src="/js/i18n/root-redirect.js?v=c6680882aa"></script>
 </head>
 <body>
 
-    <div id="canvas-container"></div>
-    
-    <!-- 漂浮的小蓝点 -->
-    <div id="floating-dots"></div>
+    <div id="canvas-container" aria-hidden="true"></div>
+    <div id="floating-dots" aria-hidden="true"></div>
 
     <!-- 登录弹窗 -->
-    <div id="loginModal" class="modal-overlay">
+    <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
         <div class="modal-container">
             <div class="modal-header">
-                <h2 class="modal-title" data-i18n="modal.title">Access Control</h2>
-                <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+                <h2 class="modal-title" id="loginModalTitle" data-i18n="modal.title">访问控制</h2>
+                <button type="button" class="modal-close" data-action="close-login" aria-label="关闭">&times;</button>
             </div>
-            
+
             <div class="modal-content">
                 <div class="login-tabs">
-                    <button class="tab-btn active" onclick="switchTab('login')" data-i18n="modal.tab.login">Login</button>
-                    <button class="tab-btn" onclick="switchTab('register')" data-i18n="modal.tab.register">Register</button>
+                    <button type="button" class="tab-btn active" data-tab="login" data-i18n="modal.tab.login">登录</button>
+                    <button type="button" class="tab-btn" data-tab="register" data-i18n="modal.tab.register">注册</button>
                 </div>
-                
-                <!-- 登录表单 -->
+
                 <div id="loginForm" class="form-container active">
-                    <form onsubmit="handleLogin(event)">
+                    <form data-form="login">
                         <div class="input-group">
-                            <label for="loginUsername" data-i18n="form.username">Username</label>
-                            <input type="text" id="loginUsername" name="username" required>
+                            <label for="loginUsername" data-i18n="form.username">用户名</label>
+                            <input type="text" id="loginUsername" name="username" autocomplete="username" required>
                             <span class="input-error" id="usernameError"></span>
                         </div>
                         <div class="input-group">
-                            <label for="loginPassword" data-i18n="form.password">Password</label>
-                            <input type="password" id="loginPassword" name="password" required>
+                            <label for="loginPassword" data-i18n="form.password">密码</label>
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
                         </div>
-                        <button type="submit" class="submit-btn" data-i18n="form.loginSubmit">Access System</button>
+                        <button type="submit" class="submit-btn" data-i18n="form.loginSubmit">进入系统</button>
                     </form>
                 </div>
-                
-                <!-- 注册表单 -->
+
                 <div id="registerForm" class="form-container">
-                    <form onsubmit="handleRegister(event)">
+                    <form data-form="register">
                         <div class="input-group">
-                            <label for="regUsername" data-i18n="form.username">Username</label>
-                            <input type="text" id="regUsername" name="username" required>
+                            <label for="regUsername" data-i18n="form.username">用户名</label>
+                            <input type="text" id="regUsername" name="username" autocomplete="username" required>
                             <span class="input-error" id="regUsernameError"></span>
                         </div>
                         <div class="input-group">
-                            <label for="regEmail" data-i18n="form.email">Email</label>
-                            <input type="email" id="regEmail" name="email" required>
+                            <label for="regEmail" data-i18n="form.email">电子邮箱</label>
+                            <input type="email" id="regEmail" name="email" autocomplete="email" inputmode="email" required>
                         </div>
                         <div class="input-group">
-                            <label for="regPassword" data-i18n="form.password">Password</label>
-                            <input type="password" id="regPassword" name="password" required>
+                            <label for="regPassword" data-i18n="form.password">密码</label>
+                            <input type="password" id="regPassword" name="password" autocomplete="new-password" required>
                         </div>
                         <div class="input-group">
-                            <label for="regReason" data-i18n="form.reason">Application Reason</label>
-                            <textarea id="regReason" name="reason" placeholder="Please explain why you need access to SUNMIN systems..." data-i18n-placeholder="form.reasonPlaceholder" required></textarea>
+                            <label for="regReason" data-i18n="form.reason">申请原因</label>
+                            <textarea id="regReason" name="reason" placeholder="请说明您需要访问 SUNMIN 系统的原因..." data-i18n-placeholder="form.reasonPlaceholder" required></textarea>
                         </div>
-                        <button type="submit" class="submit-btn" data-i18n="form.registerSubmit">Submit Application</button>
-                        <p class="register-note" data-i18n="form.registerNote">Applications are reviewed manually. You will be notified once approved.</p>
+                        <button type="submit" class="submit-btn" data-i18n="form.registerSubmit">提交申请</button>
+                        <p class="register-note" data-i18n="form.registerNote">申请将经过人工审核，审核通过后我们会通知您。</p>
                     </form>
                 </div>
             </div>
@@ -815,26 +118,26 @@ var _hmt = _hmt || [];
     </div>
 
     <!-- 自定义提示弹窗 -->
-    <div id="customAlert" class="alert-overlay">
+    <div id="customAlert" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMessage">
         <div class="alert-container">
-            <div class="alert-icon" id="alertIcon">
+            <div class="alert-icon" id="alertIcon" aria-hidden="true">
                 <span id="alertIconSymbol">!</span>
             </div>
             <div class="alert-content">
-                <h3 class="alert-title" id="alertTitle" data-i18n="alert.defaultTitle">System Alert</h3>
-                <p class="alert-message" id="alertMessage" data-i18n="alert.defaultMessage">Message content</p>
+                <h3 class="alert-title" id="alertTitle" data-i18n="alert.defaultTitle">系统提示</h3>
+                <p class="alert-message" id="alertMessage" data-i18n="alert.defaultMessage">提示内容</p>
             </div>
-            <button class="alert-close" onclick="closeCustomAlert()" data-i18n="alert.ok">OK</button>
+            <button type="button" class="alert-close" data-action="close-alert" data-i18n="alert.ok">确定</button>
         </div>
     </div>
 
-    <div class="overlay">
-        <nav>
-            <a href="#" class="brand">SUNM<span class="i-letter">i</span>N</a>
+    <div class="overlay" id="top">
+        <nav aria-label="主导航">
+            <a href="/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
             <div class="nav-actions">
-                <a class="nav-link" href="./articles/" data-i18n="nav.articles">Articles</a>
-                <div class="lang-switcher" id="langSwitcher">
-                    <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Select language">
+                <a class="nav-link" href="/articles/">文章</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="home" data-lang="zh">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="选择语言">
                         <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -844,48 +147,162 @@ var _hmt = _hmt || [];
                             <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
-                    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Select language"></div>
+                    <nav class="lang-menu" id="langMenu" aria-label="选择语言"><a class="lang-option active" href="/" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto" aria-current="true"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/en/" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
                 </div>
-                <button class="login-btn" onclick="openLoginModal()" data-i18n="nav.login">Login</button>
+                <button type="button" class="login-btn" data-action="open-login">登录</button>
             </div>
         </nav>
 
         <div class="hero-main">
             <div class="subtitle-group">
-                <span class="subtitle-item" data-i18n="hero.tag.ai">AI</span>
-                <span class="subtitle-separator">•</span>
-                <span class="subtitle-item" data-i18n="hero.tag.robotics">Advanced Robotics</span>
-                <span class="subtitle-separator">•</span>
-                <span class="subtitle-item" data-i18n="hero.tag.energy">Sustainable Energy</span>
+                <span class="subtitle-item">人工智能</span>
+                <span class="subtitle-separator" aria-hidden="true">•</span>
+                <span class="subtitle-item">先进机器人</span>
+                <span class="subtitle-separator" aria-hidden="true">•</span>
+                <span class="subtitle-item">可持续能源</span>
             </div>
-            
-            <h1 class="main-title" data-i18n="hero.title">Engineering the Intelligent Future</h1>
-            
+
+            <h1 class="main-title">构建智能未来</h1>
+
             <div class="description-text">
-                <p data-i18n="hero.description">SunMin integrates high-dimensional neural networks with next-generation fusion energy technology to build a self-evolving, all-state fusion reaction system, providing global access to ultimate computing capabilities and new energy support.</p>
+                <p>SunMin 将高维神经网络与新一代聚变能源技术相融合，构建自演化、全态聚变反应系统，为全球提供极致算力与新能源支持。</p>
             </div>
         </div>
 
-        <div class="footer-terminal">
+        <div class="footer-terminal" data-nosnippet>
             <div class="stat-box">
-                <span class="stat-label" data-i18n="stats.neuralSync">NEURAL SYNC</span>
+                <span class="stat-label">神经同步</span>
                 <div class="stat-value" id="neuralSync">0.0012<small style="font-size: 10px;">ms</small></div>
             </div>
             <div class="stat-box">
-                <span class="stat-label" data-i18n="stats.energyYield">ENERGY YIELD</span>
+                <span class="stat-label">能量输出</span>
                 <div class="stat-value" id="energyYield">94.8<small style="font-size: 10px;">GW/s</small></div>
             </div>
             <div class="stat-box" style="flex-grow: 1; text-align: end;">
-                <span class="stat-label" data-i18n="stats.activeNodes">ACTIVE NODES</span>
+                <span class="stat-label">活跃节点</span>
                 <div class="stat-value" id="activeNodes">156,847</div>
             </div>
         </div>
     </div>
 
+    <div class="home-content">
+                <section id="about" class="content-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">SunMin 在做什么</h2>
+            <p class="about-lead">SunMin 是一个围绕智能计算、先进机器人与聚变能源开展研究与工程实践的项目。我们把注意力放在同一个底层问题上：当机器必须在严格时间约束下做决策时，系统如何保持可控、可测、可复现。</p>
+            <p>在计算侧，我们关注高维神经网络从离线模型走向在线控制回路时必须跨越的工程门槛：周期预算、尾部延迟（p99 与 p99.9）、确定性执行和超时降级。我们认为，推理速度只有放进完整的传感—计算—执行闭环里才有意义。</p>
+            <p>在物理系统侧，我们把机器人遥操作与聚变装置控制视为同一类问题的不同表现：回路跨越网络或物理延迟，执行器有功率与带宽上限，而一次错误指令的代价远高于一次延迟。SunMin 通过公开的《工程札记》记录这些判断背后的推理过程、权衡与参考来源。</p>
+        </section>
+
+                <section id="topics" class="content-section" aria-labelledby="topics-heading">
+            <h2 id="topics-heading">三个研究方向</h2>
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>实时推理与神经网络</h3>
+                    <p>研究神经网络在毫秒级控制周期中的部署方式：时间触发调度、静态形状与预分配内存、尾部延迟测量，以及错过截止时间时的安全降级策略。</p>
+                    <a class="card-link" href="/articles/latency-budget.html">阅读：实时推理的延迟预算 →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>先进机器人与力反馈</h3>
+                    <p>关注接触作业下的遥操作稳定性。相比单纯的刷新率，回路往返延迟及其方差、无源性约束和近端本地闭环更直接地决定接触是否可控。</p>
+                    <a class="card-link" href="/articles/force-feedback.html">阅读：力反馈的稳定性 →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>聚变能源与等离子体控制</h3>
+                    <p>关注聚变装置从点火实验走向重复运行所依赖的工程能力：垂直不稳定性抑制、破裂预测的两类错误代价、执行器约束与实时安全联锁。</p>
+                    <a class="card-link" href="/articles/plasma-control.html">阅读：等离子体之外的难点 →</a>
+                </div>
+            </div>
+        </section>
+
+                <section id="notes" class="content-section" aria-labelledby="notes-heading">
+            <h2 id="notes-heading">公开技术札记</h2>
+            <p>《工程札记》是 SunMin 发布的系列长文。每篇聚焦一个具体工程难题，给出可检查的预算表或判据，并列出经过核对的公开文献出处。</p>
+            <ul class="notes-list">
+                <li class="notes-item">
+                    <a href="/articles/latency-budget.html">
+                        <h3>把一毫秒拆开：实时推理的延迟预算</h3>
+                        <p>控制周期一旦确定，推理就不再是“跑得快不快”的问题，而是“最坏情况能不能兑现”的问题。</p>
+                        <div class="notes-meta"><time datetime="2026-09-18">2026-09-18</time><span aria-hidden="true">·</span><span>实时系统</span><span aria-hidden="true">·</span><span>约 11 分钟</span></div>
+                    </a>
+                </li>
+                <li class="notes-item">
+                    <a href="/articles/force-feedback.html">
+                        <h3>力反馈的稳定性，不在带宽上</h3>
+                        <p>遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。</p>
+                        <div class="notes-meta"><time datetime="2026-10-22">2026-10-22</time><span aria-hidden="true">·</span><span>机器人</span><span aria-hidden="true">·</span><span>约 10 分钟</span></div>
+                    </a>
+                </li>
+                <li class="notes-item">
+                    <a href="/articles/plasma-control.html">
+                        <h3>等离子体之外的难点</h3>
+                        <p>点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。</p>
+                        <div class="notes-meta"><time datetime="2026-12-04">2026-12-04</time><span aria-hidden="true">·</span><span>能源</span><span aria-hidden="true">·</span><span>约 12 分钟</span></div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+                <section id="faq" class="content-section" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">常见问题</h2>
+            <div class="faq-list">
+                <details class="faq-item" name="faq" open>
+                    <summary>SunMin 主要关注哪些技术领域？</summary>
+                    <p>SunMin 聚焦三个相互关联的方向：用于控制回路的高维神经网络与实时推理、先进机器人与力反馈遥操作、聚变能源与等离子体实时控制。共同主题是严格时间约束下的系统稳定性与工程确定性。</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>SunMin 与一般的 AI 应用项目有什么不同？</summary>
+                    <p>通用 AI 应用通常优化平均吞吐或单次响应质量，而控制回路必须保证最坏情况下的周期不超时。因此 SunMin 更关注 p99.9 尾部延迟、确定性调度、传感器时间同步以及推理失败时的降级路径，而不是孤立的模型跑分。</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>《工程札记》适合哪些读者？</summary>
+                    <p>适合控制工程师、机器人研发人员、等离子体与能源系统工程师，以及希望理解实时 AI 部署边界的研究者。文章默认读者熟悉基本工程概念，重点讨论预算分配、稳定性条件和验收判据。</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>为什么强调引用公开文献和区分事实与观点？</summary>
+                    <p>工程判断必须可追溯。文章中引用的聚变点火、深度强化学习磁控和遥操作无源性研究均给出期刊与 DOI 链接；团队自身的工程经验则明确标注为观点，避免把假设写成已被验证的结论。</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>在哪里可以获取 SunMin 的最新文章？</summary>
+                    <p>所有公开文章收录在 SunMin 官网的“文章”栏目（/articles/）。目前每篇文章提供中文、英文和韩文三个完整版本，官网界面本身支持中文、英语、西班牙语、德语、阿拉伯语、俄语、韩语、葡萄牙语、法语和日语十种语言。</p>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-bottom-footer">
+        <div class="footer-inner">
+            <div class="footer-brand-col">
+                <strong>SUNMIN</strong> · © 2026 SunMin<br>
+                <a href="/articles/" style="color: inherit;">文章</a> · <a href="https://github.com/rouall/SunMin" target="_blank" rel="noopener noreferrer" style="color: inherit;">GitHub</a>
+            </div>
+            <nav class="footer-lang-nav" aria-label="选择语言">
+                <a href="/" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh" aria-current="true">中文</a>
+                <a href="/en/" lang="en" hreflang="en" dir="auto" data-lang="en">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+            </nav>
+        </div>
+    </footer>
+
     <!-- OpenElse 底部入口条 -->
-    <a href="https://openelse.com/" target="_blank" rel="noopener noreferrer" class="openelse-bar" aria-label="Explore OpenElse - opens in new tab" data-i18n-aria-label="openelse.aria">
+    <a href="https://openelse.com/" target="_blank" rel="noopener noreferrer" class="openelse-bar" aria-label="探索 OpenElse - 在新标签页打开">
         <span class="openelse-content">
-            <span class="openelse-label" data-i18n="openelse.explore">Explore</span>
+            <span class="openelse-label">探索</span>
             <span class="openelse-divider"></span>
             <span class="openelse-brand">OpenElse</span>
             <span class="openelse-arrow" aria-hidden="true">
@@ -896,688 +313,9 @@ var _hmt = _hmt || [];
         </span>
     </a>
 
-    <script src="./js/i18n/language-switcher.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script>
-        // --- 1. Active Nodes 随机数字变化 ---
-        function updateActiveNodes() {
-            const activeNodesElement = document.getElementById('activeNodes');
-            let currentNodes = 156847; // 初始值
-
-            // 切换语言后立即按新语言重新格式化
-            document.addEventListener('i18n:changed', () => {
-                activeNodesElement.textContent = I18n.number(currentNodes);
-            });
-            
-            function generateRandomNodes() {
-                // 每次变化幅度在当前值的-5%到+5%之间
-                const changePercent = (Math.random() - 0.5) * 0.1; // -0.05 到 0.05
-                const change = Math.floor(currentNodes * changePercent);
-                
-                // 更新当前值
-                currentNodes += change;
-                
-                // 确保数值在8万到30万范围内
-                currentNodes = Math.max(80000, Math.min(300000, currentNodes));
-                
-                // 格式化数字，添加千位分隔符（跟随当前语言）
-                activeNodesElement.textContent = I18n.number(currentNodes);
-                
-                // 设置下次更新时间（1-9秒随机）
-                const nextUpdateTime = 1000 + Math.random() * 8000; // 1-9秒
-                setTimeout(generateRandomNodes, nextUpdateTime);
-            }
-            
-            // 开始更新
-            generateRandomNodes();
-        }
-        
-        // 启动Active Nodes更新
-        updateActiveNodes();
-
-        // --- 2. NEURAL SYNC 随机数字变化 ---
-        function updateNeuralSync() {
-            const neuralSyncElement = document.getElementById('neuralSync');
-            let currentValue = 0.0012; // 初始值
-            
-            function generateRandomValue() {
-                // 随机选择增加或减少
-                const isIncrease = Math.random() > 0.5;
-                
-                // 在0.0002-0.0008范围内随机取一个变化值
-                const changeAmount = 0.0002 + Math.random() * 0.0006; // 0.0002到0.0008
-                
-                // 应用变化
-                if (isIncrease) {
-                    currentValue += changeAmount;
-                } else {
-                    currentValue -= changeAmount;
-                }
-                
-                // 确保数值在0.0009-0.01范围内
-                currentValue = Math.max(0.0009, Math.min(0.01, currentValue));
-                
-                // 格式化数字，保留4位小数
-                const formattedValue = currentValue.toFixed(4);
-                neuralSyncElement.innerHTML = `${formattedValue}<small style="font-size: 10px;">ms</small>`;
-                
-                // 设置下次更新时间（3-9秒随机）
-                const nextUpdateTime = 3000 + Math.random() * 6000; // 3-9秒
-                setTimeout(generateRandomValue, nextUpdateTime);
-            }
-            
-            // 开始更新
-            generateRandomValue();
-        }
-        
-        // 启动NEURAL SYNC更新
-        updateNeuralSync();
-
-        // --- 3. ENERGY YIELD 随机数字变化 ---
-        function updateEnergyYield() {
-            const energyYieldElement = document.getElementById('energyYield');
-            let currentValue = 94.8; // 初始值
-            
-            function generateRandomValue() {
-                // 随机选择增加或减少
-                const isIncrease = Math.random() > 0.5;
-                
-                // 在0.2-2.3范围内随机取一个变化值
-                const changeAmount = 0.2 + Math.random() * 2.1; // 0.2到2.3
-                
-                // 应用变化
-                if (isIncrease) {
-                    currentValue += changeAmount;
-                } else {
-                    currentValue -= changeAmount;
-                }
-                
-                // 确保数值在合理范围内（50.0到150.0）
-                currentValue = Math.max(50.0, Math.min(150.0, currentValue));
-                
-                // 格式化数字，保留1位小数
-                const formattedValue = currentValue.toFixed(1);
-                energyYieldElement.innerHTML = `${formattedValue}<small style="font-size: 10px;">GW/s</small>`;
-                
-                // 设置下次更新时间（4-13秒随机）
-                const nextUpdateTime = 4000 + Math.random() * 9000; // 4-13秒
-                setTimeout(generateRandomValue, nextUpdateTime);
-            }
-            
-            // 开始更新
-            generateRandomValue();
-        }
-        
-        // 启动ENERGY YIELD更新
-        updateEnergyYield();
-
-        // --- 2.5. 星星般的小蓝点与球体融合效果 ---
-        function createStarDotsSystem() {
-            const container = document.getElementById('floating-dots');
-            const animations = ['starFloat1', 'starFloat2', 'starFloat3'];
-            let activeDots = [];
-            let globe3D = null; // 3D球体引用
-            let lastAttractionTime = 0; // 上次吸引时间
-            let nextAttractionDelay = 2000 + Math.random() * 3000; // 2-5秒的初始延迟
-            
-            function createDot() {
-                const dot = document.createElement('div');
-                dot.className = 'floating-dot';
-                
-                // 在球体范围外生成点
-                let startX, startY;
-                const sphereCenterX = window.innerWidth / 2;
-                const sphereCenterY = window.innerHeight / 2;
-                const sphereRadius = 250; // 球体显示半径 + 安全边距
-                
-                do {
-                    startX = Math.random() * (window.innerWidth - 50) + 25;
-                    startY = Math.random() * (window.innerHeight - 50) + 25;
-                    
-                    // 计算到球心的距离
-                    const distanceToCenter = Math.sqrt(
-                        Math.pow(startX - sphereCenterX, 2) + 
-                        Math.pow(startY - sphereCenterY, 2)
-                    );
-                    
-                    // 如果距离大于球体半径，则位置有效
-                    if (distanceToCenter > sphereRadius) {
-                        break;
-                    }
-                } while (true);
-                
-                dot.style.left = startX + 'px';
-                dot.style.top = startY + 'px';
-                
-                // 随机星星动画
-                const animationType = animations[Math.floor(Math.random() * animations.length)];
-                const duration = 6 + Math.random() * 4; // 从8-14秒改为6-10秒，运动更快
-                
-                dot.style.animation = `${animationType} ${duration}s linear infinite`;
-                container.appendChild(dot);
-                activeDots.push(dot);
-                
-                // 降低被球体吸引的概率，并且增加延迟
-                const willBeAttracted = Math.random() < 0.25; // 降低到25%
-                if (willBeAttracted) {
-                    const attractTime = 5 + Math.random() * 10; // 5-15秒后开始吸引
-                    setTimeout(() => {
-                        attractToSphere(dot);
-                    }, attractTime * 1000);
-                } else {
-                    // 60秒后自然消失（如果没被吸引）
-                    setTimeout(() => {
-                        if (dot.parentNode && !dot.classList.contains('attracted')) {
-                            removeDot(dot);
-                        }
-                    }, 60000);
-                }
-            }
-            
-            function attractToSphere(dot) {
-                if (!dot.parentNode || dot.classList.contains('attracted')) return;
-                
-                // 检查是否到了可以吸引的时间
-                const currentTime = Date.now();
-                if (currentTime - lastAttractionTime < nextAttractionDelay) {
-                    return; // 还没到时间，不执行吸引
-                }
-                
-                // 更新时间记录
-                lastAttractionTime = currentTime;
-                nextAttractionDelay = 2000 + Math.random() * 3000; // 设置下次2-5秒的延迟
-                
-                dot.classList.add('attracted');
-                dot.style.animation = 'none';
-                
-                // 获取当前位置
-                const rect = dot.getBoundingClientRect();
-                const currentX = rect.left + rect.width / 2;
-                const currentY = rect.top + rect.height / 2;
-                
-                // 球体中心
-                const sphereCenterX = window.innerWidth / 2;
-                const sphereCenterY = window.innerHeight / 2;
-                
-                // 计算球体表面位置
-                const angle = Math.random() * Math.PI * 2;
-                const sphereRadius = 200;
-                const targetX = sphereCenterX + Math.cos(angle) * sphereRadius;
-                const targetY = sphereCenterY + Math.sin(angle) * sphereRadius;
-                
-                // 设置吸引动画
-                dot.style.position = 'fixed';
-                dot.style.left = currentX + 'px';
-                dot.style.top = currentY + 'px';
-                dot.style.transition = 'all 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-                dot.style.zIndex = '15';
-                
-                // 开始吸引
-                requestAnimationFrame(() => {
-                    dot.style.left = targetX + 'px';
-                    dot.style.top = targetY + 'px';
-                    dot.style.transform = 'scale(0.8)';
-                });
-                
-                // 吸附到球体
-                setTimeout(() => {
-                    if (dot.parentNode && dot.classList.contains('attracted')) {
-                        // 立即停止所有过渡和动画
-                        dot.style.transition = 'none';
-                        dot.style.animation = 'none';
-                        
-                        // 将点添加到3D球体系统中，并变成球的颜色
-                        dot.classList.add('attached');
-                        addDotToSphere(dot, targetX, targetY);
-                        
-                        // 不再设置移除定时器，点永久保留在球上
-                    }
-                }, 2500);
-            }
-            
-            function removeDotFromSphere(dot) {
-                // 这个函数现在只用于清理，附着的点不再主动移除
-                attachedDots = attachedDots.filter(dotData => dotData.element !== dot);
-                
-                if (dot.parentNode) {
-                    dot.parentNode.removeChild(dot);
-                }
-            }
-            
-            function removeDot(dot) {
-                if (dot.parentNode) {
-                    dot.parentNode.removeChild(dot);
-                    activeDots = activeDots.filter(d => d !== dot);
-                }
-            }
-            
-            // 持续生成星星点，但控制吸引频率
-            setInterval(createDot, 500); // 从600ms改为500ms，生成更频繁
-            
-            // 初始生成适量的点
-            for(let i = 0; i < 25; i++) { // 从20个增加到25个
-                setTimeout(createDot, i * 150); // 从200ms改为150ms，生成更快
-            }
-        }
-        
-        // 启动星星点系统
-        createStarDotsSystem();
-
-        // --- 3. 增强版 3D 神经网络 ---
-        let scene, camera, renderer, globe, points, attachedDots = [];
-        let pulsingRegions = []; // 存储正在闪烁的区域
-        let sphereSegments = []; // 存储球体网格片段
-        
-        // 球体旋转速度控制
-        let baseRotationSpeedY = 0.002;
-        let baseRotationSpeedX = 0.001;
-        let currentSpeedMultiplier = 1;
-        let targetSpeedMultiplier = 1;
-        let speedTransitionProgress = 0;
-        let nextSpeedChangeTime = Date.now() + 3000 + Math.random() * 5000; // 3-8秒后第一次变速
-
-        function init() {
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 2000);
-            camera.position.z = 900;
-
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-            // 创建球体网络
-            const geometry = new THREE.SphereGeometry(400, 40, 40);
-            const wireMaterial = new THREE.MeshBasicMaterial({
-                color: 0x4A90E2,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.1
-            });
-            globe = new THREE.Mesh(geometry, wireMaterial);
-            scene.add(globe);
-
-            // 增加发光粒子节点
-            const pGeometry = new THREE.BufferGeometry();
-            const pCount = 1500;
-            const pos = [];
-            for(let i=0; i<pCount; i++) {
-                const r = 400;
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-                pos.push(r*Math.sin(phi)*Math.cos(theta), r*Math.sin(phi)*Math.sin(theta), r*Math.cos(phi));
-            }
-            pGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-            const pMaterial = new THREE.PointsMaterial({ size: 2, color: 0x4A90E2, transparent: true, opacity: 0.8 });
-            points = new THREE.Points(pGeometry, pMaterial);
-            globe.add(points);
-
-            // 添加环境装饰点
-            const starGeo = new THREE.BufferGeometry();
-            const starPos = [];
-            for(let i=0; i<3000; i++) starPos.push((Math.random()-0.5)*2000, (Math.random()-0.5)*2000, (Math.random()-0.5)*2000);
-            starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
-            const starMat = new THREE.PointsMaterial({ size: 1, color: 0xffffff, transparent: true, opacity: 0.3 });
-            const stars = new THREE.Points(starGeo, starMat);
-            scene.add(stars);
-            
-            // 存储星星引用用于动画
-            window.backgroundStars = stars;
-            
-            // 启动随机区域闪烁系统
-            startRandomPulsing();
-        }
-        
-        function startRandomPulsing() {
-            function createPulsingRegion() {
-                if (attachedDots.length < 3) return; // 至少需要3个附着点才能形成区域
-                
-                // 随机选择一个中心点
-                const centerDot = attachedDots[Math.floor(Math.random() * attachedDots.length)];
-                if (!centerDot.element || !centerDot.element.parentNode) return;
-                
-                // 找到附近的点（基于3D距离）
-                const nearbyDots = attachedDots.filter(dot => {
-                    if (!dot.element || !dot.element.parentNode || dot === centerDot) return false;
-                    
-                    const distance = centerDot.spherePos.distanceTo(dot.spherePos);
-                    return distance < 200; // 距离阈值
-                });
-                
-                // 随机选择2-5个附近的点
-                const regionSize = Math.min(nearbyDots.length, Math.floor(Math.random() * 4) + 2);
-                const selectedDots = [centerDot];
-                
-                for (let i = 0; i < regionSize && i < nearbyDots.length; i++) {
-                    const randomIndex = Math.floor(Math.random() * nearbyDots.length);
-                    const dot = nearbyDots.splice(randomIndex, 1)[0];
-                    selectedDots.push(dot);
-                }
-                
-                // 开始闪烁
-                const pulsingDuration = 1000 + Math.random() * 7000; // 1-8秒
-                const regionId = Date.now() + Math.random();
-                
-                selectedDots.forEach(dot => {
-                    if (dot.element && dot.element.parentNode) {
-                        dot.element.classList.add('pulsing');
-                        dot.pulsingRegionId = regionId;
-                    }
-                });
-                
-                pulsingRegions.push({
-                    id: regionId,
-                    dots: selectedDots,
-                    endTime: Date.now() + pulsingDuration
-                });
-                
-                // 停止闪烁
-                setTimeout(() => {
-                    selectedDots.forEach(dot => {
-                        if (dot.element && dot.element.parentNode && dot.pulsingRegionId === regionId) {
-                            dot.element.classList.remove('pulsing');
-                            delete dot.pulsingRegionId;
-                        }
-                    });
-                    
-                    // 从活跃区域列表中移除
-                    pulsingRegions = pulsingRegions.filter(region => region.id !== regionId);
-                }, pulsingDuration);
-            }
-            
-            // 每3-8秒创建一个新的闪烁区域
-            function scheduleNextPulsing() {
-                const nextInterval = 3000 + Math.random() * 5000;
-                setTimeout(() => {
-                    createPulsingRegion();
-                    scheduleNextPulsing();
-                }, nextInterval);
-            }
-            
-            scheduleNextPulsing();
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-            
-            // 处理球体旋转速度变化
-            updateRotationSpeed();
-            
-            // 应用当前速度
-            globe.rotation.y += baseRotationSpeedY * currentSpeedMultiplier;
-            globe.rotation.x += baseRotationSpeedX * currentSpeedMultiplier;
-            
-            // 让背景星星缓慢旋转
-            if (window.backgroundStars) {
-                window.backgroundStars.rotation.y += 0.0002;
-                window.backgroundStars.rotation.x += 0.0001;
-                window.backgroundStars.rotation.z += 0.0001;
-            }
-            
-            // 更新吸附点的位置，让它们跟随球体旋转
-            updateAttachedDots();
-            
-            renderer.render(scene, camera);
-        }
-        
-        function updateRotationSpeed() {
-            const currentTime = Date.now();
-            
-            // 检查是否到了变速时间
-            if (currentTime >= nextSpeedChangeTime) {
-                // 设置新的目标速度（1-5倍）
-                targetSpeedMultiplier = 1 + Math.random() * 4; // 1-5倍速度
-                speedTransitionProgress = 0;
-                
-                // 设置下次变速时间（当前加速持续2-5秒，然后恢复正常，再等待3-8秒）
-                const accelerationDuration = 2000 + Math.random() * 3000; // 2-5秒加速
-                const normalDuration = 1000; // 1秒恢复到正常
-                const waitDuration = 3000 + Math.random() * 5000; // 3-8秒等待
-                
-                // 如果当前是正常速度，则加速
-                if (Math.abs(currentSpeedMultiplier - 1) < 0.1) {
-                    nextSpeedChangeTime = currentTime + accelerationDuration;
-                } else {
-                    // 如果当前是加速状态，则恢复正常
-                    targetSpeedMultiplier = 1;
-                    nextSpeedChangeTime = currentTime + normalDuration + waitDuration;
-                }
-            }
-            
-            // 平滑过渡到目标速度
-            if (Math.abs(currentSpeedMultiplier - targetSpeedMultiplier) > 0.01) {
-                const transitionSpeed = 0.02; // 过渡速度
-                if (currentSpeedMultiplier < targetSpeedMultiplier) {
-                    currentSpeedMultiplier = Math.min(targetSpeedMultiplier, currentSpeedMultiplier + transitionSpeed);
-                } else {
-                    currentSpeedMultiplier = Math.max(targetSpeedMultiplier, currentSpeedMultiplier - transitionSpeed);
-                }
-            }
-        }
-        
-        function updateAttachedDots() {
-            attachedDots.forEach(dotData => {
-                updateSingleDot(dotData);
-            });
-        }
-        
-        function addDotToSphere(dotElement, screenX, screenY) {
-            // 将屏幕坐标转换为3D球体表面坐标
-            const vector = new THREE.Vector3(
-                (screenX / window.innerWidth) * 2 - 1,
-                -(screenY / window.innerHeight) * 2 + 1,
-                0.5
-            );
-            
-            vector.unproject(camera);
-            vector.sub(globe.position).normalize();
-            vector.multiplyScalar(400); // 球体半径
-            
-            // 存储点的3D位置信息
-            const dotData = {
-                element: dotElement,
-                spherePos: vector.clone()
-            };
-            
-            attachedDots.push(dotData);
-            
-            // 停止所有自身动画和过渡效果
-            dotElement.style.animation = 'none';
-            dotElement.style.transition = 'none';
-            dotElement.style.position = 'fixed';
-            dotElement.style.zIndex = '5';
-            dotElement.classList.add('attached');
-            
-            // 立即设置为球体表面位置
-            updateSingleDot(dotData);
-        }
-        
-        function updateSingleDot(dotData) {
-            if (dotData.element && dotData.element.parentNode) {
-                // 计算3D球体上的点在屏幕上的位置
-                const vector = new THREE.Vector3(
-                    dotData.spherePos.x,
-                    dotData.spherePos.y,
-                    dotData.spherePos.z
-                );
-                
-                // 应用球体的旋转
-                vector.applyMatrix4(globe.matrixWorld);
-                
-                // 转换为屏幕坐标
-                vector.project(camera);
-                
-                const screenX = (vector.x * 0.5 + 0.5) * window.innerWidth;
-                const screenY = (-vector.y * 0.5 + 0.5) * window.innerHeight;
-                
-                // 更新DOM元素位置（无过渡动画）
-                dotData.element.style.left = screenX + 'px';
-                dotData.element.style.top = screenY + 'px';
-                
-                // 根据z深度调整透明度，但保持小尺寸
-                const depth = (vector.z + 1) / 2; // 0-1范围
-                const baseOpacity = 0.6 + depth * 0.4;
-                const baseScale = 0.8 + depth * 0.2; // 更小的缩放范围，与球体粒子一致
-                
-                // 如果不在闪烁状态，应用正常的深度效果
-                if (!dotData.element.classList.contains('pulsing')) {
-                    dotData.element.style.opacity = baseOpacity;
-                    dotData.element.style.transform = `scale(${baseScale})`;
-                }
-                // 闪烁状态下，深度只影响透明度，缩放由CSS动画控制
-                else {
-                    dotData.element.style.opacity = baseOpacity * 0.9;
-                }
-            }
-        }
-
-        init(); animate();
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        // --- 登录弹窗功能 ---
-        function openLoginModal() {
-            document.getElementById('loginModal').classList.add('active');
-        }
-        
-        function closeLoginModal() {
-            document.getElementById('loginModal').classList.remove('active');
-            clearErrors();
-        }
-        
-        function switchTab(tab) {
-            // 切换标签按钮状态
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            // 切换表单显示
-            document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
-            document.getElementById(tab + 'Form').classList.add('active');
-            
-            // 清除错误信息
-            clearErrors();
-        }
-        
-        function clearErrors() {
-            document.querySelectorAll('.input-error').forEach(error => error.textContent = '');
-            document.querySelectorAll('input, textarea').forEach(input => {
-                input.style.borderColor = 'var(--border)';
-            });
-        }
-        
-        function validateUsername(username) {
-            const regex = /^[a-zA-Z0-9]+$/;
-            return regex.test(username);
-        }
-        
-        function showError(inputId, message) {
-            const input = document.getElementById(inputId);
-            const errorElement = document.querySelector(`#${inputId} + .input-error`);
-            if (errorElement) {
-                errorElement.textContent = message;
-            }
-            input.style.borderColor = '#ff4757';
-        }
-        
-        function handleLogin(event) {
-            event.preventDefault();
-            clearErrors();
-            
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            
-            // 验证用户名格式
-            if (!validateUsername(username)) {
-                showError('loginUsername', I18n.t('error.username'));
-                return;
-            }
-            
-            // 模拟登录失败（所有账号都登录错误）
-            setTimeout(() => {
-                showCustomAlert('error', I18n.t('alert.deniedTitle'), I18n.t('alert.deniedMessage'));
-            }, 500);
-        }
-        
-        function handleRegister(event) {
-            event.preventDefault();
-            clearErrors();
-            
-            const username = document.getElementById('regUsername').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const reason = document.getElementById('regReason').value.trim();
-            
-            // 验证用户名格式
-            if (!validateUsername(username)) {
-                showError('regUsername', I18n.t('error.username'));
-                return;
-            }
-            
-            // 模拟提交成功
-            setTimeout(() => {
-                showCustomAlert('success', I18n.t('alert.submittedTitle'),
-                    I18n.t('alert.submittedMessage', { username: username }));
-                closeLoginModal();
-                
-                // 清空表单
-                document.getElementById('registerForm').querySelector('form').reset();
-            }, 500);
-        }
-        
-        // 自定义提示弹窗
-        function showCustomAlert(type, title, message) {
-            const alertOverlay = document.getElementById('customAlert');
-            const alertIcon = document.getElementById('alertIcon');
-            const alertIconSymbol = document.getElementById('alertIconSymbol');
-            const alertTitle = document.getElementById('alertTitle');
-            const alertMessage = document.getElementById('alertMessage');
-            
-            // 设置图标和样式
-            alertIcon.className = `alert-icon ${type}`;
-            switch(type) {
-                case 'error':
-                    alertIconSymbol.textContent = '✕';
-                    break;
-                case 'success':
-                    alertIconSymbol.textContent = '✓';
-                    break;
-                case 'info':
-                    alertIconSymbol.textContent = 'i';
-                    break;
-            }
-            
-            alertTitle.textContent = title;
-            alertMessage.textContent = message;
-            
-            alertOverlay.classList.add('active');
-        }
-        
-        function closeCustomAlert() {
-            document.getElementById('customAlert').classList.remove('active');
-        }
-        
-        // 点击弹窗外部关闭
-        document.getElementById('loginModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeLoginModal();
-            }
-        });
-        
-        document.getElementById('customAlert').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCustomAlert();
-            }
-        });
-        
-        // ESC键关闭弹窗
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeLoginModal();
-                closeCustomAlert();
-            }
-        });
-    </script>
+    <script src="/vendor/three.min.js?v=9274bbcec8" defer></script>
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/js/home/home.js?v=d0f5006848" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
 </body>
 </html>

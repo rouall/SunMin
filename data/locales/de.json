@@ -1,0 +1,63 @@
+{
+  "code": "de",
+  "metaTitle": "SunMin — Echtzeit-Inferenz, Robotik & Fusionsregelung",
+  "metaDescription": "SunMin arbeitet an neuronalen Netzen, fortschrittlicher Robotik und Fusionsenergie: Latenzbudgets für Echtzeit-Inferenz, Stabilität von Kraft-Feedback und Plasmaregelung – mit offenen Fachnotizen.",
+  "heroTagAi": "KI",
+  "heroTagRobotics": "Fortschrittliche Robotik",
+  "heroTagEnergy": "Nachhaltige Energie",
+  "heroTitle": "Die intelligente Zukunft gestalten",
+  "heroDescription": "SunMin verbindet hochdimensionale neuronale Netze mit Fusionsenergietechnologie der nächsten Generation, um ein selbstlernendes Fusionsreaktionssystem für alle Zustände zu schaffen, das weltweit Zugang zu ultimativer Rechenleistung und neuer Energieversorgung bietet.",
+  "aboutTitle": "Worauf sich SunMin konzentriert",
+  "aboutLead": "SunMin ist ein Forschungs- und Ingenieurprojekt an der Schnittstelle von intelligenter Rechentechnik, fortschrittlicher Robotik und Fusionsenergie. Alle drei Felder teilen dieselbe Grundfrage: Wie bleibt ein System steuerbar, messbar und reproduzierbar, wenn eine Maschine unter strengen Zeitvorgaben entscheiden muss?",
+  "aboutParagraphs": [
+    "Im Bereich Rechnen untersuchen wir die Voraussetzungen, damit hochdimensionale neuronale Netze aus der Offline-Bewertung in geschlossene Regelkreise gelangen: Zyklusbudgets, Tail-Latenzen (p99 und p99,9), deterministische Ausführung und Fallbacks bei Überschreitungen. Inferenzgeschwindigkeit zählt erst im vollständigen Kreislauf aus Erfassen, Rechnen und Stellen.",
+    "Bei physikalischen Systemen sind Teleoperation und Plasmaregelung zwei Ausprägungen desselben Problems: Kreise laufen über Netz- oder physikalische Laufzeiten, Aktoren haben Leistungs- und Bandbreitengrenzen, und ein falscher Befehl kostet deutlich mehr als ein später. In unseren öffentlichen Ingenieursnotizen legen wir die Begründungen, Zielkonflikte und Quellen dieser Einschätzungen offen."
+  ],
+  "topicsTitle": "Drei Forschungsschwerpunkte",
+  "topics": [
+    {
+      "title": "Echtzeit-Inferenz & neuronale Netze",
+      "body": "Betrieb neuronaler Netze in Millisekunden-Regelzyklen: zeitgesteuerte Abläufe, statische Tensorgestalten, vorab zugewiesener Speicher, Messung von Tail-Latenzen und sichere Degradation.",
+      "linkSlug": "latency-budget",
+      "linkLabel": "Lesen (EN): Latenzbudget der Echtzeit-Inferenz"
+    },
+    {
+      "title": "Robotik & Kraft-Feedback",
+      "body": "Stabilität bei Kontaktaufgaben in der Teleoperation. Streuung der Round-Trip-Laufzeit, Passivität und lokale Nahkreise wirken direkter als die reine Abtastrate.",
+      "linkSlug": "force-feedback",
+      "linkLabel": "Lesen (EN): Stabilität von Kraft-Feedback"
+    },
+    {
+      "title": "Fusionsenergie & Plasmaregelung",
+      "body": "Die Ingenieurvoraussetzungen für wiederholbaren Betrieb jenseits der Zündung: Vertikalstabilität, Fehlerkosten bei Störungen, Aktorengrenzen und Echtzeit-Sicherheitsverriegelungen.",
+      "linkSlug": "plasma-control",
+      "linkLabel": "Lesen (EN): Jenseits des Plasmas"
+    }
+  ],
+  "notesTitle": "Offene Ingenieursnotizen",
+  "notesIntro": "Ingenieursnotizen ist die Fachserie von SunMin. Jeder Beitrag behandelt ein konkretes technisches Problem, formuliert prüfbare Kriterien und nennt überprüfte Fachliteratur.",
+  "notesNotice": "Die vollständigen Beiträge erscheinen auf Chinesisch, Englisch und Koreanisch. Die folgenden Links führen zur englischen Fassung.",
+  "faqTitle": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Auf welche technischen Gebiete konzentriert sich SunMin?",
+      "a": "SunMin konzentriert sich auf drei verbundene Bereiche: hochdimensionale neuronale Netze und Echtzeit-Inferenz für Regelkreise, fortschrittliche Robotik und Teleoperation mit Kraft-Feedback sowie Fusionsenergie und Plasmaregelung. Gemeinsam ist allen die Stabilität unter harten Zeitbedingungen."
+    },
+    {
+      "q": "Was unterscheidet dies von typischen KI-Anwendungen?",
+      "a": "Übliche KI-Anwendungen optimieren mittleren Durchsatz oder Antwortqualität. Ein Regelkreis muss seine Zykluszeit auch im ungünstigsten Fall einhalten. Deshalb stehen p99,9-Latenzen, deterministische Zeitplanung und Ausweichpfade bei Inferenzausfällen im Vordergrund."
+    },
+    {
+      "q": "Für wen sind die Ingenieursnotizen geschrieben?",
+      "a": "Für Regelungs- und Robotikingenieure, Fachleute für Plasma- und Energiesysteme sowie für Forschende, die die praktischen Grenzen von Echtzeit-KI verstehen wollen."
+    },
+    {
+      "q": "Warum werden begutachtete Quellen zitiert?",
+      "a": "Technische Aussagen müssen nachprüfbar sein. Externe Ergebnisse zu Fusion, magnetischer Regelung mit Deep Reinforcement Learning und Teleoperation sind mit Zeitschrift und DOI verlinkt und klar vom eigenen Ingenieururteil getrennt."
+    },
+    {
+      "q": "Wo kann ich die Artikel von SunMin lesen?",
+      "a": "Alle Artikel sind im Artikelverzeichnis der Website erreichbar: auf Chinesisch unter /articles/, auf Englisch unter /en/articles/ und auf Koreanisch unter /ko/articles/. Die Benutzeroberfläche der Website unterstützt zehn Sprachen."
+    }
+  ]
+}

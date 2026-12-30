@@ -1,15 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN" dir="ltr" data-locale="zh" data-static-lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Notes — SunMin</title>
-    <meta name="description" content="Public technical notes from SunMin on real-time systems, control, and energy engineering.">
+    <title>工程札记 — SunMin</title>
+    <meta name="description" content="关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
     <link rel="canonical" href="https://sunmin.com/articles/">
-    <link rel="stylesheet" href="../fonts/fonts.css">
-    <link rel="stylesheet" href="../js/i18n/i18n.css">
-    <link rel="stylesheet" href="./assets/articles.css">
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="工程札记 — SunMin">
+    <meta property="og:description" content="关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。">
+    <meta property="og:url" content="https://sunmin.com/articles/">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="工程札记 — SunMin">
+    <meta name="twitter:description" content="关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <link rel="stylesheet" href="/articles/assets/articles.css?v=11da5cb031">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"CollectionPage","@id":"https://sunmin.com/articles/#webpage","url":"https://sunmin.com/articles/","name":"工程札记 — SunMin","description":"关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sunmin.com/#website"},"mainEntity":{"@type":"ItemList","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://sunmin.com/articles/latency-budget.html","name":"把一毫秒拆开：实时推理的延迟预算"},{"@type":"ListItem","position":2,"url":"https://sunmin.com/articles/force-feedback.html","name":"力反馈的稳定性，不在带宽上"},{"@type":"ListItem","position":3,"url":"https://sunmin.com/articles/plasma-control.html","name":"等离子体之外的难点"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sunmin.com/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://sunmin.com/articles/"}]}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
 </head>
 <body>
 
@@ -17,11 +42,11 @@
 
     <header class="site-header">
         <div class="site-header-inner">
-            <a href="../" class="brand">SUNM<span class="i-letter">i</span>N</a>
+            <a href="/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
             <div class="nav-actions">
-                <a href="./" class="nav-link active" data-i18n="articles.all">All articles</a>
-                <div class="lang-switcher" id="langSwitcher">
-                    <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Select language">
+                <a href="/articles/" class="nav-link active" aria-current="page">全部文章</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="articles-index" data-lang="zh">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="语言">
                         <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -31,128 +56,87 @@
                             <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
-                    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Select language"></div>
+                    <nav class="lang-menu" id="langMenu" aria-label="语言"><a class="lang-option active" href="/articles/" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto" aria-current="true"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/en/articles/" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/#notes" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/#notes" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/#notes" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/#notes" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/articles/" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/#notes" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/#notes" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/#notes" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
                 </div>
             </div>
         </div>
     </header>
 
     <main class="page-wrap">
+        <nav class="breadcrumb breadcrumb-index" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/">首页</a></li>
+                <li aria-current="page">文章</li>
+            </ol>
+        </nav>
         <section class="list-hero">
             <span class="eyebrow">SunMin / Notes</span>
-            <h1 data-i18n="articles.series">Engineering Notes</h1>
-            <p data-i18n="articles.intro">Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.</p>
+            <h1>工程札记</h1>
+            <p>关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。</p>
         </section>
 
-        <section class="post-list">
-
-            <div data-lang-block="zh"
-                 data-title="工程札记 — SunMin"
-                 data-description="SunMin 工程团队关于实时系统、控制与能源工程的公开技术札记。">
-                <a class="post-item" href="./latency-budget.html">
-                    <span class="post-index">01</span>
-                    <div>
-                        <h2>把一毫秒拆开：实时推理的延迟预算</h2>
-                        <p class="post-deck">控制周期一旦确定，推理就不是“跑得快不快”的问题，而是“最坏情况能不能兑现”。预算表里留给模型的份额，通常不到一半。</p>
-                        <div class="post-meta"><span>2026-09-18</span><span class="dot">·</span><span>11 分钟</span><span class="dot">·</span><span>实时系统</span></div>
-                        <span class="post-more">阅读全文 →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./force-feedback.html">
-                    <span class="post-index">02</span>
-                    <div>
-                        <h2>力反馈的稳定性，不在带宽上</h2>
-                        <p class="post-deck">遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。延迟的方差比延迟本身更致命。</p>
-                        <div class="post-meta"><span>2026-10-22</span><span class="dot">·</span><span>10 分钟</span><span class="dot">·</span><span>机器人</span></div>
-                        <span class="post-more">阅读全文 →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./plasma-control.html">
-                    <span class="post-index">03</span>
-                    <div>
-                        <h2>等离子体之外的难点</h2>
-                        <p class="post-deck">点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。</p>
-                        <div class="post-meta"><span>2026-12-04</span><span class="dot">·</span><span>12 分钟</span><span class="dot">·</span><span>能源</span></div>
-                        <span class="post-more">阅读全文 →</span>
-                    </div>
-                </a>
-            </div>
-
-            <div data-lang-block="en" hidden
-                 data-title="Engineering Notes — SunMin"
-                 data-description="Public technical notes from the SunMin engineering team on real-time systems, control, and energy engineering.">
-                <a class="post-item" href="./latency-budget.html">
-                    <span class="post-index">01</span>
-                    <div>
-                        <h2>Splitting a Millisecond: The Latency Budget of Real-Time Inference</h2>
-                        <p class="post-deck">Once a control loop's period is fixed, inference stops being a question of speed and becomes a question of whether the worst case can be met. The model rarely gets half the budget.</p>
-                        <div class="post-meta"><span>18 Sep 2026</span><span class="dot">·</span><span>11 min</span><span class="dot">·</span><span>Real-time systems</span></div>
-                        <span class="post-more">Read article →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./force-feedback.html">
-                    <span class="post-index">02</span>
-                    <div>
-                        <h2>Why Force-Feedback Stability Is Not a Bandwidth Problem</h2>
-                        <p class="post-deck">When an operator's hand starts to shake in teleoperation, the network is rarely too slow. The loop is usually dishonest. Variance in delay hurts more than delay itself.</p>
-                        <div class="post-meta"><span>22 Oct 2026</span><span class="dot">·</span><span>10 min</span><span class="dot">·</span><span>Robotics</span></div>
-                        <span class="post-more">Read article →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./plasma-control.html">
-                    <span class="post-index">03</span>
-                    <div>
-                        <h2>Beyond the Plasma: Real-Time Control in Fusion Devices</h2>
-                        <p class="post-deck">Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response, safety interlocks — and the cost of one wrong call.</p>
-                        <div class="post-meta"><span>4 Dec 2026</span><span class="dot">·</span><span>12 min</span><span class="dot">·</span><span>Energy</span></div>
-                        <span class="post-more">Read article →</span>
-                    </div>
-                </a>
-            </div>
-
-            <div data-lang-block="ko" hidden
-                 data-title="엔지니어링 노트 — SunMin"
-                 data-description="SunMin 엔지니어링 팀이 실시간 시스템, 제어, 에너지 엔지니어링에 관해 공개하는 기술 노트.">
-                <a class="post-item" href="./latency-budget.html">
-                    <span class="post-index">01</span>
-                    <div>
-                        <h2>1밀리초를 쪼개기: 실시간 추론의 지연 예산</h2>
-                        <p class="post-deck">제어 주기가 정해지면 추론은 “얼마나 빠른가”가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다. 모델에 돌아가는 몫은 대개 절반이 되지 않는다.</p>
-                        <div class="post-meta"><span>2026-09-18</span><span class="dot">·</span><span>11분</span><span class="dot">·</span><span>실시간 시스템</span></div>
-                        <span class="post-more">글 읽기 →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./force-feedback.html">
-                    <span class="post-index">02</span>
-                    <div>
-                        <h2>힘 피드백의 안정성은 대역폭의 문제가 아니다</h2>
-                        <p class="post-deck">원격 조작에서 조작자의 손이 떨리는 이유는 대개 네트워크 속도가 아니라 회로의 정직함이 부족하기 때문이다. 지연의 분산이 지연 자체보다 치명적이다.</p>
-                        <div class="post-meta"><span>2026-10-22</span><span class="dot">·</span><span>10분</span><span class="dot">·</span><span>로보틱스</span></div>
-                        <span class="post-more">글 읽기 →</span>
-                    </div>
-                </a>
-                <a class="post-item" href="./plasma-control.html">
-                    <span class="post-index">03</span>
-                    <div>
-                        <h2>플라스마 바깥의 난제</h2>
-                        <p class="post-deck">점화 성공은 시작일 뿐이다. 핵융합의 산업화를 결정하는 것은 진단 지연, 액추에이터 응답, 안전 인터록, 그리고 한 번의 오판이 치르는 비용이다.</p>
-                        <div class="post-meta"><span>2026-12-04</span><span class="dot">·</span><span>12분</span><span class="dot">·</span><span>에너지</span></div>
-                        <span class="post-more">글 읽기 →</span>
-                    </div>
-                </a>
-            </div>
-
-        </section>
+        <ol class="post-list">
+            <li class="post-item">
+                <span class="post-index">01</span>
+                <div>
+                    <h2><a href="/articles/latency-budget.html">把一毫秒拆开：实时推理的延迟预算</a></h2>
+                    <p class="post-deck">控制周期一旦确定，推理就不再是“跑得快不快”的问题，而是“最坏情况能不能兑现”的问题。</p>
+                    <div class="post-meta"><time datetime="2026-09-18">2026-09-18</time><span class="dot" aria-hidden="true">·</span><span>约 11 分钟</span><span class="dot" aria-hidden="true">·</span><span>实时系统</span></div>
+                    <a class="post-more" href="/articles/latency-budget.html">阅读全文 →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">02</span>
+                <div>
+                    <h2><a href="/articles/force-feedback.html">力反馈的稳定性，不在带宽上</a></h2>
+                    <p class="post-deck">遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。</p>
+                    <div class="post-meta"><time datetime="2026-10-22">2026-10-22</time><span class="dot" aria-hidden="true">·</span><span>约 10 分钟</span><span class="dot" aria-hidden="true">·</span><span>机器人</span></div>
+                    <a class="post-more" href="/articles/force-feedback.html">阅读全文 →</a>
+                </div>
+            </li>
+            <li class="post-item">
+                <span class="post-index">03</span>
+                <div>
+                    <h2><a href="/articles/plasma-control.html">等离子体之外的难点</a></h2>
+                    <p class="post-deck">点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。</p>
+                    <div class="post-meta"><time datetime="2026-12-04">2026-12-04</time><span class="dot" aria-hidden="true">·</span><span>约 12 分钟</span><span class="dot" aria-hidden="true">·</span><span>能源</span></div>
+                    <a class="post-more" href="/articles/plasma-control.html">阅读全文 →</a>
+                </div>
+            </li>
+        </ol>
     </main>
 
     <footer class="site-footer">
-        <span>© 2026 SunMin</span>
-        <a href="../" data-i18n="articles.back">Back to home</a>
+        <div>
+            <span>© 2026 SunMin</span>
+            <span class="footer-sep"> · </span>
+            <a href="/">返回首页</a>
+        </div>
+        <nav class="footer-lang-inline" aria-label="语言">
+                <a href="/articles/" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh" aria-current="true">中文</a>
+                <a href="/en/articles/" lang="en" hreflang="en" dir="auto" data-lang="en">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/articles/" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+        </nav>
     </footer>
 
-    <script src="../js/i18n/translations.js"></script>
-    <script src="../js/i18n/i18n.js"></script>
-    <script src="../js/i18n/language-switcher.js"></script>
-    <script src="./assets/articles.js"></script>
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/articles/assets/articles.js?v=791525f915" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+# SunMin robots.txt — https://sunmin.com
+# All search engines, AI search crawlers, user-initiated AI fetchers, and AI training
+# crawlers are welcome by default. Search indexing and model training crawlers are
+# listed separately so either group can be restricted independently if needed.
+
+User-agent: *
+Allow: /
+
+# --- Search engine crawlers (Google AI Overviews / AI Mode use Googlebot) ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- AI search indexing crawlers (required for AI search citations) ---
+# ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# Perplexity Search
+User-agent: PerplexityBot
+Allow: /
+
+# Claude search indexing
+User-agent: Claude-SearchBot
+Allow: /
+
+# --- User-initiated AI fetchers (when a user asks an assistant to read a page) ---
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# --- AI training & model grounding crawlers ---
+# To opt out of training-only crawling in the future, change Allow to Disallow below
+# (this does NOT block Google AI Overviews, which use Googlebot).
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap (non-group record)
+Sitemap: https://sunmin.com/sitemap.xml

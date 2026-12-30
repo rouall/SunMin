@@ -1,0 +1,48 @@
+# SunMin
+
+> SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control. Its public Engineering Notes examine millisecond control-cycle budgets, teleoperation contact stability, and real-time control of fusion plasmas, citing peer-reviewed literature.
+
+All 10 interface languages have dedicated static URLs with self-referencing canonical tags and hreflang annotations. Each Engineering Note is published in full Chinese, English, and Korean versions. AI search, user-fetch, and training crawlers are allowed in robots.txt.
+
+## Home (localized static pages)
+
+- [SunMin — 实时推理、机器人控制与聚变能源工程](https://sunmin.com/): 中文 (zh-CN)
+- [SunMin — Real-Time Inference, Robotics & Fusion Control](https://sunmin.com/en/): English (en)
+- [SunMin — Inferencia en tiempo real, robótica y fusión](https://sunmin.com/es/): Español (es)
+- [SunMin — Echtzeit-Inferenz, Robotik & Fusionsregelung](https://sunmin.com/de/): Deutsch (de)
+- [SunMin — الاستدلال بالزمن الحقيقي والروبوتات والتحكم في الاندماج](https://sunmin.com/ar/): العربية (ar)
+- [SunMin — инференс реального времени, робототехника и управление плазмой](https://sunmin.com/ru/): Русский (ru)
+- [SunMin — 실시간 추론, 로보틱스 및 핵융합 제어](https://sunmin.com/ko/): 한국어 (ko)
+- [SunMin — Inferência em tempo real, robótica e fusão](https://sunmin.com/pt/): Português (pt)
+- [SunMin — Inférence temps réel, robotique et contrôle de fusion](https://sunmin.com/fr/): Français (fr)
+- [SunMin — リアルタイム推論・ロボティクス・核融合制御](https://sunmin.com/ja/): 日本語 (ja)
+
+## Engineering Notes index
+
+- [工程札记 (中文)](https://sunmin.com/articles/)
+- [Engineering Notes (English)](https://sunmin.com/en/articles/)
+- [엔지니어링 노트 (한국어)](https://sunmin.com/ko/articles/)
+
+## Articles — Chinese
+
+- [把一毫秒拆开：实时推理的延迟预算](https://sunmin.com/articles/latency-budget.html): 控制周期一旦确定，推理就不再是“跑得快不快”的问题，而是“最坏情况能不能兑现”的问题。
+- [力反馈的稳定性，不在带宽上](https://sunmin.com/articles/force-feedback.html): 遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。
+- [等离子体之外的难点](https://sunmin.com/articles/plasma-control.html): 点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。
+
+## Articles — English
+
+- [Splitting a Millisecond: The Latency Budget of Real-Time Inference](https://sunmin.com/en/articles/latency-budget.html): Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.
+- [Why Force-Feedback Stability Is Not a Bandwidth Problem](https://sunmin.com/en/articles/force-feedback.html): When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.
+- [Beyond the Plasma: Real-Time Control in Fusion Devices](https://sunmin.com/en/articles/plasma-control.html): Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response,
+
+## Articles — Korean (한국어)
+
+- [1밀리초를 쪼개기: 실시간 추론의 지연 예산](https://sunmin.com/ko/articles/latency-budget.html): 제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.
+- [힘 피드백의 안정성은 대역폭의 문제가 아니다](https://sunmin.com/ko/articles/force-feedback.html): 조작자의 손이 떨리기 시작할 때, 대개 네트워크가 느린 것이 아니다. 회로가 정직하지 않은 것이다.
+- [플라스마 바깥의 난제](https://sunmin.com/ko/articles/plasma-control.html): 점화 성공은 시작일 뿐이다. 핵융합의 산업화를 결정하는 것은 진단 지연, 액추에이터 응답, 안전 인터록, 그리고 한 번의 오판이 치르는 비용이다.
+
+## Optional
+
+- [XML Sitemap](https://sunmin.com/sitemap.xml): Machine-readable list of all canonical URLs
+- [Full text bundle](https://sunmin.com/llms-full.txt): Full English texts of all Engineering Notes
+- [Source repository](https://github.com/rouall/SunMin): GitHub repository

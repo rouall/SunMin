@@ -1,6 +1,7 @@
 /**
  * SunMin i18n 语言切换器
- * 自定义下拉组件：鼠标点击、点击外部、ESC、方向键、Home / End 均可操作
+ * - 语言选项使用真实的 <a href> 链接：无 JS 可点、搜索引擎可跟随，并写入 localStorage 记忆选择
+ * - 支持鼠标、点击外部关闭、ESC、方向键、Home / End
  */
 (function (global) {
     'use strict';
@@ -9,6 +10,10 @@
     if (!I18n) {
         console.error('[i18n] 缺少 i18n.js，语言切换器无法初始化');
         return;
+    }
+
+    function fallbackHomeUrl(code) {
+        return code === 'zh' ? '/' : '/' + code + '/';
     }
 
     function init() {
@@ -20,57 +25,63 @@
         var menu = root.querySelector('.lang-menu');
         if (!trigger || !codeLabel || !menu) return;
 
-        var options = [];
+        var currentLang = root.getAttribute('data-lang') || I18n.getLang();
+
+        // 兜底：若 HTML 未预渲染链接则补齐（正常由构建脚本静态输出）
+        if (!menu.querySelector('.lang-option')) {
+            I18n.languages.forEach(function (language) {
+                var link = document.createElement('a');
+                link.className = 'lang-option';
+                link.href = fallbackHomeUrl(language.code);
+                link.setAttribute('data-lang', language.code);
+                link.setAttribute('data-short', language.shortLabel);
+                link.setAttribute('hreflang', language.locale);
+                link.setAttribute('lang', language.code);
+                link.setAttribute('dir', 'auto');
+                link.innerHTML = '<span class="lang-name"></span><span class="lang-check" aria-hidden="true">✓</span>';
+                link.querySelector('.lang-name').textContent = language.nativeName;
+                menu.appendChild(link);
+            });
+        }
+
+        var options = Array.prototype.slice.call(menu.querySelectorAll('.lang-option'));
         var isOpen = false;
 
-        function createOptions() {
-            I18n.languages.forEach(function (language) {
-                var option = document.createElement('button');
-                option.type = 'button';
-                option.className = 'lang-option';
-                option.setAttribute('role', 'option');
-                option.setAttribute('data-lang', language.code);
-
-                var name = document.createElement('span');
-                name.className = 'lang-name';
-                name.lang = language.code;
-                name.dir = 'auto';
-                name.textContent = language.nativeName;
-
-                var check = document.createElement('span');
-                check.className = 'lang-check';
-                check.setAttribute('aria-hidden', 'true');
-                check.textContent = '✓';
-
-                option.appendChild(name);
-                option.appendChild(check);
-
-                option.addEventListener('click', function () {
-                    I18n.setLang(language.code);
-                    closeMenu(true);
-                });
-
-                menu.appendChild(option);
-                options.push(option);
-            });
-        }
-
-        function render() {
-            var activeLanguage = I18n.getLang();
-            var meta = I18n.languages.filter(function (language) {
-                return language.code === activeLanguage;
-            })[0] || I18n.languages[0];
-
-            codeLabel.textContent = meta.shortLabel;
-            trigger.setAttribute('aria-label', I18n.t('lang.label'));
-            menu.setAttribute('aria-label', I18n.t('lang.label'));
-
+        function syncState() {
+            var activeOption = null;
             options.forEach(function (option) {
-                var isActive = option.getAttribute('data-lang') === activeLanguage;
+                var isActive = option.getAttribute('data-lang') === currentLang;
                 option.classList.toggle('active', isActive);
-                option.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                if (isActive) {
+                    option.setAttribute('aria-current', 'true');
+                    activeOption = option;
+                } else {
+                    option.removeAttribute('aria-current');
+                }
             });
+
+            if (activeOption) {
+                codeLabel.textContent = activeOption.getAttribute('data-short') || currentLang.toUpperCase();
+            }
+            var label = I18n.t('lang.label');
+            trigger.setAttribute('aria-label', label);
+            menu.setAttribute('aria-label', label);
         }
+
+        options.forEach(function (option) {
+            option.addEventListener('click', function () {
+                var targetLang = option.getAttribute('data-lang');
+                I18n.remember(targetLang);
+                // 让浏览器原生跳转 href，支持中键/新标签页/爬虫跟随
+            });
+        });
+
+        // 底部静态语言链接同样记忆用户选择
+        document.querySelectorAll('.footer-lang-nav a[data-lang], .footer-lang-inline a[data-lang]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                I18n.remember(link.getAttribute('data-lang'));
+            });
+        });
 
         function setOpen(open) {
             isOpen = open;
@@ -84,16 +95,15 @@
         }
 
         function getActiveIndex() {
-            var activeLanguage = I18n.getLang();
-            for (var i = 0; i < options.length; i++) {
-                if (options[i].getAttribute('data-lang') === activeLanguage) return i;
-            }
-            return 0;
+            var idx = options.findIndex(function (option) {
+                return option.getAttribute('data-lang') === currentLang;
+            });
+            return idx < 0 ? 0 : idx;
         }
 
-        function openMenu() {
+        function openMenu(focusNow) {
             setOpen(true);
-            focusOption(getActiveIndex());
+            if (focusNow !== false) focusOption(getActiveIndex());
         }
 
         function closeMenu(returnFocus) {
@@ -107,14 +117,14 @@
             if (isOpen) {
                 closeMenu(false);
             } else {
-                openMenu();
+                openMenu(false);
             }
         });
 
         trigger.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault();
-                openMenu();
+                openMenu(true);
             }
         });
 
@@ -153,9 +163,7 @@
             }
         });
 
-        createOptions();
-        render();
-        I18n.onChange(render);
+        syncState();
     }
 
     if (document.readyState === 'loading') {

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-locale="en" data-static-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunMin — Real-Time Inference, Robotics &amp; Fusion Control</title>
+    <meta name="description" content="SunMin works on neural networks, advanced robotics and fusion energy engineering: real-time inference latency budgets, force-feedback stability and plasma control, with open engineering notes.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#010103">
+    <link rel="canonical" href="https://sunmin.com/en/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/">
+    <link rel="alternate" hreflang="en" href="https://sunmin.com/en/">
+    <link rel="alternate" hreflang="es" href="https://sunmin.com/es/">
+    <link rel="alternate" hreflang="de" href="https://sunmin.com/de/">
+    <link rel="alternate" hreflang="ar" href="https://sunmin.com/ar/">
+    <link rel="alternate" hreflang="ru" href="https://sunmin.com/ru/">
+    <link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/">
+    <link rel="alternate" hreflang="pt" href="https://sunmin.com/pt/">
+    <link rel="alternate" hreflang="fr" href="https://sunmin.com/fr/">
+    <link rel="alternate" hreflang="ja" href="https://sunmin.com/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://sunmin.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SunMin">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="pt_PT">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:title" content="SunMin — Real-Time Inference, Robotics &amp; Fusion Control">
+    <meta property="og:description" content="SunMin works on neural networks, advanced robotics and fusion energy engineering: real-time inference latency budgets, force-feedback stability and plasma control, with open engineering notes.">
+    <meta property="og:url" content="https://sunmin.com/en/">
+    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SunMin">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SunMin — Real-Time Inference, Robotics &amp; Fusion Control">
+    <meta name="twitter:description" content="SunMin works on neural networks, advanced robotics and fusion energy engineering: real-time inference latency budgets, force-feedback stability and plasma control, with open engineering notes.">
+    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/fonts/space-grotesk/SpaceGrotesk-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=94a0682681">
+    <link rel="stylesheet" href="/css/home.css?v=22c2ec5ccc">
+    <link rel="stylesheet" href="/css/home-content.css?v=be624af723">
+    <link rel="stylesheet" href="/js/i18n/i18n.css?v=659556fbe1">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sunmin.com/#organization","name":"SunMin","url":"https://sunmin.com/","logo":{"@type":"ImageObject","url":"https://sunmin.com/icon-512.png","width":512,"height":512},"description":"SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control.","sameAs":["https://github.com/rouall/SunMin"]},{"@type":"WebSite","@id":"https://sunmin.com/#website","url":"https://sunmin.com/","name":"SunMin","inLanguage":["zh-CN","en","es","de","ar","ru","ko","pt","fr","ja"],"publisher":{"@id":"https://sunmin.com/#organization"}},{"@type":"WebPage","@id":"https://sunmin.com/en/#webpage","url":"https://sunmin.com/en/","name":"SunMin — Real-Time Inference, Robotics & Fusion Control","description":"SunMin works on neural networks, advanced robotics and fusion energy engineering: real-time inference latency budgets, force-feedback stability and plasma control, with open engineering notes.","inLanguage":"en","isPartOf":{"@id":"https://sunmin.com/#website"},"about":{"@id":"https://sunmin.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sunmin.com/og-image.png","width":1200,"height":630}}]}</script>
+    <script src="/js/i18n/translations.js?v=1c4c52b120" defer></script>
+    <script src="/js/i18n/i18n.js?v=ce71ec3ab3" defer></script>
+
+</head>
+<body>
+
+    <div id="canvas-container" aria-hidden="true"></div>
+    <div id="floating-dots" aria-hidden="true"></div>
+
+    <!-- 登录弹窗 -->
+    <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title" id="loginModalTitle" data-i18n="modal.title">Access Control</h2>
+                <button type="button" class="modal-close" data-action="close-login" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="login-tabs">
+                    <button type="button" class="tab-btn active" data-tab="login" data-i18n="modal.tab.login">Login</button>
+                    <button type="button" class="tab-btn" data-tab="register" data-i18n="modal.tab.register">Register</button>
+                </div>
+
+                <div id="loginForm" class="form-container active">
+                    <form data-form="login">
+                        <div class="input-group">
+                            <label for="loginUsername" data-i18n="form.username">Username</label>
+                            <input type="text" id="loginUsername" name="username" autocomplete="username" required>
+                            <span class="input-error" id="usernameError"></span>
+                        </div>
+                        <div class="input-group">
+                            <label for="loginPassword" data-i18n="form.password">Password</label>
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="submit-btn" data-i18n="form.loginSubmit">Access System</button>
+                    </form>
+                </div>
+
+                <div id="registerForm" class="form-container">
+                    <form data-form="register">
+                        <div class="input-group">
+                            <label for="regUsername" data-i18n="form.username">Username</label>
+                            <input type="text" id="regUsername" name="username" autocomplete="username" required>
+                            <span class="input-error" id="regUsernameError"></span>
+                        </div>
+                        <div class="input-group">
+                            <label for="regEmail" data-i18n="form.email">Email</label>
+                            <input type="email" id="regEmail" name="email" autocomplete="email" inputmode="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regPassword" data-i18n="form.password">Password</label>
+                            <input type="password" id="regPassword" name="password" autocomplete="new-password" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regReason" data-i18n="form.reason">Application Reason</label>
+                            <textarea id="regReason" name="reason" placeholder="Please explain why you need access to SUNMIN systems..." data-i18n-placeholder="form.reasonPlaceholder" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-i18n="form.registerSubmit">Submit Application</button>
+                        <p class="register-note" data-i18n="form.registerNote">Applications are reviewed manually. You will be notified once approved.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自定义提示弹窗 -->
+    <div id="customAlert" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMessage">
+        <div class="alert-container">
+            <div class="alert-icon" id="alertIcon" aria-hidden="true">
+                <span id="alertIconSymbol">!</span>
+            </div>
+            <div class="alert-content">
+                <h3 class="alert-title" id="alertTitle" data-i18n="alert.defaultTitle">System Alert</h3>
+                <p class="alert-message" id="alertMessage" data-i18n="alert.defaultMessage">Message content</p>
+            </div>
+            <button type="button" class="alert-close" data-action="close-alert" data-i18n="alert.ok">OK</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="top">
+        <nav aria-label="Primary">
+            <a href="/en/" class="brand" aria-label="SunMin">SUNM<span class="i-letter">i</span>N</a>
+            <div class="nav-actions">
+                <a class="nav-link" href="/en/articles/">Articles</a>
+                <div class="lang-switcher" id="langSwitcher" data-scope="home" data-lang="en">
+                    <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Select language">
+                        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="lang-trigger-code">EN</span>
+                        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <nav class="lang-menu" id="langMenu" aria-label="Select language"><a class="lang-option" href="/" data-lang="zh" data-short="ZH" hreflang="zh-CN" lang="zh-CN" dir="auto"><span class="lang-name">中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option active" href="/en/" data-lang="en" data-short="EN" hreflang="en" lang="en" dir="auto" aria-current="true"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/es/" data-lang="es" data-short="ES" hreflang="es" lang="es" dir="auto"><span class="lang-name">Español</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/de/" data-lang="de" data-short="DE" hreflang="de" lang="de" dir="auto"><span class="lang-name">Deutsch</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ar/" data-lang="ar" data-short="AR" hreflang="ar" lang="ar" dir="auto"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ru/" data-lang="ru" data-short="RU" hreflang="ru" lang="ru" dir="auto"><span class="lang-name">Русский</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ko/" data-lang="ko" data-short="KO" hreflang="ko" lang="ko" dir="auto"><span class="lang-name">한국어</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/pt/" data-lang="pt" data-short="PT" hreflang="pt" lang="pt" dir="auto"><span class="lang-name">Português</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/fr/" data-lang="fr" data-short="FR" hreflang="fr" lang="fr" dir="auto"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></a>
+<a class="lang-option" href="/ja/" data-lang="ja" data-short="JA" hreflang="ja" lang="ja" dir="auto"><span class="lang-name">日本語</span><span class="lang-check" aria-hidden="true">✓</span></a></nav>
+                </div>
+                <button type="button" class="login-btn" data-action="open-login">Login</button>
+            </div>
+        </nav>
+
+        <div class="hero-main">
+            <div class="subtitle-group">
+                <span class="subtitle-item">AI</span>
+                <span class="subtitle-separator" aria-hidden="true">•</span>
+                <span class="subtitle-item">Advanced Robotics</span>
+                <span class="subtitle-separator" aria-hidden="true">•</span>
+                <span class="subtitle-item">Sustainable Energy</span>
+            </div>
+
+            <h1 class="main-title">Engineering the Intelligent Future</h1>
+
+            <div class="description-text">
+                <p>SunMin integrates high-dimensional neural networks with next-generation fusion energy technology to build a self-evolving, all-state fusion reaction system, providing global access to ultimate computing capabilities and new energy support.</p>
+            </div>
+        </div>
+
+        <div class="footer-terminal" data-nosnippet>
+            <div class="stat-box">
+                <span class="stat-label">Neural Sync</span>
+                <div class="stat-value" id="neuralSync">0.0012<small style="font-size: 10px;">ms</small></div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Energy Yield</span>
+                <div class="stat-value" id="energyYield">94.8<small style="font-size: 10px;">GW/s</small></div>
+            </div>
+            <div class="stat-box" style="flex-grow: 1; text-align: end;">
+                <span class="stat-label">Active Nodes</span>
+                <div class="stat-value" id="activeNodes">156,847</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-content">
+                <section id="about" class="content-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">What SunMin Works On</h2>
+            <p class="about-lead">SunMin is a research and engineering project working across intelligent computing, advanced robotics, and fusion energy. These fields share one underlying problem: when a machine must decide within strict time limits, how does the system stay controllable, measurable, and reproducible?</p>
+            <p>On the computing side, we study what it takes for high-dimensional neural networks to move from offline benchmarks into online control loops: cycle budgets, tail latency (p99 and p99.9), deterministic execution, and timeout fallbacks. Inference speed only means something inside a complete sense–compute–act loop.</p>
+            <p>On the physical side, robotic teleoperation and fusion plasma control are two versions of the same problem: loops cross network or physical delay, actuators have power and bandwidth limits, and one wrong command costs far more than one late one. Through our public Engineering Notes, SunMin documents the reasoning, trade-offs, and cited sources behind these judgments.</p>
+        </section>
+
+                <section id="topics" class="content-section" aria-labelledby="topics-heading">
+            <h2 id="topics-heading">Three Areas of Focus</h2>
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Real-Time Inference &amp; Neural Networks</h3>
+                    <p>How neural networks run inside millisecond control cycles: time-triggered scheduling, static shapes and preallocated memory, tail-latency measurement, and safe degradation when deadlines are missed.</p>
+                    <a class="card-link" href="/en/articles/latency-budget.html">Read: The latency budget of real-time inference →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>Advanced Robotics &amp; Force Feedback</h3>
+                    <p>Stability in contact-rich teleoperation. Round-trip delay variance, passivity constraints, and local near-side loops shape contact stability far more directly than raw refresh rate.</p>
+                    <a class="card-link" href="/en/articles/force-feedback.html">Read: Force-feedback stability →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>Fusion Energy &amp; Plasma Control</h3>
+                    <p>The engineering required to move fusion from ignition experiments to repeatable operation: vertical stability, the asymmetric cost of disruption errors, actuator limits, and real-time safety interlocks.</p>
+                    <a class="card-link" href="/en/articles/plasma-control.html">Read: Beyond the plasma →</a>
+                </div>
+            </div>
+        </section>
+
+                <section id="notes" class="content-section" aria-labelledby="notes-heading">
+            <h2 id="notes-heading">Open Engineering Notes</h2>
+            <p>Engineering Notes is SunMin&#x27;s long-form publication series. Each article examines one concrete engineering problem, provides budgets or criteria you can check, and lists verified public literature.</p>
+            <ul class="notes-list">
+                <li class="notes-item">
+                    <a href="/en/articles/latency-budget.html">
+                        <h3>Splitting a Millisecond: The Latency Budget of Real-Time Inference</h3>
+                        <p>Once a control loop&#x27;s period is fixed, inference stops being about speed and starts being about whether the worst case can be met.</p>
+                        <div class="notes-meta"><time datetime="2026-09-18">18 Sep 2026</time><span aria-hidden="true">·</span><span>Real-time systems</span><span aria-hidden="true">·</span><span>11 min read</span></div>
+                    </a>
+                </li>
+                <li class="notes-item">
+                    <a href="/en/articles/force-feedback.html">
+                        <h3>Why Force-Feedback Stability Is Not a Bandwidth Problem</h3>
+                        <p>When an operator&#x27;s hand starts to shake, the network is rarely too slow. The loop is usually dishonest.</p>
+                        <div class="notes-meta"><time datetime="2026-10-22">22 Oct 2026</time><span aria-hidden="true">·</span><span>Robotics</span><span aria-hidden="true">·</span><span>10 min read</span></div>
+                    </a>
+                </li>
+                <li class="notes-item">
+                    <a href="/en/articles/plasma-control.html">
+                        <h3>Beyond the Plasma: Real-Time Control in Fusion Devices</h3>
+                        <p>Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response, safety interlocks — and the cost of one wrong call.</p>
+                        <div class="notes-meta"><time datetime="2026-12-04">4 Dec 2026</time><span aria-hidden="true">·</span><span>Energy</span><span aria-hidden="true">·</span><span>12 min read</span></div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+                <section id="faq" class="content-section" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item" name="faq" open>
+                    <summary>What technical fields does SunMin focus on?</summary>
+                    <p>SunMin focuses on three connected areas: high-dimensional neural networks and real-time inference for control loops, advanced robotics and force-feedback teleoperation, and fusion energy with plasma control. The shared thread is system stability and determinism under hard time constraints.</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>How does SunMin&#x27;s work differ from typical AI applications?</summary>
+                    <p>Most AI applications optimize mean throughput or per-response quality. A control loop has to avoid missing its cycle deadline in the worst case. SunMin therefore emphasizes p99.9 tail latency, deterministic scheduling, sensor time synchronization, and fallback paths when inference fails, rather than isolated model benchmarks.</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>Who are the Engineering Notes written for?</summary>
+                    <p>Control engineers, robotics developers, plasma and energy systems engineers, and researchers who want a grounded view of real-time AI deployment. Articles assume basic engineering literacy and concentrate on budgets, stability conditions, and acceptance criteria.</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>Why cite peer-reviewed literature and separate fact from opinion?</summary>
+                    <p>Engineering claims should be traceable. External results on fusion ignition, reinforcement-learning magnetic control, and teleoperation passivity are linked to their journals and DOIs. The team&#x27;s own engineering judgments are stated explicitly as viewpoints rather than presented as verified experimental findings.</p>
+                </details>
+                <details class="faq-item" name="faq">
+                    <summary>Where can I read SunMin&#x27;s latest articles?</summary>
+                    <p>All public articles are indexed at /articles/ (Chinese), /en/articles/ (English), and /ko/articles/ (Korean). Each article is published in full Chinese, English, and Korean versions. The website itself supports ten interface languages, including English, Chinese, Spanish, German, Arabic, Russian, Korean, Portuguese, French, and Japanese.</p>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-bottom-footer">
+        <div class="footer-inner">
+            <div class="footer-brand-col">
+                <strong>SUNMIN</strong> · © 2026 SunMin<br>
+                <a href="/en/articles/" style="color: inherit;">Articles</a> · <a href="https://github.com/rouall/SunMin" target="_blank" rel="noopener noreferrer" style="color: inherit;">GitHub</a>
+            </div>
+            <nav class="footer-lang-nav" aria-label="Select language">
+                <a href="/" lang="zh-CN" hreflang="zh-CN" dir="auto" data-lang="zh">中文</a>
+                <a href="/en/" lang="en" hreflang="en" dir="auto" data-lang="en" aria-current="true">English</a>
+                <a href="/es/" lang="es" hreflang="es" dir="auto" data-lang="es">Español</a>
+                <a href="/de/" lang="de" hreflang="de" dir="auto" data-lang="de">Deutsch</a>
+                <a href="/ar/" lang="ar" hreflang="ar" dir="auto" data-lang="ar">العربية</a>
+                <a href="/ru/" lang="ru" hreflang="ru" dir="auto" data-lang="ru">Русский</a>
+                <a href="/ko/" lang="ko" hreflang="ko" dir="auto" data-lang="ko">한국어</a>
+                <a href="/pt/" lang="pt" hreflang="pt" dir="auto" data-lang="pt">Português</a>
+                <a href="/fr/" lang="fr" hreflang="fr" dir="auto" data-lang="fr">Français</a>
+                <a href="/ja/" lang="ja" hreflang="ja" dir="auto" data-lang="ja">日本語</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- OpenElse 底部入口条 -->
+    <a href="https://openelse.com/" target="_blank" rel="noopener noreferrer" class="openelse-bar" aria-label="Explore OpenElse - opens in new tab">
+        <span class="openelse-content">
+            <span class="openelse-label">Explore</span>
+            <span class="openelse-divider"></span>
+            <span class="openelse-brand">OpenElse</span>
+            <span class="openelse-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </span>
+    </a>
+
+    <script src="/vendor/three.min.js?v=9274bbcec8" defer></script>
+    <script src="/js/i18n/language-switcher.js?v=10dc1cc91c" defer></script>
+    <script src="/js/home/home.js?v=d0f5006848" defer></script>
+    <script src="/js/analytics.js?v=bd67ec8f5d" defer></script>
+</body>
+</html>

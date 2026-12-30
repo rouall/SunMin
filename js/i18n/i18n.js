@@ -1,8 +1,7 @@
 /**
  * SunMin i18n 运行时
- * - 首次访问跟随浏览器语言，未匹配到支持语言时默认中文
- * - 用户手动切换后写入 localStorage，保留其选择
- * - 阿拉伯语自动切换为 RTL
+ * - 静态多语言页面（<html data-static-lang="...">）：语言由当前 URL 决定，正文不做运行时改写
+ * - 旧式单页（无 data-static-lang）：保持原有 localStorage / 浏览器语言回退逻辑，保证向后兼容
  */
 (function (global) {
     'use strict';
@@ -21,7 +20,18 @@
         localeMap[item.code] = item.locale;
     });
 
-    var currentLanguage = data.defaultLanguage;
+    function isStaticPage() {
+        return !!document.documentElement.getAttribute('data-static-lang');
+    }
+
+    function staticLanguage() {
+        var raw = document.documentElement.getAttribute('data-locale');
+        if (raw && order.indexOf(raw) !== -1) return raw;
+        var base = (document.documentElement.getAttribute('data-static-lang') || '').toLowerCase().split('-')[0];
+        return order.indexOf(base) !== -1 ? base : data.defaultLanguage;
+    }
+
+    var currentLanguage = isStaticPage() ? staticLanguage() : data.defaultLanguage;
     var listeners = [];
 
     function readStoredLanguage() {
@@ -90,7 +100,6 @@
         });
     }
 
-    /** 翻译指定键；vars 用于替换 {username} 之类的占位符 */
     function t(key, vars) {
         return interpolate(lookup(currentLanguage, key), vars);
     }
@@ -110,14 +119,18 @@
         }
     }
 
-    /** 将当前语言应用到页面所有标记节点 */
+    /** 静态页面只同步交互控件文案与 <html lang/dir>，不改写正文和标题 */
     function apply() {
         var root = document.documentElement;
-        root.lang = currentLanguage;
+        var staticMode = isStaticPage();
+
+        root.lang = staticMode ? root.getAttribute('data-static-lang') : (currentLanguage === 'zh' ? 'zh-CN' : currentLanguage);
         root.dir = directionOf(currentLanguage);
         root.setAttribute('data-lang', currentLanguage);
 
-        document.title = t('meta.title');
+        if (!staticMode) {
+            document.title = t('meta.title');
+        }
 
         document.querySelectorAll('[data-i18n]').forEach(function (element) {
             var key = element.getAttribute('data-i18n');
@@ -147,6 +160,11 @@
         return currentLanguage;
     }
 
+    function remember(language) {
+        var next = normalize(language);
+        if (next) persistLanguage(next);
+    }
+
     function getLanguage() {
         return currentLanguage;
     }
@@ -155,7 +173,6 @@
         return localeMap[currentLanguage] || data.defaultLanguage;
     }
 
-    /** 按当前语言格式化数字（如德语使用点作为千位分隔符） */
     function formatNumber(value) {
         var number = Number(value);
         if (!isFinite(number)) return String(value);
@@ -176,26 +193,25 @@
         };
     }
 
-    // 尽早写入 lang/dir，减少首屏语言属性闪烁
-    currentLanguage = detectLanguage();
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir = directionOf(currentLanguage);
-
     function boot() {
+        if (!isStaticPage()) {
+            currentLanguage = detectLanguage();
+        } else {
+            currentLanguage = staticLanguage();
+        }
         apply();
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot, { once: true });
-    } else {
-        boot();
-    }
+    // defer 执行时 DOM 已就绪（readyState 为 interactive），立即初始化不依赖第三方脚本完成加载
+    boot();
 
     global.I18n = {
         t: t,
         setLang: setLanguage,
         getLang: getLanguage,
         getLocale: getLocale,
+        remember: remember,
+        normalize: normalize,
         direction: function () {
             return directionOf(currentLanguage);
         },
