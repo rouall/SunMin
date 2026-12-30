@@ -54,7 +54,16 @@
             'alert.deniedMessage': '凭证无效。SUNMIN 系统的访问权限受限。',
             'alert.submittedTitle': '申请已提交',
             'alert.submittedMessage': '“{username}”的注册申请已成功提交。审核通过后我们会通知您。',
-            'lang.label': '选择语言'
+            'lang.label': '选择语言',
+            'nav.articles': '文章',
+            'articles.series': '工程札记',
+            'articles.intro': '关于实时系统、控制与能源工程的公开技术札记。写给愿意看细节的人。',
+            'articles.all': '全部文章',
+            'articles.read': '阅读全文',
+            'articles.back': '返回首页',
+            'articles.prev': '上一篇',
+            'articles.next': '下一篇',
+            'articles.fallback': '本文目前提供中文、英文与韩文版本，以下为英文内容。'
         },
         en: {
             'meta.title': 'SunMin - Neural Nexus & Energy Grid',
@@ -88,7 +97,16 @@
             'alert.deniedMessage': 'Invalid credentials. Access to SUNMIN systems is restricted.',
             'alert.submittedTitle': 'Application Submitted',
             'alert.submittedMessage': 'Registration application for "{username}" has been submitted successfully. You will be notified once your application is reviewed and approved.',
-            'lang.label': 'Select language'
+            'lang.label': 'Select language',
+            'nav.articles': 'Articles',
+            'articles.series': 'Engineering Notes',
+            'articles.intro': 'Public technical notes on real-time systems, control, and energy engineering — written for readers who care about details.',
+            'articles.all': 'All articles',
+            'articles.read': 'Read article',
+            'articles.back': 'Back to home',
+            'articles.prev': 'Previous',
+            'articles.next': 'Next',
+            'articles.fallback': 'This article is available in Chinese, English and Korean. The English version is shown below.'
         },
         es: {
             'meta.title': 'SunMin - Nexo neuronal y red energética',
@@ -122,7 +140,16 @@
             'alert.deniedMessage': 'Credenciales no válidas. El acceso a los sistemas SUNMIN está restringido.',
             'alert.submittedTitle': 'Solicitud enviada',
             'alert.submittedMessage': 'La solicitud de registro de "{username}" se ha enviado correctamente. Se le notificará cuando su solicitud haya sido revisada y aprobada.',
-            'lang.label': 'Seleccionar idioma'
+            'lang.label': 'Seleccionar idioma',
+            'nav.articles': 'Artículos',
+            'articles.series': 'Notas de ingeniería',
+            'articles.intro': 'Notas técnicas públicas sobre sistemas en tiempo real, control e ingeniería energética. Escritas para quien mira los detalles.',
+            'articles.all': 'Todos los artículos',
+            'articles.read': 'Leer artículo',
+            'articles.back': 'Volver al inicio',
+            'articles.prev': 'Anterior',
+            'articles.next': 'Siguiente',
+            'articles.fallback': 'Este artículo está disponible en chino, inglés y coreano. A continuación se muestra la versión en inglés.'
         },
         de: {
             'meta.title': 'SunMin - Neuronales Nexus & Energienetz',
@@ -156,7 +183,16 @@
             'alert.deniedMessage': 'Ungültige Anmeldedaten. Der Zugriff auf SUNMIN-Systeme ist eingeschränkt.',
             'alert.submittedTitle': 'Antrag eingereicht',
             'alert.submittedMessage': 'Der Registrierungsantrag für "{username}" wurde erfolgreich eingereicht. Sie werden benachrichtigt, sobald Ihr Antrag geprüft und genehmigt wurde.',
-            'lang.label': 'Sprache auswählen'
+            'lang.label': 'Sprache auswählen',
+            'nav.articles': 'Artikel',
+            'articles.series': 'Ingenieursnotizen',
+            'articles.intro': 'Öffentliche technische Notizen zu Echtzeitsystemen, Regelungstechnik und Energietechnik. Für Leser, die auf Details achten.',
+            'articles.all': 'Alle Artikel',
+            'articles.read': 'Artikel lesen',
+            'articles.back': 'Zurück zur Startseite',
+            'articles.prev': 'Vorheriger',
+            'articles.next': 'Nächster',
+            'articles.fallback': 'Dieser Artikel ist derzeit auf Chinesisch, Englisch und Koreanisch verfügbar. Unten wird die englische Fassung angezeigt.'
         },
         ar: {
             'meta.title': 'SunMin - شبكة عصبية وشبكة طاقة',
@@ -190,7 +226,16 @@
             'alert.deniedMessage': 'بيانات اعتماد غير صالحة. الوصول إلى أنظمة SUNMIN مقيد.',
             'alert.submittedTitle': 'تم إرسال الطلب',
             'alert.submittedMessage': 'تم إرسال طلب التسجيل الخاص بـ "{username}" بنجاح. سيتم إخطارك بعد مراجعة طلبك والموافقة عليه.',
-            'lang.label': 'اختر اللغة'
+            'lang.label': 'اختر اللغة',
+            'nav.articles': 'المقالات',
+            'articles.series': 'ملاحظات هندسية',
+            'articles.intro': 'ملاحظات تقنية منشورة حول الأنظمة الزمنية الحقيقية والتحكم وهندسة الطاقة، لمن يهتم بالتفاصيل.',
+            'articles.all': 'جميع المقالات',
+            'articles.read': 'قراءة المقال',
+            'articles.back': 'العودة إلى الرئيسية',
+            'articles.prev': 'السابق',
+            'articles.next': 'التالي',
+            'articles.fallback': 'هذا المقال متوفر حاليًا بالصينية والإنجليزية والكورية. يُعرض أدناه النص الإنجليزي.'
         },
         ru: {
             'meta.title': 'SunMin - Нейронный нексус и энергетическая сеть',
@@ -224,7 +269,16 @@
             'alert.deniedMessage': 'Неверные учётные данные. Доступ к системам SUNMIN ограничен.',
             'alert.submittedTitle': 'Заявка отправлена',
             'alert.submittedMessage': 'Заявка на регистрацию "{username}" успешно отправлена. Мы уведомим вас после рассмотрения и одобрения.',
-            'lang.label': 'Выберите язык'
+            'lang.label': 'Выберите язык',
+            'nav.articles': 'Статьи',
+            'articles.series': 'Инженерные заметки',
+            'articles.intro': 'Открытые технические заметки о системах реального времени, управлении и энергетике. Для тех, кому важны детали.',
+            'articles.all': 'Все статьи',
+            'articles.read': 'Читать статью',
+            'articles.back': 'На главную',
+            'articles.prev': 'Предыдущая',
+            'articles.next': 'Следующая',
+            'articles.fallback': 'Статья пока доступна на китайском, английском и корейском языках. Ниже приведён английский текст.'
         },
         ko: {
             'meta.title': 'SunMin - 신경 넥서스 & 에너지 그리드',
@@ -258,7 +312,16 @@
             'alert.deniedMessage': '자격 증명이 올바르지 않습니다. SUNMIN 시스템 접근이 제한됩니다.',
             'alert.submittedTitle': '신청서 제출 완료',
             'alert.submittedMessage': '"{username}"의 등록 신청이 성공적으로 제출되었습니다. 신청서 검토 및 승인 후 알려드립니다.',
-            'lang.label': '언어 선택'
+            'lang.label': '언어 선택',
+            'nav.articles': '글',
+            'articles.series': '엔지니어링 노트',
+            'articles.intro': '실시간 시스템, 제어, 에너지 엔지니어링에 관한 공개 기술 노트. 세부 사항을 보는 독자를 위해 씁니다.',
+            'articles.all': '전체 글',
+            'articles.read': '글 읽기',
+            'articles.back': '홈으로',
+            'articles.prev': '이전 글',
+            'articles.next': '다음 글',
+            'articles.fallback': '이 글은 현재 중국어, 영어, 한국어로 제공됩니다. 아래에는 영어 본문이 표시됩니다.'
         },
         pt: {
             'meta.title': 'SunMin - Nexus neural e rede energética',
@@ -292,7 +355,16 @@
             'alert.deniedMessage': 'Credenciais inválidas. O acesso aos sistemas SUNMIN é restrito.',
             'alert.submittedTitle': 'Solicitação enviada',
             'alert.submittedMessage': 'A solicitação de registro de "{username}" foi enviada com sucesso. Você será notificado após a análise e aprovação.',
-            'lang.label': 'Selecionar idioma'
+            'lang.label': 'Selecionar idioma',
+            'nav.articles': 'Artigos',
+            'articles.series': 'Notas de engenharia',
+            'articles.intro': 'Notas técnicas públicas sobre sistemas de tempo real, controle e engenharia de energia. Para quem se interessa pelos detalhes.',
+            'articles.all': 'Todos os artigos',
+            'articles.read': 'Ler artigo',
+            'articles.back': 'Voltar ao início',
+            'articles.prev': 'Anterior',
+            'articles.next': 'Próximo',
+            'articles.fallback': 'Este artigo está disponível em chinês, inglês e coreano. A versão em inglês é exibida abaixo.'
         },
         fr: {
             'meta.title': 'SunMin - Nexus neuronal et réseau énergétique',
@@ -326,7 +398,16 @@
             'alert.deniedMessage': "Identifiants invalides. L'accès aux systèmes SUNMIN est restreint.",
             'alert.submittedTitle': 'Demande envoyée',
             'alert.submittedMessage': "La demande d'inscription de \"{username}\" a bien été envoyée. Vous serez notifié après examen et approbation.",
-            'lang.label': 'Choisir la langue'
+            'lang.label': 'Choisir la langue',
+            'nav.articles': 'Articles',
+            'articles.series': "Notes d'ingénierie",
+            'articles.intro': "Notes techniques publiques sur les systèmes temps réel, la commande et l'ingénierie énergétique. Pour les lecteurs attentifs aux détails.",
+            'articles.all': 'Tous les articles',
+            'articles.read': "Lire l'article",
+            'articles.back': "Retour à l'accueil",
+            'articles.prev': 'Précédent',
+            'articles.next': 'Suivant',
+            'articles.fallback': "Cet article est disponible en chinois, en anglais et en coréen. La version anglaise est affichée ci-dessous."
         },
         ja: {
             'meta.title': 'SunMin - ニューラルネクサス＆エネルギーグリッド',
@@ -360,7 +441,16 @@
             'alert.deniedMessage': '認証情報が無効です。SUNMIN システムへのアクセスは制限されています。',
             'alert.submittedTitle': '申請を送信しました',
             'alert.submittedMessage': '"{username}" の登録申請を送信しました。審査と承認の後にお知らせします。',
-            'lang.label': '言語を選択'
+            'lang.label': '言語を選択',
+            'nav.articles': '記事',
+            'articles.series': 'エンジニアリングノート',
+            'articles.intro': 'リアルタイムシステム、制御、エネルギー工学に関する公開技術ノート。細部を見る読者のために。',
+            'articles.all': 'すべての記事',
+            'articles.read': '記事を読む',
+            'articles.back': 'ホームに戻る',
+            'articles.prev': '前の記事',
+            'articles.next': '次の記事',
+            'articles.fallback': 'この記事は現在、中国語・英語・韓国語で提供されています。以下は英語版です。'
         }
     };
 

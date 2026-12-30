@@ -321,6 +321,23 @@ var _hmt = _hmt || [];
             box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
         }
 
+        .nav-link {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.62);
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 4px;
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--cyan);
+            background: rgba(0, 242, 255, 0.06);
+        }
+
         /* --- 登录弹窗样式 --- */
         .modal-overlay {
             position: fixed;
@@ -815,6 +832,7 @@ var _hmt = _hmt || [];
         <nav>
             <a href="#" class="brand">SUNM<span class="i-letter">i</span>N</a>
             <div class="nav-actions">
+                <a class="nav-link" href="./articles/" data-i18n="nav.articles">Articles</a>
                 <div class="lang-switcher" id="langSwitcher">
                     <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Select language">
                         <svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">
