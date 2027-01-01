@@ -496,6 +496,33 @@ a { color: inherit; text-decoration: none; }
 
 .article-body tr:last-child td { border-bottom: none; }
 
+.article-figure {
+    margin: 2.2em 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.article-figure figcaption {
+    padding: 12px 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.article-figure figcaption em {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.72);
+}
+
 .article-footnote {
     margin-top: 3em;
     padding-top: 24px;

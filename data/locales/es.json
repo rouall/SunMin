@@ -34,6 +34,32 @@
       "linkLabel": "Leer (EN): Control del plasma"
     }
   ],
+  "articleCards": {
+    "latency-budget": {
+      "title": "Inferencia en tiempo real y redes neuronales",
+      "deck": "Despliegue de redes neuronales dentro de ciclos de control de milisegundos: planificación disparada por tiempo, formas estáticas, memoria preasignada, medición de la cola de latencia y degradación segura.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "force-feedback": {
+      "title": "Robótica avanzada y realimentación de fuerza",
+      "deck": "Estabilidad en teleoperación con contacto. La varianza del retardo de ida y vuelta, la pasividad y los lazos locales próximos pesan más que la frecuencia de refresco.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "plasma-control": {
+      "title": "Energía de fusión y control de plasmas",
+      "deck": "La ingeniería necesaria para pasar del encendido a la operación repetible: estabilidad vertical, coste de los errores de predicción de disruptividad, límites de actuadores e interbloqueos.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "ai-power": {
+      "title": "Los centros de datos de IA necesitan gigavatios. ¿Puede la fusión entregarlos?",
+      "deck": "Lo que las grandes tecnológicas compran con los contratos de fusión es conexión a red dentro de una década, no electricidad barata. Los calendarios públicos y tres límites físicos cuentan una historia más sobria.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    }
+  },
   "notesTitle": "Notas de ingeniería abiertas",
   "notesIntro": "Notas de ingeniería es la serie de ensayos técnicos de SunMin. Cada texto aborda un problema concreto, ofrece criterios comprobables y cita bibliografía pública verificada.",
   "notesNotice": "Los artículos completos están publicados en chino, inglés y coreano. Los enlaces siguientes llevan a la versión en inglés.",

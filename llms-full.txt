@@ -192,3 +192,155 @@ In December 2022, the National Ignition Facility produced a fusion target gain a
 
 - Abu-Shawareh, H., et al. (Physical Review Letters, 132, 2024): Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment. https://doi.org/10.1103/PhysRevLett.132.065102
 - Degrave, J., et al. (Nature, 602, 2022): Magnetic control of tokamak plasmas through deep reinforcement learning. https://doi.org/10.1038/s41586-021-04301-9
+
+---
+
+# AI Data Centers Need Gigawatts. Can Fusion Deliver Them?
+
+- Canonical (EN): https://sunmin.com/en/articles/ai-power.html
+- 中文版本: https://sunmin.com/articles/ai-power.html (AI 数据中心正在抢电，聚变真能救场吗？)
+- 한국어 버전: https://sunmin.com/ko/articles/ai-power.html (AI 데이터센터는 전력을 요구한다. 핵융합이 정말 해답이 될 수 있을까?)
+- Published: 2027-01-01 | Updated: 2027-01-01
+- Author: SunMin Engineering Team (https://sunmin.com/)
+
+The power purchase agreements signed with fusion companies are not bets on cheap electricity. They are options on interconnection a decade out. Lay the public timelines and three physical constraints side by side, and the answer is plainer than the press releases.
+
+When Microsoft signed a power purchase agreement with the fusion company Helion in May 2023, the story fit in one line: a 50 MW fusion plant would deliver electricity to the grid in 2028. Three years later, in the autumn of 2026, the wording on the company's own website had moved. Orion is now described as beginning “initial operations” in 2028. Industry reporting that September put it more plainly: the contract requires grid-connected operation by the end of 2028, while full 50 MW output may arrive in 2029 or 2030.
+
+                Over the same period, a different set of numbers has been moving the other way. Two IEA reports published in 2026 estimate that hyperscaler capital expenditure exceeded USD 400 billion in 2025 and was set to rise another 75% in 2026; a separate tally puts hyperscaler capex alone above USD 700 billion for 2026. Global data-centre electricity consumption grew 17% in 2025, and consumption at AI-specific data centres jumped 50%.
+
+                Put the two timelines on one page and the confusion inside the “AI is short of power, fusion will save it” debate becomes visible. Fusion electricity cannot be at scale before the 2030s. The AI power gap is happening now. So why are technology companies still signing 50 MW and 200 MW power contracts with fusion firms? Answering that means first being precise about what the contract actually buys.
+
+                
+
+## What they are buying is not cheap electrons. It is interconnection time
+
+                Start with a piece of arithmetic that runs against intuition.
+
+                IEA's 2026 report Powering Artificial Intelligence puts a number on it: capacity rental costs at AI-optimised data centres reach as high as USD 20–30 billion per gigawatt per year, roughly 100 times the cost of batteries with the same capacity. That is the carrying cost of racks and the compute inside them, not the electricity.
+
+                What does the electricity cost? Assume an industrial tariff of USD 0.10 per kWh (data-centre agreements in some regions sit below that). A 1 GW facility running flat out for a year consumes 8,760 GWh — 8.76 TWh — and pays about USD 876 million. Put USD 876 million next to an annual cost that starts at USD 20 billion, and electricity is about four percent of the total. Double the tariff and the total moves by a little over three percentage points.
+
+                Conversely, if the grid connection slips and 1 GW of compute equipment sits idle for a year, what is stranded is an asset worth more than USD 20 billion. The arithmetic does not require a sophisticated financial model: for an AI company, the price of electricity is a secondary question. “When can we energise?” is the primary one.
+
+                Once that is clear, the logic of signing long-dated contracts with fusion and advanced fission companies follows. Technology companies are not buying fusion to settle tomorrow's electricity bill. They are using relatively small prepayments and credit backing today to lock in interconnection rights and purchase quotas a decade out. Financially, this looks more like buying an option than buying spot power.
+
+                
+
+## Electricity available now — and where each path is blocked
+
+                If waiting ten years for fusion is unrealistic, where does the power for 2026 to 2030 come from? IEA's baseline is clear: over those five years, solar, wind and battery storage meet close to half of incremental demand, with natural gas and nuclear covering most of the rest. In practice, none of the four paths is wide open.
+
+                Solar plus storage first. The equipment is cheap and fast to build. The problem is that it queues for the grid alongside every other generator. The Lawrence Berkeley National Laboratory (LBNL) Queued Up report, published in June 2026, counts about 2,061 GW of generation and storage capacity in US interconnection queues at the end of 2025 — 1,312 GW of generation and 749 GW of storage. For projects that reached commercial operation in 2025, the median time from interconnection request to commercial operation was 61 months, a little over five years, against 22 months in 2008. The bottleneck is not the module factory; it is the transmission corridor and the interconnection study.
+
+                Natural gas next. IEA estimates that gas supplies more than 40% of the electricity US data centres actually consume, and it was the most convenient dispatchable source for closing the gap. Gas turbines have since become hard currency: GE Vernova disclosed in October 2026 that its gas power equipment backlog and reservation agreements had reached 122 GW, and industry reporting has new turbine delivery slots stretching to 2032. A plant's civil works can be finished in three years; the turbine queues for five. IEA also notes that local opposition over rising tariffs, emissions and water use is making data-centre siting harder.
+
+                Nuclear requires two separate ledgers: restarts and new builds. Restarting an existing reactor that still has its buildings and licence is markedly faster than building new. Three Mile Island Unit 1 — now the Crane Clean Energy Center, 835 MWe — shut down on economics in 2019. Microsoft signed a 20-year power purchase agreement in September 2024 to support its restart; the US Nuclear Regulatory Commission completed its environmental review in September 2026, and Constellation said in late September 2026 that it expects power to return in 2027. Even the smoothest restart takes eight years from shutdown. And what Microsoft bought is an energy-and-capacity match within PJM, not a dedicated line from the reactor into its machine rooms.
+
+                As for new small modular reactors, IEA expects the first units to connect to the grid around 2030. That is far closer than most fusion plans, which is why the same companies are placing large bets on fission as well.
+
+                
+
+| Supply path | Binding constraint today | Visible delivery window |
+| --- | --- | --- |
+| Solar + storage | Land and overbuild, interconnection queues | Equipment fast; queue around 61 months |
+| Natural gas generation | Turbine production booked into early 2030s | Slots around 2029–2032 |
+| Existing nuclear life extension / restart | Safety review, equipment refurbishment | Lead project from 2027 |
+| New-build SMR | First-of-a-kind engineering and licensing | From around 2030 |
+| Fusion demonstration plant | Net electricity and continuous operation unproven | Initial operation 2028 to early 2030s |
+
+                
+
+## AI load behaviour and fusion are a poor match by temperament
+
+                So far this has been about how long it takes to build a plant. There is a second physical constraint that is rarely mentioned: the way AI facilities draw power does not match the way thermal plants produce it.
+
+                IEA's 2026 report carries field data. The power density of AI server racks has already risen 11-fold compared with 2020, and is expected to quadruple again by 2027; a rack the size of a household refrigerator will have a peak draw equivalent to 65 homes. More troublesome is variability: IEA notes that AI data-centre loads repeatedly swing by more than 50% of rated capacity within one second. During training, thousands of GPUs synchronise gradients, finish together and wait together; from the grid's side, the power curve jumps like a sawtooth.
+
+                That is why IEA says battery storage is becoming a necessity at AI data centres, to smooth second-scale swings. In practice: non-linear training load cannot simply be handed to a steam turbine and expected to absorb it.
+
+                Magnetic-confinement devices such as tokamaks, by contrast, often carry a pulsed heat source. The plasma is heated to fusion temperature, cooled through a primary loop, and the steam turbine contributes thermal inertia and start-stop fatigue limits of its own. Thermal studies for the EU DEMO plant (Rovira et al. 2019; Entler et al. 2021, on the net efficiency of supercritical CO₂ cycles under pulsed operation) keep returning to the same point: pulse the heat source and thermal-to-electric conversion efficiency takes a hit, while auxiliary power goes up.
+
+                In other words, even if a fusion plant were in commercial operation tomorrow, what it delivers to the grid is smooth baseload electricity. Second-scale spikes next to the racks would still be handled by batteries. Fusion's best future role is replacing fossil baseload in the grid, not serving as a “compute power bank” beside the machine room.
+
+                
+                    
+                    Global data-centre electricity demand compared with announced fusion contracts. Sources: IEA, Key Questions on Energy and AI (2026); Helion; Commonwealth Fusion Systems.
+                
+
+                
+
+## Laying out fusion's three timelines
+
+                With the real bottlenecks in view, where do fusion's current commercial projects actually stand? Put the publicly committed dates in one table, without sentiment.
+
+                Helion–Microsoft (50 MW). Helion pursues a field-reversed configuration and plans direct induction from expanding plasma rather than a steam turbine — eliminating the heat-engine cycle is a genuine structural advantage. But eliminating the steam turbine is not the same as demonstrating net electrical output: the efficiency of the power electronics in the generation circuit, and the round-trip efficiency of the pulsed energy storage, both have to be measured with the whole machine connected. The company's website says initial operations begin in 2028; public reporting points to full 50 MW output in 2029–2030.
+
+                CFS–Google (200 MW). In June 2025, Google contracted to buy 200 MW from Commonwealth Fusion Systems' first commercial plant, ARC, in Chesterfield County, Virginia. CFS expects the plant to deliver power to the grid in the early 2030s. According to CFS, the 200 MW is about half the electric output of the first ARC. Before that, CFS has to demonstrate net energy gain (Q>1) in its experimental device SPARC.
+
+                China's engineering validation milestone. The public target for BEST, the compact burning-plasma experimental device, points to completion around the end of 2027 and burning-plasma experiments — again a way to scope out the engineering for a later demonstration plant, not commercial electricity sales.
+
+                ITER, the public route. As an international research device, ITER's revised baseline, published in 2024, schedules the start of research operations in 2034, deuterium–deuterium operation in 2035, full magnetic energy in 2036, and deuterium–tritium (D-T) operation in 2039. Its headline parameters are 500 MW of fusion power, 400-second pulses and Q≥10 — note three things: that is thermal power, not electric; 400 seconds is a pulse, not year-round operation; and ITER has no turbines and does not export electricity.
+
+                
+
+| Project / agreement | Scale and nature | Public milestone |
+| --- | --- | --- |
+| Helion Orion | 50 MW net-electricity PPA | Initial operation 2028 |
+| China BEST | Experimental device (power-generation validation) | Target completion end-2027 |
+| CFS ARC / Google PPA | 200 MW power purchase | Power delivery in early 2030s |
+| ITER (new baseline) | 500 MW thermal, pulsed | D-T operation from 2039 |
+
+                Set these numbers back against the wider picture: IEA expects global data-centre electricity to double from 485 TWh in 2025 to 950 TWh in 2030, a net increase of 465 TWh over five years. Converted to uninterrupted average power, that is roughly 53 GW of new continuous load, or more than 10 GW added per year on average. Helion's 50 MW is less than half a percent of that annual increment. This is not a judgement on Helion's engineering; the scales are simply not on the same step.
+
+                
+
+## Before the word “grid-connected” can be used, fusion faces three physical gates
+
+                Even if demonstration plants start producing electricity on schedule in the 2030s, three gates must be passed for real before fusion becomes a reliable grid source.
+
+                Gate one: do not confuse plasma Q with generating efficiency. In magnetic confinement, Q=10 means fusion power divided by the external heating power injected directly into the plasma. About 80% of the energy released by the D-T reaction leaves with neutrons, lands in the blanket as heat, and is converted through a steam plant — where the thermodynamic ceiling applies. A net thermal-to-electric efficiency of around 35% is already respectable, and cryogenics for superconducting magnets, neutral-beam and RF heating supplies, vacuum and fuel-cycle pumps all draw electricity. Add pulsed operation and thermal cycling losses, and what the industry should be reading is engineering gain Q_eng (gross electric output divided by total system electric input), or more directly: net megawatts delivered to the grid after auxiliary load. One more family of numbers needs separating out: the target gain above one achieved at the National Ignition Facility in December 2022 is the ratio of fusion energy released to laser energy delivered to the target, not the ratio of electricity exported to electricity drawn from the grid by the whole facility (Abu-Shawareb et al. 2024). Wurzel and Hsu (2025) survey progress on breakeven and gain metrics against the Lawson criteria, and the methodological point is the same: until the system boundary is stated, the numbers are not comparable.
+
+                Gate two: where does the tritium come from. Tritium, the fuel of D-T fusion, has essentially no natural stock on Earth and a half-life of 12.3 years. Global civil nuclear tritium inventories are measured in tens of kilograms and decay with time. From the 17.6 MeV released per reaction: each GW of fusion power requires about 3.55×10¹⁷ reactions per second and consumes about 0.154 kg of tritium per day. At 35% thermal efficiency, a 1 GW electric plant burns about 0.44 kg per day — of order 160 kilograms a year, far beyond the external supply that exists. The only way out is to breed tritium in the reactor blanket by bombarding lithium with neutrons, and to push the tritium breeding ratio above one. Accounting for blanket structure, neutron leakage and tritium holdup in the loop, engineering targets for the net breeding ratio are around 1.05 or higher (the fuel-cycle studies of Abdou et al. 2021 and Meschini et al. 2025 in Nuclear Fusion set out the calculations in detail). That closed loop has not yet been run continuously in a full blanket at power-plant scale.
+
+                Gate three: materials and availability. 14 MeV neutrons continuously bombard first-wall steel and tungsten armour, causing displacement damage and embrittlement. If a plant has to shut down for half of every year to replace its inner wall, its capacity factor will not carry the economics of baseload. A fusion plant has to do more than light once: it has to run at high power for thousands of consecutive hours, and allow fast remote maintenance.
+
+                
+
+## Next time you see a fusion headline, check these four numbers
+
+                Put the constraints back and the relationship between AI and fusion is clear: not distant water for present thirst, but today's capital buying insurance on electricity a decade out. In IEA's latest view, global data-centre electricity is about 950 TWh in 2030, with the AI-specific share tripling, but supply-chain bottlenecks — gas turbines, transformers, interconnection work, even high-bandwidth memory — themselves limit more aggressive expansion before 2030. And most of the additional electricity in the first half of the 2030s still comes from solar, wind and storage, natural gas, life extensions and restarts of existing nuclear, and the first fission SMRs to connect.
+
+                So when does fusion have a real window to serve load of AI's size? A defensible reading: around 2030, watch net-electricity validation in demonstration devices; in the mid-to-late 2030s, watch whether demonstration plants reach acceptable capacity factors and tritium self-sufficiency; as a large-scale commercial source in the power mix, most likely 2035 to 2045 and beyond — provided those three physical gates are passed on time.
+
+                Next time a headline claims fusion will power AI, skip the rhetoric and ask four specific questions:
+
+                
+                    Which Q is being quoted? Plasma gain, target gain, or engineering net electricity after auxiliary load?
+                    What tritium breeding ratio has been measured, and for how long? A single plasma pulse of a few hundred seconds, or continuous operation including a closed tritium extraction loop from the blanket?
+                    What delivery milestone is written into the contract? First plasma, initial grid-connected operation, or full-power commercial supply with penalties attached?
+                    How many megawatts, and is it grid supply or direct connection? 50 MW covers a mid-sized facility, not a 2 GW campus.
+                
+
+                Those four questions sit closer to the real grid than any number shown on a launch stage. Energy engineering and real-time control share a common duty: set aside the figure people most want to believe, and first make the worst-case energy and time ledger balance.
+
+## References
+
+- IEA (International Energy Agency, 2026): Key Questions on Energy and AI. https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
+- IEA (International Energy Agency, 2026): Powering Artificial Intelligence. https://www.iea.org/reports/powering-artificial-intelligence/executive-summary
+- IEA (International Energy Agency, 2025): Energy and AI: Energy supply for AI. https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai
+- Lawrence Berkeley National Laboratory (LBNL, 2026): Queued Up: Characteristics of Power Plants Seeking Transmission Interconnection (2026 Edition). https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf
+- U.S. Department of Energy (U.S. DOE, 2025): 2025 United States Data Center Energy Usage Report Update. https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update
+- ITER Organization (ITER Organization, 2024): ITER Baseline 2024: press conference summary. https://www.iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf
+- Commonwealth Fusion Systems (Commonwealth Fusion Systems, 2025): Google and Commonwealth Fusion Systems sign strategic partnership. https://www.cfs.energy/news-and-media/google-and-commonwealth-fusion-systems-sign-strategic-partnership/
+- Helion (Helion Energy): Orion. https://www.helionenergy.com/orion
+- World Nuclear News (World Nuclear News, 2026): NRC completes environmental review of Crane restart. https://www.world-nuclear-news.org/articles/nrc-completes-environmental-review-of-crane-restart
+- GE Vernova (GE Vernova, 2026): GE Vernova reports third quarter 2026 results. https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf
+- International Finance (International Finance, 2026): Data centres turn to used turbines and jet engines as waits stretch into 2030s. https://internationalfinance.com/utilities/data-centres-turn-to-used-turbines-and-jet-engines-as-waits-stretch-into-2030s/
+- Inside Deep Tech (Inside Deep Tech, 2026): Helion Energy Polaris and Orion fusion full guide. https://www.insidedeeptech.com/helion-energy-polaris-orion-fusion-full-guide/
+- Abdou, M., Riva, M., et al. (Nuclear Fusion, 61(1), 2021): Physics and technology considerations for the deuterium–tritium fuel cycle and conditions for tritium fuel self sufficiency. https://doi.org/10.1088/1741-4326/abbf35
+- Meschini, S., Delaporte-Mathurin, R., et al. (Nuclear Fusion, 65(3), 2025): Impact of trapping on tritium self-sufficiency and tritium inventories in fusion power plant fuel cycles. https://doi.org/10.1088/1741-4326/adacfa
+- Rovira, A., Sánchez, C., et al. (Fusion Engineering and Design, 148, 2019): Proposal of optimized power cycles for the DEMO power plant. https://doi.org/10.1016/j.fusengdes.2019.111290
+- Entler, S., Syblik, J., et al. (Applied Thermal Engineering, 194, 2021): Optimization of the supercritical CO2 power conversion system based on the net efficiency under conditions of the pulse-operated fusion power reactor DEMO. https://doi.org/10.1016/j.applthermaleng.2021.116884
+- Abu-Shawareb, H., Acree, R., et al. (Physical Review Letters, 132(6), 2024): Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment. https://doi.org/10.1103/PhysRevLett.132.065102
+- Wurzel, S. E., & Hsu, S. C. (Physics of Plasmas, 32(11), 2025): Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria. https://doi.org/10.1063/5.0297357

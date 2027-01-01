@@ -34,6 +34,32 @@
       "linkLabel": "Lesen (EN): Jenseits des Plasmas"
     }
   ],
+  "articleCards": {
+    "latency-budget": {
+      "title": "Echtzeit-Inferenz & neuronale Netze",
+      "deck": "Betrieb neuronaler Netze in Millisekunden-Regelzyklen: zeitgesteuerte Abläufe, statische Tensorgestalten, vorab zugewiesener Speicher, Messung von Tail-Latenzen und sichere Degradation.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "force-feedback": {
+      "title": "Robotik & Kraft-Feedback",
+      "deck": "Stabilität bei Kontaktaufgaben in der Teleoperation. Streuung der Round-Trip-Laufzeit, Passivität und lokale Nahkreise wirken direkter als die reine Abtastrate.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "plasma-control": {
+      "title": "Fusionsenergie & Plasmaregelung",
+      "deck": "Die Ingenieurvoraussetzungen für wiederholbaren Betrieb jenseits der Zündung: Vertikalstabilität, Fehlerkosten bei Störungen, Aktorengrenzen und Echtzeit-Sicherheitsverriegelungen.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "ai-power": {
+      "title": "KI-Rechenzentren brauchen Gigawatt. Kann Kernfusion sie liefern?",
+      "deck": "Was Tech-Konzerne mit Fusions-Stromverträgen wirklich kaufen, ist der Netzanschluss in zehn Jahren, nicht billiger Strom. Die öffentlichen Zeitpläne und drei physikalische Hürden erzählen eine nüchterne Geschichte.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    }
+  },
   "notesTitle": "Offene Ingenieursnotizen",
   "notesIntro": "Ingenieursnotizen ist die Fachserie von SunMin. Jeder Beitrag behandelt ein konkretes technisches Problem, formuliert prüfbare Kriterien und nennt überprüfte Fachliteratur.",
   "notesNotice": "Die vollständigen Beiträge erscheinen auf Chinesisch, Englisch und Koreanisch. Die folgenden Links führen zur englischen Fassung.",

@@ -17,7 +17,7 @@
     <meta property="og:title" content="{{H1}}">
     <meta property="og:description" content="{{META_DESCRIPTION}}">
     <meta property="og:url" content="{{CANONICAL}}">
-    <meta property="og:image" content="https://sunmin.com/og-image.png">
+    <meta property="og:image" content="{{OG_IMAGE}}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="article:published_time" content="{{DATE_PUBLISHED}}">
@@ -27,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{H1}}">
     <meta name="twitter:description" content="{{META_DESCRIPTION}}">
-    <meta name="twitter:image" content="https://sunmin.com/og-image.png">
+    <meta name="twitter:image" content="{{OG_IMAGE}}">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">

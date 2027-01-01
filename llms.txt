@@ -1,6 +1,6 @@
 # SunMin
 
-> SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control. Its public Engineering Notes examine millisecond control-cycle budgets, teleoperation contact stability, and real-time control of fusion plasmas, citing peer-reviewed literature.
+> SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control. Its public Engineering Notes examine millisecond control-cycle budgets, teleoperation contact stability, real-time control of fusion plasmas, and the grid-power constraints on AI data centres against fusion timelines, citing peer-reviewed literature and public energy reports.
 
 All 10 interface languages have dedicated static URLs with self-referencing canonical tags and hreflang annotations. Each Engineering Note is published in full Chinese, English, and Korean versions. AI search, user-fetch, and training crawlers are allowed in robots.txt.
 
@@ -28,18 +28,21 @@ All 10 interface languages have dedicated static URLs with self-referencing cano
 - [把一毫秒拆开：实时推理的延迟预算](https://sunmin.com/articles/latency-budget.html): 控制周期一旦确定，推理就不再是“跑得快不快”的问题，而是“最坏情况能不能兑现”的问题。
 - [力反馈的稳定性，不在带宽上](https://sunmin.com/articles/force-feedback.html): 遥操作里让操作员“手抖”的，通常不是网络不够快，而是回路不够诚实。
 - [等离子体之外的难点](https://sunmin.com/articles/plasma-control.html): 点火成功只是起点。真正决定聚变能否工程化的，是诊断延迟、执行器响应、安全联锁，以及一次误判的代价。
+- [AI 数据中心正在抢电，聚变真能救场吗？](https://sunmin.com/articles/ai-power.html): 科技巨头给聚变签的购电合同，买的不是便宜电，而是十年后的接入权。把四份公开时间表和三道物理关摊开算，答案比宣传口径朴素得多。
 
 ## Articles — English
 
 - [Splitting a Millisecond: The Latency Budget of Real-Time Inference](https://sunmin.com/en/articles/latency-budget.html): Once a control loop's period is fixed, inference stops being about speed and starts being about whether the worst case can be met.
 - [Why Force-Feedback Stability Is Not a Bandwidth Problem](https://sunmin.com/en/articles/force-feedback.html): When an operator's hand starts to shake, the network is rarely too slow. The loop is usually dishonest.
 - [Beyond the Plasma: Real-Time Control in Fusion Devices](https://sunmin.com/en/articles/plasma-control.html): Ignition was a beginning, not an ending. What decides whether fusion becomes an industry is diagnostics latency, actuator response,
+- [AI Data Centers Need Gigawatts. Can Fusion Deliver Them?](https://sunmin.com/en/articles/ai-power.html): The power purchase agreements signed with fusion companies are not bets on cheap electricity. They are options on interconnection a decade out
 
 ## Articles — Korean (한국어)
 
 - [1밀리초를 쪼개기: 실시간 추론의 지연 예산](https://sunmin.com/ko/articles/latency-budget.html): 제어 주기가 정해지는 순간, 추론은 “얼마나 빠른가”의 문제가 아니라 “최악의 경우를 맞출 수 있는가”의 문제가 된다.
 - [힘 피드백의 안정성은 대역폭의 문제가 아니다](https://sunmin.com/ko/articles/force-feedback.html): 조작자의 손이 떨리기 시작할 때, 대개 네트워크가 느린 것이 아니다. 회로가 정직하지 않은 것이다.
 - [플라스마 바깥의 난제](https://sunmin.com/ko/articles/plasma-control.html): 점화 성공은 시작일 뿐이다. 핵융합의 산업화를 결정하는 것은 진단 지연, 액추에이터 응답, 안전 인터록, 그리고 한 번의 오판이 치르는 비용이다.
+- [AI 데이터센터는 전력을 요구한다. 핵융합이 정말 해답이 될 수 있을까?](https://sunmin.com/ko/articles/ai-power.html): 빅테크가 핵융합 기업과 체결한 전력 구매 계약은 값싼 전기를 사는 것이 아니라 10년 뒤의 계통 접속권을 사는 것이다. 공개된 일정표와 세 가지 물리적 관문을 나란히 놓고 계산하면, 답은 홍보 문구보다 훨씬 담백하다.
 
 ## Optional
 

@@ -241,6 +241,166 @@
           "topic": "에너지"
         }
       }
+    },
+    {
+      "slug": "ai-power",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "isoDate": "2027-01-01",
+      "urls": {
+        "zh": "/articles/ai-power.html",
+        "en": "/en/articles/ai-power.html",
+        "ko": "/ko/articles/ai-power.html"
+      },
+      "topicKeys": [
+        "energy",
+        "ai"
+      ],
+      "references": [
+        {
+          "authors": "IEA",
+          "title": "Key Questions on Energy and AI",
+          "venue": "International Energy Agency, 2026",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "linkLabel": "iea.org"
+        },
+        {
+          "authors": "IEA",
+          "title": "Powering Artificial Intelligence",
+          "venue": "International Energy Agency, 2026",
+          "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+          "linkLabel": "iea.org"
+        },
+        {
+          "authors": "IEA",
+          "title": "Energy and AI: Energy supply for AI",
+          "venue": "International Energy Agency, 2025",
+          "url": "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai",
+          "linkLabel": "iea.org"
+        },
+        {
+          "authors": "Lawrence Berkeley National Laboratory",
+          "title": "Queued Up: Characteristics of Power Plants Seeking Transmission Interconnection (2026 Edition)",
+          "venue": "LBNL, 2026",
+          "url": "https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf",
+          "linkLabel": "eta-publications.lbl.gov"
+        },
+        {
+          "authors": "U.S. Department of Energy",
+          "title": "2025 United States Data Center Energy Usage Report Update",
+          "venue": "U.S. DOE, 2025",
+          "url": "https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update",
+          "linkLabel": "energy.gov"
+        },
+        {
+          "authors": "ITER Organization",
+          "title": "ITER Baseline 2024: press conference summary",
+          "venue": "ITER Organization, 2024",
+          "url": "https://www.iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf",
+          "linkLabel": "iter.org"
+        },
+        {
+          "authors": "Commonwealth Fusion Systems",
+          "title": "Google and Commonwealth Fusion Systems sign strategic partnership",
+          "venue": "Commonwealth Fusion Systems, 2025",
+          "url": "https://www.cfs.energy/news-and-media/google-and-commonwealth-fusion-systems-sign-strategic-partnership/",
+          "linkLabel": "cfs.energy"
+        },
+        {
+          "authors": "Helion",
+          "title": "Orion",
+          "venue": "Helion Energy",
+          "url": "https://www.helionenergy.com/orion",
+          "linkLabel": "helionenergy.com"
+        },
+        {
+          "authors": "World Nuclear News",
+          "title": "NRC completes environmental review of Crane restart",
+          "venue": "World Nuclear News, 2026",
+          "url": "https://www.world-nuclear-news.org/articles/nrc-completes-environmental-review-of-crane-restart",
+          "linkLabel": "world-nuclear-news.org"
+        },
+        {
+          "authors": "GE Vernova",
+          "title": "GE Vernova reports third quarter 2026 results",
+          "venue": "GE Vernova, 2026",
+          "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf",
+          "linkLabel": "gevernova.com"
+        },
+        {
+          "authors": "International Finance",
+          "title": "Data centres turn to used turbines and jet engines as waits stretch into 2030s",
+          "venue": "International Finance, 2026",
+          "url": "https://internationalfinance.com/utilities/data-centres-turn-to-used-turbines-and-jet-engines-as-waits-stretch-into-2030s/",
+          "linkLabel": "internationalfinance.com"
+        },
+        {
+          "authors": "Inside Deep Tech",
+          "title": "Helion Energy Polaris and Orion fusion full guide",
+          "venue": "Inside Deep Tech, 2026",
+          "url": "https://www.insidedeeptech.com/helion-energy-polaris-orion-fusion-full-guide/",
+          "linkLabel": "insidedeeptech.com"
+        },
+        {
+          "authors": "Abdou, M., Riva, M., et al.",
+          "title": "Physics and technology considerations for the deuterium–tritium fuel cycle and conditions for tritium fuel self sufficiency",
+          "venue": "Nuclear Fusion, 61(1), 2021",
+          "doi": "https://doi.org/10.1088/1741-4326/abbf35"
+        },
+        {
+          "authors": "Meschini, S., Delaporte-Mathurin, R., et al.",
+          "title": "Impact of trapping on tritium self-sufficiency and tritium inventories in fusion power plant fuel cycles",
+          "venue": "Nuclear Fusion, 65(3), 2025",
+          "doi": "https://doi.org/10.1088/1741-4326/adacfa"
+        },
+        {
+          "authors": "Rovira, A., Sánchez, C., et al.",
+          "title": "Proposal of optimized power cycles for the DEMO power plant",
+          "venue": "Fusion Engineering and Design, 148, 2019",
+          "doi": "https://doi.org/10.1016/j.fusengdes.2019.111290"
+        },
+        {
+          "authors": "Entler, S., Syblik, J., et al.",
+          "title": "Optimization of the supercritical CO2 power conversion system based on the net efficiency under conditions of the pulse-operated fusion power reactor DEMO",
+          "venue": "Applied Thermal Engineering, 194, 2021",
+          "doi": "https://doi.org/10.1016/j.applthermaleng.2021.116884"
+        },
+        {
+          "authors": "Abu-Shawareb, H., Acree, R., et al.",
+          "title": "Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment",
+          "venue": "Physical Review Letters, 132(6), 2024",
+          "doi": "https://doi.org/10.1103/PhysRevLett.132.065102"
+        },
+        {
+          "authors": "Wurzel, S. E., & Hsu, S. C.",
+          "title": "Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria",
+          "venue": "Physics of Plasmas, 32(11), 2025",
+          "doi": "https://doi.org/10.1063/5.0297357"
+        }
+      ],
+      "locales": {
+        "zh": {
+          "h1": "AI 数据中心正在抢电，聚变真能救场吗？",
+          "deck": "科技巨头给聚变签的购电合同，买的不是便宜电，而是十年后的接入权。把四份公开时间表和三道物理关摊开算，答案比宣传口径朴素得多。",
+          "dateLabel": "2027-01-01",
+          "readLabel": "约 13 分钟",
+          "topic": "能源"
+        },
+        "en": {
+          "h1": "AI Data Centers Need Gigawatts. Can Fusion Deliver Them?",
+          "deck": "The power purchase agreements signed with fusion companies are not bets on cheap electricity. They are options on interconnection a decade out. Lay the public timelines and three physical constraints side by side, and the answer is plainer than the press releases.",
+          "dateLabel": "1 Jan 2027",
+          "readLabel": "13 min read",
+          "topic": "Energy"
+        },
+        "ko": {
+          "h1": "AI 데이터센터는 전력을 요구한다. 핵융합이 정말 해답이 될 수 있을까?",
+          "deck": "빅테크가 핵융합 기업과 체결한 전력 구매 계약은 값싼 전기를 사는 것이 아니라 10년 뒤의 계통 접속권을 사는 것이다. 공개된 일정표와 세 가지 물리적 관문을 나란히 놓고 계산하면, 답은 홍보 문구보다 훨씬 담백하다.",
+          "dateLabel": "2027-01-01",
+          "readLabel": "약 13분",
+          "topic": "에너지"
+        }
+      }
     }
   ],
   "ui": {
@@ -305,5 +465,5 @@
       "languageNavLabel": "언어"
     }
   },
-  "lastmod": "2026-12-30"
+  "lastmod": "2027-01-01"
 }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import urlparse
 
 from .common import (
     ROOT,
@@ -89,13 +90,20 @@ def _render_notes(ctx: dict, code: str, loc: dict) -> str:
             h_lang = ""
             p_lang = ""
         else:
-            # 非中/英/韩语言：标题与摘要使用本页母语，链接到英文全文
-            topic_item = loc["topics"][ctx["articles"].index(article)]
-            title = topic_item["title"]
-            deck = topic_item["body"]
+            # 非中/英/韩语言：优先使用按 slug 维护的本语种文章卡片，无卡片时回退到研究方向文案
+            card = loc.get("articleCards", {}).get(article["slug"])
+            if card:
+                title = card["title"]
+                deck = card["deck"]
+                topic = card.get("topic", "Engineering Notes")
+                read_label = card.get("readLabel", "EN")
+            else:
+                topic_item = loc["topics"][ctx["articles"].index(article)]
+                title = topic_item["title"]
+                deck = topic_item["body"]
+                topic = "Engineering Notes"
+                read_label = "EN"
             date_label = article["datePublished"]
-            topic = "Engineering Notes"
-            read_label = "EN"
             h_lang = ""
             p_lang = ""
 
@@ -245,16 +253,38 @@ def _meta_desc_from_deck(deck: str) -> str:
     return cut.strip()
 
 
+def _reference_href(ref: dict) -> str:
+    """期刊文献用 DOI，报告与公告等网页来源用公开 URL。"""
+    return ref.get("doi") or ref.get("url", "")
+
+
+def _reference_label(ref: dict) -> str:
+    if ref.get("doi"):
+        return ref["doi"].replace("https://doi.org/", "doi.org/")
+    if ref.get("linkLabel"):
+        return ref["linkLabel"]
+    return urlparse(ref.get("url", "")).netloc.removeprefix("www.")
+
+
+def _article_og_image(site: dict, slug: str, code: str) -> str:
+    """存在文章专属分享图时优先使用，否则回退到站点默认分享图（保持旧文章兼容）。"""
+    candidate = f"og-{slug}-{code}.png"
+    if (ROOT / candidate).exists():
+        return f"{site['domain']}/{candidate}"
+    return f"{site['domain']}/og-image.png"
+
+
 def _references_html(ctx: dict, article: dict, ui: dict) -> str:
     refs = article.get("references", [])
     if not refs:
         return ""
     lis = []
     for ref in refs:
-        doi_label = ref["doi"].replace("https://doi.org/", "doi.org/")
+        href = _reference_href(ref)
+        link_label = _reference_label(ref)
         lis.append(
             f'<li><cite>{esc(ref["title"])}</cite> — {esc(ref["authors"])}'
-            f'<span class="ref-venue">{esc(ref["venue"])} · <a href="{esc(ref["doi"])}" target="_blank" rel="noopener noreferrer">{esc(doi_label)}</a></span></li>'
+            f'<span class="ref-venue">{esc(ref["venue"])} · <a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(link_label)}</a></span></li>'
         )
     return (
         f'<section class="references-section" aria-label="{esc(ui["references"])}">\n'
@@ -293,6 +323,7 @@ def build_article_pages(ctx: dict) -> dict[str, str]:
             home_abs = abs_url(site, home_href)
             list_abs = abs_url(site, list_href)
             body_html = _load_bodies(ctx)[f"{article['slug']}.{code}"].strip()
+            og_image = _article_og_image(site, article["slug"], code)
 
             prev_html = ""
             if prev_article:
@@ -332,12 +363,16 @@ def build_article_pages(ctx: dict) -> dict[str, str]:
                         "publisher": {"@id": f"{site['domain']}/#organization"},
                         "image": {
                             "@type": "ImageObject",
-                            "url": f"{site['domain']}/og-image.png",
+                            "url": og_image,
                             "width": 1200,
                             "height": 630,
                         },
                         "isPartOf": {"@id": list_abs + "#webpage"},
-                        "citation": [r["doi"] for r in article.get("references", [])],
+                        "citation": [
+                            r.get("doi") or r.get("url")
+                            for r in article.get("references", [])
+                            if r.get("doi") or r.get("url")
+                        ],
                     },
                     {
                         "@type": "WebPage",
@@ -368,6 +403,7 @@ def build_article_pages(ctx: dict) -> dict[str, str]:
                 "OG_LOCALE_ALTERNATES": og_locale_alternates(ctx, code, "article"),
                 "DATE_PUBLISHED": article["datePublished"],
                 "DATE_MODIFIED": article["dateModified"],
+                "OG_IMAGE": esc(og_image),
                 "TOPIC": esc(meta["topic"]),
                 "JSON_LD": _dump_ld(ld),
                 "HOME_HREF": esc(home_href),

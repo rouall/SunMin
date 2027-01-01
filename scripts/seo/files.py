@@ -132,7 +132,7 @@ def build_llms_txt(ctx: dict) -> str:
     lines = [
         "# SunMin",
         "",
-        "> SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control. Its public Engineering Notes examine millisecond control-cycle budgets, teleoperation contact stability, and real-time control of fusion plasmas, citing peer-reviewed literature.",
+        "> SunMin is a research and engineering project focused on high-dimensional neural networks and real-time inference, advanced robotics and force-feedback teleoperation, and fusion energy and plasma control. Its public Engineering Notes examine millisecond control-cycle budgets, teleoperation contact stability, real-time control of fusion plasmas, and the grid-power constraints on AI data centres against fusion timelines, citing peer-reviewed literature and public energy reports.",
         "",
         "All 10 interface languages have dedicated static URLs with self-referencing canonical tags and hreflang annotations. Each Engineering Note is published in full Chinese, English, and Korean versions. AI search, user-fetch, and training crawlers are allowed in robots.txt.",
         "",
@@ -252,7 +252,7 @@ def build_llms_full_txt(ctx: dict) -> str:
             "",
         ]
         for ref in article.get("references", []):
-            lines.append(f"- {ref['authors']} ({ref['venue']}): {ref['title']}. {ref['doi']}")
+            lines.append(f"- {ref['authors']} ({ref['venue']}): {ref['title']}. {ref.get('doi') or ref.get('url', '')}")
         lines.append("")
 
     return "\n".join(lines)

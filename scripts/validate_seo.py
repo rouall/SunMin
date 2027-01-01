@@ -249,8 +249,14 @@ def main() -> int:
         missing_in_sm = set(indexable.keys()) - set(sm_locs)
         if missing_in_sm:
             errors.append(f"canonical 页面未收录进 sitemap: {sorted(missing_in_sm)}")
-        if len(sm_locs) != 22:
-            warnings.append(f"sitemap URL 数为 {len(sm_locs)}（预期当前架构为 22）")
+        site_cfg = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+        expected_urls = (
+            len(site_cfg["languages"])
+            + len(site_cfg["articleLanguages"])
+            + len(site_cfg["articles"]) * len(site_cfg["articleLanguages"])
+        )
+        if len(sm_locs) != expected_urls:
+            warnings.append(f"sitemap URL 数为 {len(sm_locs)}（预期当前架构为 {expected_urls}）")
 
     # 3) 所有内部链接、样式、脚本本地可达，且 #锚点 存在
     for rel, (p, raw) in sorted(pages.items()):

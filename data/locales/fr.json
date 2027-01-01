@@ -34,6 +34,32 @@
       "linkLabel": "Lire (EN) : Au-delà du plasma"
     }
   ],
+  "articleCards": {
+    "latency-budget": {
+      "title": "Inférence temps réel et réseaux neuronaux",
+      "deck": "Déploiement de réseaux neuronaux dans des cycles de commande de l'ordre de la milliseconde : ordonnancement temporel, formes statiques, mémoire préallouée, mesure des latences de queue et dégradation contrôlée.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "force-feedback": {
+      "title": "Robotique avancée et retour d'effort",
+      "deck": "Stabilité en téléopération avec contact. La variance du temps aller-retour, la passivité et les boucles locales rapprochées pèsent davantage que la seule fréquence de rafraîchissement.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "plasma-control": {
+      "title": "Énergie de fusion et contrôle des plasmas",
+      "deck": "L'ingénierie nécessaire pour passer de l'allumage à un fonctionnement répété : stabilité verticale, coût asymétrique des erreurs de prédiction de disruption, limites des actionneurs et verrouillages de sécurité.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    },
+    "ai-power": {
+      "title": "Les centres de données IA ont besoin de gigawatts. La fusion peut-elle les fournir ?",
+      "deck": "Ce que les géants tech achètent vraiment avec leurs contrats de fusion, c'est un raccordement au réseau dans dix ans, pas de l'électricité bon marché. Les calendriers publics et trois contraintes physiques racontent une histoire plus sobre.",
+      "topic": "Engineering Notes",
+      "readLabel": "EN"
+    }
+  },
   "notesTitle": "Notes d'ingénierie ouvertes",
   "notesIntro": "Notes d'ingénierie est la série d'articles techniques longs de SunMin. Chaque article examine un problème précis, propose des critères vérifiables et cite une littérature publique vérifiée.",
   "notesNotice": "Les articles complets sont publiés en chinois, en anglais et en coréen. Les liens ci-dessous mènent à la version anglaise.",

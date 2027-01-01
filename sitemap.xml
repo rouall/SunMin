@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sunmin.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/en/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/es/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/de/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/ar/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/ru/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/ko/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/pt/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/fr/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/ja/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/articles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/"/>
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/en/articles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/"/>
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://sunmin.com/ko/articles/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/"/>
@@ -267,5 +267,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/plasma-control.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/plasma-control.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/plasma-control.html"/>
+  </url>
+  <url>
+    <loc>https://sunmin.com/articles/ai-power.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/ai-power.html"/>
+  </url>
+  <url>
+    <loc>https://sunmin.com/en/articles/ai-power.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/ai-power.html"/>
+  </url>
+  <url>
+    <loc>https://sunmin.com/ko/articles/ai-power.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sunmin.com/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sunmin.com/en/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sunmin.com/ko/articles/ai-power.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sunmin.com/articles/ai-power.html"/>
   </url>
 </urlset>
